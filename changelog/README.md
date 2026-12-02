@@ -9,6 +9,7 @@ To document a change, add a new dated file here as part of the same pull request
 
 ## Entries
 
+- [2026-12-02: Residence confirmation claims follow the I14Y attribute names](2026-12-02-residence-claims.md)
 - [2026-11-24: Documentation prose](2026-11-24-prose-review.md)
 - [2026-11-23: Page introductions](2026-11-23-page-intros.md)
 - [2026-11-23: Candidates from the Fachbereich E-ID published](2026-11-23-fachbereich-candidates.md)
