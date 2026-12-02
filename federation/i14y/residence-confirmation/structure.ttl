@@ -33,7 +33,9 @@
                                                                                                                                 rdfs:comment "{'de': '', 'fr': '', 'it': '', 'en': ''}"@de;
                                                                                                                                 sh:datatype xsd:string;
                                                                                                                                 sh:maxCount 1 ;
+                                                                                                                                sh:maxLength 150 ;
                                                                                                                                 sh:minCount 1 ;
+                                                                                                                                sh:minLength 0 ;
                                                                                                                                 sh:name "Rue"@fr,
                                                                                                                                         "Strada"@it,
                                                                                                                                         "Strasse"@de,
@@ -51,12 +53,14 @@
                                                                                                                               rdfs:comment "Identifiant de bâtiment"@fr,
                                                                                                                                            "Identificatore federale dell’edificio"@it,
                                                                                                                                            "Label aus Merkmalskatalog Registerharmonisierung"@de;
-                                                                                                                              sh:datatype xsd:number;
+                                                                                                                              sh:datatype xsd:unsignedInt;
                                                                                                                               sh:description "Identifiant de bâtiment"@fr,
                                                                                                                                              "Identificatore federale dell’edificio"@it,
                                                                                                                                              "gesamtschweizerisch eindeutige Identifikationsnummer für alle Gebäude"@de;
                                                                                                                               sh:maxCount 1 ;
-                                                                                                                              sh:minCount 1 ;
+                                                                                                                              sh:maxLength 9999 ;
+                                                                                                                              sh:minCount 0 ;
+                                                                                                                              sh:minLength 1 ;
                                                                                                                               sh:name "EGID"@en,
                                                                                                                                       "Gebäudeidentifikator (EGID)"@de,
                                                                                                                                       "Identificateur de bâtiment (EGID)"@fr,
@@ -74,12 +78,14 @@
                                                                                                                               rdfs:comment "Identifiant de logement"@fr,
                                                                                                                                            "Identificatore federale dell'abitazione"@it,
                                                                                                                                            "Label aus Merkmalskatalog Registerharmonisierung"@de;
-                                                                                                                              sh:datatype xsd:number;
+                                                                                                                              sh:datatype xsd:integer;
                                                                                                                               sh:description "Identifiant de logement"@fr,
                                                                                                                                              "Identificatore federale dell'abitazione"@it,
                                                                                                                                              "gesamtschweizerisch eindeutige Identifikationsnummer für alle Wohnungen"@de;
                                                                                                                               sh:maxCount 1 ;
-                                                                                                                              sh:minCount 1 ;
+                                                                                                                              sh:maxLength 999 ;
+                                                                                                                              sh:minCount 0 ;
+                                                                                                                              sh:minLength 1 ;
                                                                                                                               sh:name "EWID"@en,
                                                                                                                                       "Identificatore dell'abitazione (EWID)"@it,
                                                                                                                                       "Indentificateur de logement (EWID)"@fr,
@@ -92,12 +98,14 @@
                                                                                                                                       dcterms:identifier "house_number";
                                                                                                                                       dcterms:title "Hausnummer"@de;
                                                                                                                                       rdfs:comment "{'de': '', 'fr': '', 'it': '', 'en': ''}"@de;
-                                                                                                                                      sh:datatype xsd:string;
+                                                                                                                                      sh:datatype xsd:token;
                                                                                                                                       sh:description "Hausnummer als Teil der Gebäudeadresse"@de,
                                                                                                                                                      "Numero dell’entrata ufficiale, che figura nell’indirizzo dell’edificio"@it,
                                                                                                                                                      "Numéro de maison faisant partie de l’adresse du bâtiment"@fr;
                                                                                                                                       sh:maxCount 1 ;
+                                                                                                                                      sh:maxLength 150 ;
                                                                                                                                       sh:minCount 1 ;
+                                                                                                                                      sh:minLength 0 ;
                                                                                                                                       sh:name "Hausnummer"@de,
                                                                                                                                               "Numéro"@fr,
                                                                                                                                               "house number"@en,
@@ -154,8 +162,8 @@
                                                                                                                       sh:property <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/dwelling_address>,
                                                                                                                                   <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/issuing_municipality>,
                                                                                                                                   <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/move_data>,
-                                                                                                                                  <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/personInformation>,
-                                                                                                                                  <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simpleProofOfResidence>;
+                                                                                                                                  <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/person_Information>,
+                                                                                                                                  <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simple_Proof_Of_Residence>;
                                                                                                                       <https://schema.org/validFrom> "2026-07-01"^^xsd:date;
                                                                                                                       <https://schema.org/version> "1.0.0".
 <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/dwelling_address> a owl:ObjectProperty,
@@ -182,24 +190,22 @@
                                                                                                                                 sh:name "moveData"@de;
                                                                                                                                 sh:node <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/moveDataType>;
                                                                                                                                 sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/move_data>.
-<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/personInformation> a owl:ObjectProperty,
-                                                                                                                                          sh:PropertyShape;
-                                                                                                                                        dcterms:title "personInformation"@de;
-                                                                                                                                        rdfs:label "personInformation"@de;
-                                                                                                                                        sh:maxCount 1 ;
-                                                                                                                                        sh:minCount 1 ;
-                                                                                                                                        sh:name "personInformation"@de;
-                                                                                                                                        sh:node <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/personInformationType>;
-                                                                                                                                        sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/personInformation>.
-<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simpleProofOfResidence> a owl:ObjectProperty,
-                                                                                                                                               sh:PropertyShape;
-                                                                                                                                             dcterms:title "simpleProofOfResidence"@de;
-                                                                                                                                             rdfs:label "simpleProofOfResidence"@de;
-                                                                                                                                             sh:maxCount 1 ;
-                                                                                                                                             sh:minCount 1 ;
-                                                                                                                                             sh:name "simpleProofOfResidence"@de;
-                                                                                                                                             sh:node <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType>;
-                                                                                                                                             sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simpleProofOfResidence>.
+<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/person_Information> a owl:ObjectProperty,
+                                                                                                                                           sh:PropertyShape;
+                                                                                                                                         dcterms:title "personInformation"@de;
+                                                                                                                                         sh:maxCount 1 ;
+                                                                                                                                         sh:minCount 1 ;
+                                                                                                                                         sh:name "personInformation"@de;
+                                                                                                                                         sh:node <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/personInformationType>;
+                                                                                                                                         sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/person_Information>.
+<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simple_Proof_Of_Residence> a owl:ObjectProperty,
+                                                                                                                                                  sh:PropertyShape;
+                                                                                                                                                dcterms:title "simpleProofOfResidence"@de;
+                                                                                                                                                sh:maxCount 1 ;
+                                                                                                                                                sh:minCount 1 ;
+                                                                                                                                                sh:name "simpleProofOfResidence"@de;
+                                                                                                                                                sh:node <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType>;
+                                                                                                                                                sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/imported_dataset/simple_Proof_Of_Residence>.
 <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/issuingMunicipalityType> a rdfs:Class,
                                                                                                                                sh:NodeShape;
                                                                                                                              i14y_schema:coord_x 812 ;
@@ -217,10 +223,12 @@
                                                                                                                                                            "Identificatore comune"@it,
                                                                                                                                                            "Municipality ID"@en;
                                                                                                                                              rdfs:comment "Identifiant unique de l’autorité"@de;
-                                                                                                                                             sh:datatype xsd:number;
+                                                                                                                                             sh:datatype xsd:integer;
                                                                                                                                              sh:description "Identifiant unique de l’autorité"@fr;
                                                                                                                                              sh:maxCount 1 ;
+                                                                                                                                             sh:maxLength 9999 ;
                                                                                                                                              sh:minCount 1 ;
+                                                                                                                                             sh:minLength 1 ;
                                                                                                                                              sh:name "ID Gemeinde"@de,
                                                                                                                                                      "ID de la commune"@fr,
                                                                                                                                                      "Identificatore comune"@it,
@@ -235,10 +243,12 @@
                                                                                                                                                              "Nom de la commune"@fr,
                                                                                                                                                              "nome del comune"@it;
                                                                                                                                                rdfs:comment "Nom officiel de la commune (dérivé de l’identifiant de l’autorité de délivrance)"@de;
-                                                                                                                                               sh:datatype xsd:string;
+                                                                                                                                               sh:datatype xsd:token;
                                                                                                                                                sh:description "Nom officiel de la commune (dérivé de l’identifiant de l’autorité de délivrance)"@fr;
                                                                                                                                                sh:maxCount 1 ;
+                                                                                                                                               sh:maxLength 40 ;
                                                                                                                                                sh:minCount 0 ;
+                                                                                                                                               sh:minLength 0 ;
                                                                                                                                                sh:name "Gemeindename"@de,
                                                                                                                                                        "Municipality Name"@en,
                                                                                                                                                        "Nom de la commune"@fr,
@@ -269,7 +279,9 @@
                                                                                                                                               "Datum, an dem der tatsächliche Zuzug in die Meldegemeinde erfolgt ist"@de,
                                                                                                                                               "La data di arrivo non deve coincidere necessariamente con la data di notifica dell’arrivo"@it;
                                                                                                                                sh:maxCount 1 ;
+                                                                                                                               sh:maxLength 10 ;
                                                                                                                                sh:minCount 1 ;
+                                                                                                                               sh:minLength 10 ;
                                                                                                                                sh:name "Arrival Date"@en,
                                                                                                                                        "Data di arrivo"@it,
                                                                                                                                        "Date d'arrivée"@fr,
@@ -288,7 +300,9 @@
                                                                                                                             sh:datatype xsd:string;
                                                                                                                             sh:description "Nom officiel de la commune"@fr;
                                                                                                                             sh:maxCount 1 ;
+                                                                                                                            sh:maxLength 40 ;
                                                                                                                             sh:minCount 0 ;
+                                                                                                                            sh:minLength 0 ;
                                                                                                                             sh:name "Herkunftsort"@de,
                                                                                                                                     "Lieu de provenance"@fr,
                                                                                                                                     "Luogo di provenienza"@it,
@@ -310,7 +324,9 @@
                                                                                                                                                 "Date à laquelle la personne est effectivement partie de la commune d’annonce"@fr,
                                                                                                                                                 "Datum, an dem der tatsächliche Wegzug aus der Meldegemeinde erfolgt ist"@de;
                                                                                                                                  sh:maxCount 1 ;
+                                                                                                                                 sh:maxLength 10 ;
                                                                                                                                  sh:minCount 0 ;
+                                                                                                                                 sh:minLength 10 ;
                                                                                                                                  sh:name "Date de départ"@fr,
                                                                                                                                          "Departure Date"@en,
                                                                                                                                          "Wegzugsdatum"@de,
@@ -328,7 +344,9 @@
                                                                                                                           sh:datatype xsd:string;
                                                                                                                           sh:description "Nom officiel de la commune"@fr;
                                                                                                                           sh:maxCount 1 ;
+                                                                                                                          sh:maxLength 40 ;
                                                                                                                           sh:minCount 0 ;
+                                                                                                                          sh:minLength 0 ;
                                                                                                                           sh:name "Lieu de destination"@fr,
                                                                                                                                   "Luogo di destinazione"@it,
                                                                                                                                   "Zielort"@de,
@@ -358,7 +376,9 @@
                                                                                                                                          sh:datatype xsd:string;
                                                                                                                                          sh:description "Nom selon registre des habitants"@fr;
                                                                                                                                          sh:maxCount 1 ;
+                                                                                                                                         sh:maxLength 100 ;
                                                                                                                                          sh:minCount 1 ;
+                                                                                                                                         sh:minLength 1 ;
                                                                                                                                          sh:name "Amtlicher Name"@de,
                                                                                                                                                  "Cognome ufficiale"@it,
                                                                                                                                                  "Nom officiel"@fr,
@@ -380,7 +400,9 @@
                                                                                                                                                      "Tous les prénoms selon registre des habitants"@fr,
                                                                                                                                                      "Vornamen gemäss Geburtsurkunde oder Zivilstandsregister/Infostar in der aufgeführten Reihenfolge bzw. gemäss ausländischen Ausweispapieren"@de;
                                                                                                                                       sh:maxCount 1 ;
+                                                                                                                                      sh:maxLength 100 ;
                                                                                                                                       sh:minCount 1 ;
+                                                                                                                                      sh:minLength 1 ;
                                                                                                                                       sh:name "Amtliche Vornamen(n)"@de,
                                                                                                                                               "Nomi ufficiali"@it,
                                                                                                                                               "Prénoms officiels(s)"@fr,
@@ -402,7 +424,9 @@
                                                                                                                                                         "Date à laquelle la personne est née"@fr,
                                                                                                                                                         "Datum, an dem die Person geboren wurde"@de;
                                                                                                                                          sh:maxCount 1 ;
+                                                                                                                                         sh:maxLength 10 ;
                                                                                                                                          sh:minCount 1 ;
+                                                                                                                                         sh:minLength 10 ;
                                                                                                                                          sh:name "Data di nascita"@it,
                                                                                                                                                  "Date de naissance"@fr,
                                                                                                                                                  "Date of Birth"@en,
@@ -418,11 +442,12 @@
                                                                                                                                                          "Luoghi di origine"@it,
                                                                                                                                                          "Place of origin"@en;
                                                                                                                                            rdfs:comment "Nom officiel de la commune"@de;
-                                                                                                                                           sh:datatype xsd:string;
+                                                                                                                                           sh:datatype xsd:token;
                                                                                                                                            sh:description "All places of origin of a person of Swiss nationality according to civil status information"@en,
                                                                                                                                                           "Alle Heimatorte einer Person schweizerischer Nationalität gemäss Informationen der Zivilstandsbehörden"@de,
                                                                                                                                                           "Tous les lieux d’origine d’une personne de nationalité suisse selon les informations de l’état civil"@fr,
                                                                                                                                                           "Tutti i luoghi di origine di una persona di cittadinanza svizzera secondo le informazioni delle autorità di stato civile"@it;
+                                                                                                                                           sh:maxCount 100 ;
                                                                                                                                            sh:minCount 1 ;
                                                                                                                                            sh:name "Heimatort"@de,
                                                                                                                                                    "Lieu d’origine"@fr,
@@ -455,29 +480,31 @@
                                                                                                                                 i14y_schema:coord_x 812 ;
                                                                                                                                 i14y_schema:coord_y 1297 ;
                                                                                                                                 sh:name "simpleProofOfResidence"@de;
-                                                                                                                                sh:property <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issue_date>,
+                                                                                                                                sh:property <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issuing_date>,
                                                                                                                                             <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issuing_authority>;
                                                                                                                                 sh:targetClass <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType>.
-<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issue_date> a owl:DatatypeProperty,
-                                                                                                                                             sh:PropertyShape;
-                                                                                                                                           dcterms:conformsTo <https://register.ld.admin.ch/i14y/concept/issuanceDate/version/1.0.0>;
-                                                                                                                                           dcterms:identifier "issueance_date";
-                                                                                                                                           dcterms:title "Ausstelldatum"@de,
-                                                                                                                                                         "Date de délivrance"@fr,
-                                                                                                                                                         "Issue Date"@en,
-                                                                                                                                                         "Rilasciato il"@it;
-                                                                                                                                           rdfs:comment "Date de délivrance de l’attestation"@de;
-                                                                                                                                           sh:datatype xsd:date;
-                                                                                                                                           sh:description "Ausstellungsdatum des Dokumentes oder Nachweises"@de,
-                                                                                                                                                          "Date de délivrance de l’attestation"@fr;
-                                                                                                                                           sh:maxCount 1 ;
-                                                                                                                                           sh:minCount 1 ;
-                                                                                                                                           sh:name "Ausstelldatum"@de,
-                                                                                                                                                   "Date de délivrance"@fr,
-                                                                                                                                                   "Issue Date"@en,
-                                                                                                                                                   "Rilasciato il"@it;
-                                                                                                                                           sh:order 1 ;
-                                                                                                                                           sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issue_date>.
+<https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issuing_date> a owl:DatatypeProperty,
+                                                                                                                                               sh:PropertyShape;
+                                                                                                                                             dcterms:conformsTo <https://register.ld.admin.ch/i14y/concept/issuanceDate/version/1.0.0>;
+                                                                                                                                             dcterms:identifier "issueance_date";
+                                                                                                                                             dcterms:title "Ausstelldatum"@de,
+                                                                                                                                                           "Date de délivrance"@fr,
+                                                                                                                                                           "Issue Date"@en,
+                                                                                                                                                           "Rilasciato il"@it;
+                                                                                                                                             rdfs:comment "Date de délivrance de l’attestation"@de;
+                                                                                                                                             sh:datatype xsd:date;
+                                                                                                                                             sh:description "Ausstellungsdatum des Dokumentes oder Nachweises"@de,
+                                                                                                                                                            "Date de délivrance de l’attestation"@fr;
+                                                                                                                                             sh:maxCount 1 ;
+                                                                                                                                             sh:maxLength 10 ;
+                                                                                                                                             sh:minCount 1 ;
+                                                                                                                                             sh:minLength 10 ;
+                                                                                                                                             sh:name "Ausstelldatum"@de,
+                                                                                                                                                     "Date de délivrance"@fr,
+                                                                                                                                                     "Issue Date"@en,
+                                                                                                                                                     "Rilasciato il"@it;
+                                                                                                                                             sh:order 1 ;
+                                                                                                                                             sh:path <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issuing_date>.
 <https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure/simpleProofOfResidenceType/issuing_authority> a owl:DatatypeProperty,
                                                                                                                                                     sh:PropertyShape;
                                                                                                                                                   dcterms:conformsTo <https://register.ld.admin.ch/i14y/concept/issuingAuthority/version/1.0.0>;
