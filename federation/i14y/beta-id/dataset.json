@@ -7,7 +7,8 @@
    "fr": "Restreint",
    "it": "Ristretto"
   },
-  "uri": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED"
+  "uri": "http://publications.europa.eu/resource/authority/access-right/RESTRICTED",
+  "vocabularyIdentifier": "RightsStatement_ACCESS_RIGHTS"
  },
  "confidentialityPerson": {
   "code": "protect_person",
@@ -16,7 +17,8 @@
    "en": "Contains particularly sensitive personal data",
    "fr": "Contient des données personnelles sensibles",
    "it": "Contiene dati personali degni di particolare protezione"
-  }
+  },
+  "vocabularyIdentifier": "VOCAB_I14Y_CONFIDENTIALITY_PERSON"
  },
  "conformsTo": [],
  "contactPoints": [
@@ -74,7 +76,8 @@
       "fr": "allemand",
       "it": "Tedesco"
      },
-     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=de"
+     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=de",
+     "vocabularyIdentifier": "Languages_Iso_639"
     },
     {
      "code": "fr",
@@ -84,7 +87,8 @@
       "fr": "français",
       "it": "Francese"
      },
-     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=fr"
+     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=fr",
+     "vocabularyIdentifier": "Languages_Iso_639"
     },
     {
      "code": "it",
@@ -94,7 +98,8 @@
       "fr": "italien",
       "it": "Italiano"
      },
-     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=it"
+     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=it",
+     "vocabularyIdentifier": "Languages_Iso_639"
     },
     {
      "code": "en",
@@ -104,7 +109,8 @@
       "fr": "anglais",
       "it": "Inglese"
      },
-     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=en"
+     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=en",
+     "vocabularyIdentifier": "Languages_Iso_639"
     },
     {
      "code": "rm",
@@ -114,7 +120,8 @@
       "fr": "romanche",
       "it": "Romancio"
      },
-     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=rm"
+     "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=rm",
+     "vocabularyIdentifier": "Languages_Iso_639"
     }
    ],
    "title": {
@@ -158,7 +165,8 @@
     "fr": "allemand",
     "it": "Tedesco"
    },
-   "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=de"
+   "uri": "https://www.loc.gov/standards/iso639-2/php/langcodes_name.php?iso_639_1=de",
+   "vocabularyIdentifier": "Languages_Iso_639"
   }
  ],
  "publicationLevel": "Public",
@@ -170,7 +178,8 @@
     "en": "Administrative unit of the Confederation",
     "fr": "Unité de l’administration fédérale",
     "it": "Unità amministrativa della Confederazione"
-   }
+   },
+   "vocabularyIdentifier": "legalForm"
   },
   "description": {
    "it": "Pagina iniziale fedpol"
@@ -203,11 +212,11 @@
      "fr": "Suisse",
      "it": "Svizzera",
      "rm": "Svizra"
-    }
+    },
+    "vocabularyIdentifier": "DV_KT_BEZ_GDE_SNAP"
    }
   ],
-  "subAgentOf": [],
-  "subAgents": [],
+  "subOrganizations": [],
   "system": {
    "createdAt": "2024-09-12T06:30:04.185746+00:00",
    "modifiedAt": "2026-08-26T09:52:13.463131+00:00"
@@ -245,7 +254,9 @@
     "en": "Citizens",
     "fr": "Habitants",
     "it": "Cittadini"
-   }
+   },
+   "uri": "https://register.ld.admin.ch/i14y/concept/DV_DCAT_DATASET_THEME/117",
+   "vocabularyIdentifier": "Concept_DATASET_THEME"
   },
   {
    "code": "110",
@@ -254,7 +265,31 @@
     "en": "Infrastructure",
     "fr": "Infrastructures",
     "it": "Infrastruttura"
-   }
+   },
+   "uri": "https://register.ld.admin.ch/i14y/concept/DV_DCAT_DATASET_THEME/110",
+   "vocabularyIdentifier": "Concept_DATASET_THEME"
+  },
+  {
+   "code": "SOCI",
+   "name": {
+    "de": "Bevölkerung und Gesellschaft",
+    "en": "Population and society",
+    "fr": "Population et société",
+    "it": "Popolazione e società"
+   },
+   "uri": "http://publications.europa.eu/resource/authority/data-theme/SOCI",
+   "vocabularyIdentifier": "VOCAB_EU_DATA_THEME"
+  },
+  {
+   "code": "REGI",
+   "name": {
+    "de": "Regionen und Städte",
+    "en": "Regions and cities",
+    "fr": "Régions et villes",
+    "it": "Regioni e città"
+   },
+   "uri": "http://publications.europa.eu/resource/authority/data-theme/REGI",
+   "vocabularyIdentifier": "VOCAB_EU_DATA_THEME"
   }
  ],
  "title": {

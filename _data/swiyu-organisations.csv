@@ -13,18 +13,20 @@ sandbox,Artus Guenes,,no,1,1,0,
 sandbox,Ascaion,,no,1,1,0,
 sandbox,Authorized bounty probe,,no,1,1,0,
 sandbox,Aware GmbH,,no,1,1,0,
-sandbox,b-nova Schweiz GmbH,,no,3,2,20,beta-id
+sandbox,b-nova Schweiz GmbH,,no,3,2,21,beta-id
 sandbox,Bank Cler AG,,no,1,1,0,
 sandbox,BBV Hackathon 2026,,no,2,2,9,beta-id
 sandbox,Beta Credential Service,CHE-444.796.174,yes,1,1,21,beta-id
+sandbox,BIT Sandbox Testing,CHE-111.222.333,no,2,2,0,
 sandbox,calac GmbH,,no,1,1,0,
-sandbox,CraftVCS-test,,no,2,2,0,
+sandbox,CraftVCS-test,,no,3,3,4,
 sandbox,Credport,,no,1,1,0,
+sandbox,Cyber-Defence Campus,CHE-424.195.422,no,1,1,8,beta-id
 sandbox,Damien Bowden,,no,1,1,0,
 sandbox,DC Int Test,,no,1,1,1,
 sandbox,deep-admin-super-organization-int,,no,1,1,0,
 sandbox,deepadmin-deeplibrary-demo-local-2,,no,1,1,0,
-sandbox,deepadmin-super-organization-dev,,no,1,1,13,beta-id
+sandbox,deepadmin-super-organization-dev,,no,1,1,14,beta-id
 sandbox,deepadmin-super-organization-local,,no,1,1,0,
 sandbox,deepadmin-super-organization-local-3,,no,1,1,0,
 sandbox,deepadmin-super-organization-local-4,,no,1,1,0,
@@ -36,12 +38,14 @@ sandbox,DeepCredential - AbaUnit,,no,1,1,0,
 sandbox,DeepCredentials - TEST  (PROD),,no,1,1,1,
 sandbox,DeepLibrary Demo,,no,1,1,0,
 sandbox,DexLab,,no,1,0,0,
-sandbox,DexLab2,,no,2,1,0,
+sandbox,DexLab2,,no,7,6,0,
 sandbox,Digio AG,,no,1,1,0,
 sandbox,e-ID Genossenschaft,,no,1,1,0,
 sandbox,EdelByte Veliji,,no,1,1,0,
 sandbox,eID Easy,,no,1,1,0,
+sandbox,element36 AG,CHE-180.390.659,no,2,2,0,
 sandbox,Felsenau - DEV,,no,1,1,2,
+sandbox,fidentity AG,CHE-260.185.275,no,1,1,1,beta-id
 sandbox,fidentity AG,,no,1,0,0,
 sandbox,fidevision ag,,no,1,1,2,
 sandbox,finnova AG Bankware,CHE-108.242.607,no,1,1,2,beta-id
@@ -64,7 +68,8 @@ sandbox,Lemmaid (Ben Exel),,no,1,1,0,
 sandbox,Lernloft GmbH,CHE-264.331.908,no,1,1,0,
 sandbox,Link Genetic GmbH,,no,1,0,0,
 sandbox,Migros Genossenschafts-Bund,,no,1,1,0,
-sandbox,Mobility Genossenschaft,CHE-106.833.074,no,1,1,8,beta-id
+sandbox,Migros-Genossenschafts-Bund (EMBEDDED),CHE-105.829.940,no,1,1,0,
+sandbox,Mobility Genossenschaft,CHE-106.833.074,no,1,1,9,beta-id
 sandbox,Myrax Core GmbH,CHE-282.944.227,no,1,1,0,
 sandbox,Name,,no,1,1,17,beta-id
 sandbox,NarvalID,,no,1,1,0,
@@ -76,30 +81,35 @@ sandbox,OptimaNet Schweiz AG,,no,1,1,0,
 sandbox,Pentest Research GmbH,,no,1,1,0,
 sandbox,Procivis AG,CHE-366.466.141,no,1,1,0,
 sandbox,PulsarSol,CHE-381.665.156,no,1,1,0,
-sandbox,Real Estate & Logistics Solutions GmbH,CHE-330.329.038,no,1,1,4,beta-id
+sandbox,Real Estate & Logistics Solutions GmbH,CHE-330.329.038,no,1,1,5,beta-id
 sandbox,Rhätische Bahn AG Sandbox,CHE-105.956.490,no,1,1,0,
+sandbox,Sandbox I1-I2,CHE-111.222.333,no,2,2,0,
 sandbox,Sandbox Testing,,no,1,1,0,
 sandbox,SAPIO GMBH,,no,1,1,0,
 sandbox,SBB CFF FFS,CHE-102.909.703,no,1,1,0,
 sandbox,Security Test AG,,no,1,1,0,
 sandbox,secuveri GmbH,CHE-216.700.481,no,1,1,0,
 sandbox,Sergej Blokverse,,no,1,1,0,
-sandbox,SIGN8 AG,CHE-410.954.825,no,1,1,2,beta-id
+sandbox,SIGN8 AG,CHE-410.954.825,no,1,1,18,beta-id
 sandbox,SmartCities.ch,,no,1,1,0,
 sandbox,Springfield DEV,,no,1,1,8,beta-id
 sandbox,Stadt Chur,CHE-150.232.731,no,1,1,0,
 sandbox,Stadt Felsenau,,no,1,1,6,beta-id
 sandbox,Stadt Felsenau - INT,,no,1,1,2,
 sandbox,Stadt Uster,,no,1,1,4,beta-id
+sandbox,starlightsmovementz,,no,3,3,0,
 sandbox,Sweelo,,no,1,0,0,
-sandbox,Swisscom AG,,no,3,3,0,
+sandbox,Swisscom AG,,no,3,3,1,beta-id
 sandbox,Swisscom Age Validator,CHE-102.753.938,no,3,3,0,
 sandbox,SwissSign AG,,no,1,1,0,
 sandbox,Tennisclub Degersheim,,no,1,1,0,
+sandbox,Test Edi DEZ 26,CHE-123.456.789,no,1,1,0,
+sandbox,test pj,,no,1,1,1,
 sandbox,test-account-denis,,no,1,1,1,
 sandbox,Testunternehmen,,no,1,1,0,
-sandbox,think digital GmbH,CHE-101.166.690,no,1,1,2,beta-id
-sandbox,Touring Club Suisse (TCS),,no,1,1,28,beta-id
+sandbox,think digital GmbH,CHE-101.166.690,no,2,2,4,beta-id
+sandbox,Thorsten,CHE-000.000.000,no,2,0,8,beta-id
+sandbox,Touring Club Suisse (TCS),,no,1,1,29,beta-id
 sandbox,TREUHAND SUISSE Schweizerischer Treuhänderver,,no,1,1,2,
 sandbox,Ubique Innovation AG,,no,2,1,10,
 sandbox,Unic Apps AG,,no,1,1,3,beta-id
