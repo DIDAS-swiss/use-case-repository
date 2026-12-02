@@ -261,8 +261,12 @@ code.
   Do not add codes only here.
 - The same use case in two sectors stays one entry with two sector codes.
 
-The division number is also the join key to NOGA 2025, the Swiss implementation
-of NACE Rev. 2.1, at section and division level.
+NOGA, the Swiss classification of economic activities, takes its sections and
+divisions from ISIC, its groups and classes from NACE, and adds a fifth level of
+its own ([BFS, NOGA FAQ](https://statistik.admin.ch/de/daten-statistiken-verstehen/nomenklaturen/noga/faq-noga)).
+The ISIC division number therefore matches the NOGA division. The current
+version is NOGA 2025, which the BFS introduces in its statistics from 2026
+([BFS, NOGA](https://statistik.admin.ch/de/daten-statistiken-verstehen/nomenklaturen/noga)).
 
 ## The body
 

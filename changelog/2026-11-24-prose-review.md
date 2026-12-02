@@ -14,4 +14,6 @@
     making a motor claim have not leased their car".
 - The gap board no longer says it is ranked; it gives the number of use cases
   each credential blocks.
+- CONTRIBUTING.md: the relation to NOGA is corrected and sourced. According to
+  the BFS, NOGA takes its sections and divisions from ISIC, not from NACE.
 - No change: PROJECT.md, Anchors, swiyu registries, Use-case ids, Use cases.
