@@ -2,18 +2,20 @@ environment,organisation,uid,state_actor,dids,active_dids,verification_query_sta
 production,BJ – swiyu Mobile Backend,,no,2,2,1,
 production,Rhätische Bahn AG Produktion,CHE-105.956.490,no,1,1,0,
 production,value: default,,no,1,0,0,
-production,Vereinigung der Strassenverkehrsämter (asa),,no,4,2,1695,digital-driving-licence; learner-permit-elfa
+production,Vereinigung der Strassenverkehrsämter (asa),,no,4,2,1697,digital-driving-licence; learner-permit-elfa
 sandbox,03 plates-formes Sàrl,CHE274893645,no,1,1,0,
 sandbox,Abacus - DEMO (DEV),,no,1,1,4,
 sandbox,ABACUS - DEMO (INT),,no,1,1,0,
 sandbox,AbaPlato Demo AG,,no,1,1,0,
+sandbox,Adnovum,CHE-106.013.711,no,1,1,1,beta-id
+sandbox,AGOV eID Public Beta verifier,,no,1,1,1,beta-id
 sandbox,AMD Demo,,no,1,1,0,
 sandbox,amétiq connect ag,,no,1,1,0,
 sandbox,Artus Guenes,,no,1,1,0,
 sandbox,Ascaion,,no,1,1,0,
 sandbox,Authorized bounty probe,,no,1,1,0,
 sandbox,Aware GmbH,,no,1,1,0,
-sandbox,b-nova Schweiz GmbH,,no,3,2,21,beta-id
+sandbox,b-nova Schweiz GmbH,,no,3,2,23,beta-id
 sandbox,Bank Cler AG,,no,1,1,0,
 sandbox,BBV Hackathon 2026,,no,2,2,9,beta-id
 sandbox,Beta Credential Service,CHE-444.796.174,yes,1,1,21,beta-id
@@ -26,7 +28,7 @@ sandbox,Damien Bowden,,no,1,1,0,
 sandbox,DC Int Test,,no,1,1,1,
 sandbox,deep-admin-super-organization-int,,no,1,1,0,
 sandbox,deepadmin-deeplibrary-demo-local-2,,no,1,1,0,
-sandbox,deepadmin-super-organization-dev,,no,1,1,14,beta-id
+sandbox,deepadmin-super-organization-dev,,no,1,1,15,beta-id
 sandbox,deepadmin-super-organization-local,,no,1,1,0,
 sandbox,deepadmin-super-organization-local-3,,no,1,1,0,
 sandbox,deepadmin-super-organization-local-4,,no,1,1,0,
@@ -38,18 +40,20 @@ sandbox,DeepCredential - AbaUnit,,no,1,1,0,
 sandbox,DeepCredentials - TEST  (PROD),,no,1,1,1,
 sandbox,DeepLibrary Demo,,no,1,1,0,
 sandbox,DexLab,,no,1,0,0,
-sandbox,DexLab2,,no,7,6,0,
+sandbox,DexLab2,,no,10,9,0,
 sandbox,Digio AG,,no,1,1,0,
 sandbox,e-ID Genossenschaft,,no,1,1,0,
 sandbox,EdelByte Veliji,,no,1,1,0,
 sandbox,eID Easy,,no,1,1,0,
 sandbox,element36 AG,CHE-180.390.659,no,2,2,0,
-sandbox,Felsenau - DEV,,no,1,1,2,
+sandbox,Felsenau - DEV,,no,1,1,6,beta-id
 sandbox,fidentity AG,CHE-260.185.275,no,1,1,1,beta-id
 sandbox,fidentity AG,,no,1,0,0,
 sandbox,fidevision ag,,no,1,1,2,
+sandbox,"fidok, Danijel Tutic",CHE-341.818.229,no,1,1,1,beta-id
 sandbox,finnova AG Bankware,CHE-108.242.607,no,1,1,2,beta-id
 sandbox,finpension AG,CHE-229.198.585,no,1,1,9,beta-id
+sandbox,Frank DEMO AG,,no,1,1,0,
 sandbox,GateID,,no,1,0,0,
 sandbox,Gemeinde Davos,,no,1,1,0,
 sandbox,Gemeinde Degersheim,,no,1,1,1,
@@ -62,6 +66,7 @@ sandbox,Hopae S.A.,,no,1,0,2,beta-id
 sandbox,Innosolv AG,,no,1,1,0,
 sandbox,kacon gmbh,CHE-325.059.057,no,1,1,0,
 sandbox,Kantonspolizei St. Gallen,CHE-114.795.820,no,1,1,0,
+sandbox,Karim Kummer BIT,,no,2,2,0,
 sandbox,Khaklin Technologies,CHE-123.456.788,no,1,1,0,
 sandbox,Krug’s Web360,CHE-383.042.463,no,1,1,0,
 sandbox,Lemmaid (Ben Exel),,no,1,1,0,
@@ -71,11 +76,11 @@ sandbox,Migros Genossenschafts-Bund,,no,1,1,0,
 sandbox,Migros-Genossenschafts-Bund (EMBEDDED),CHE-105.829.940,no,1,1,0,
 sandbox,Mobility Genossenschaft,CHE-106.833.074,no,1,1,9,beta-id
 sandbox,Myrax Core GmbH,CHE-282.944.227,no,1,1,0,
-sandbox,Name,,no,1,1,17,beta-id
+sandbox,Name,,no,1,1,19,beta-id
 sandbox,NarvalID,,no,1,1,0,
-sandbox,Neovo AG,,no,3,2,73,beta-id
-sandbox,Nevis Security AG,,no,1,0,0,
-sandbox,NoumenaDigital,CHE-289.789.695,no,1,1,0,
+sandbox,Neovo AG,,no,3,2,85,beta-id
+sandbox,Nevis Security AG,,no,2,1,0,
+sandbox,NoumenaDigital,CHE-289.789.695,no,2,2,0,
 sandbox,"OHNEXUS PROTOCOL, S.L.",,no,1,1,0,
 sandbox,OptimaNet Schweiz AG,,no,1,1,0,
 sandbox,Pentest Research GmbH,,no,1,1,0,
@@ -95,11 +100,11 @@ sandbox,SmartCities.ch,,no,1,1,0,
 sandbox,Springfield DEV,,no,1,1,8,beta-id
 sandbox,Stadt Chur,CHE-150.232.731,no,1,1,0,
 sandbox,Stadt Felsenau,,no,1,1,6,beta-id
-sandbox,Stadt Felsenau - INT,,no,1,1,2,
+sandbox,Stadt Felsenau - INT,,no,1,1,3,
 sandbox,Stadt Uster,,no,1,1,4,beta-id
 sandbox,starlightsmovementz,,no,3,3,0,
 sandbox,Sweelo,,no,1,0,0,
-sandbox,Swisscom AG,,no,3,3,1,beta-id
+sandbox,Swisscom AG,,no,3,3,10,beta-id
 sandbox,Swisscom Age Validator,CHE-102.753.938,no,3,3,0,
 sandbox,SwissSign AG,,no,1,1,0,
 sandbox,Tennisclub Degersheim,,no,1,1,0,
@@ -107,7 +112,7 @@ sandbox,Test Edi DEZ 26,CHE-123.456.789,no,1,1,0,
 sandbox,test pj,,no,1,1,1,
 sandbox,test-account-denis,,no,1,1,1,
 sandbox,Testunternehmen,,no,1,1,0,
-sandbox,think digital GmbH,CHE-101.166.690,no,2,2,4,beta-id
+sandbox,think digital GmbH,CHE-101.166.690,no,2,2,26,beta-id
 sandbox,Thorsten,CHE-000.000.000,no,2,0,8,beta-id
 sandbox,Touring Club Suisse (TCS),,no,1,1,29,beta-id
 sandbox,TREUHAND SUISSE Schweizerischer Treuhänderver,,no,1,1,2,
