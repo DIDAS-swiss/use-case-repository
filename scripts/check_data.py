@@ -156,6 +156,9 @@ def check_batches(use_cases, errors, warnings):
         words = len((r.get("summary") or "").split())
         if words > 90:
             warnings.append(f"{at}: summary of {r.get('id')} has {words} words (aim for 40-70)")
+        for c in [x.strip() for x in (r.get("contexts") or "").split(";") if x.strip()]:
+            if not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", c):
+                errors.append(f"{at}: contexts item {c!r} must be a repository name in lower case with hyphens")
         e, w = external_ref_findings(at, r.get("external_refs"), sources)
         errors += e
         warnings += w

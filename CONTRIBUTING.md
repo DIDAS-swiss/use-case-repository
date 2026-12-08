@@ -174,6 +174,7 @@ detail belongs in the body.
 | `ifm_patterns` | no | Industry Function Graph pattern ids from [`_data/ifm-patterns.csv`](https://github.com/DIDAS-swiss/use-case-repository/blob/main/_data/ifm-patterns.csv) |
 | `implementations` | no | `"<url> (<how far: demo, sandbox, pilot, production>)"`, one per implementation |
 | `external_refs` | no | entries that describe the use case in other lists, `"<reference> (<status at the source>)"`, for example `"BJ-v41-001 (LAUNCH)"`; followed by `[variant]` where the entry describes a variant of the use case, for example `"FB-EID-E21-001 [variant]"`. Only lists in [`_data/external-sources.csv`](https://github.com/DIDAS-swiss/use-case-repository/blob/main/_data/external-sources.csv), whose owners agreed to be named; *Check data* rejects other references. One reference may appear on several use cases |
+| `contexts` | no | ids of consultation instances that take the use case over although its sectors do not match theirs, for example `bag-alterspruefung-tabak`. An instance created from the [consultation template](https://github.com/DIDAS-swiss/trust-consultation-template) syncs every use case that names its id |
 | `glossary_terms` | no | DIDAS Glossary term ids from [`_data/glossary-terms.csv`](https://github.com/DIDAS-swiss/use-case-repository/blob/main/_data/glossary-terms.csv), for example `issuer`, `verifier`; linked on the entry page |
 | `created`, `updated` | yes | `YYYY-MM-DD` |
 

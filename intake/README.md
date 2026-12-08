@@ -71,6 +71,7 @@ Further columns:
 | `background`, `background_de` | legal and programme context, project-specific dates |
 | `missing_terms` | terms the DIDAS Glossary does not define yet, each as `term — meaning`, separated by ` \| `; they become glossary requests (see [CONTRIBUTING.md](../CONTRIBUTING.md#glossary-requests)) |
 | `external_refs` | entries in other use-case lists, `<reference> (<status>)`, followed by `[variant]` where the entry describes a variant, separated by `;`, for example `BJ-v41-001 (LAUNCH); FB-EID-E21-044 [variant]`; only lists in `_data/external-sources.csv` |
+| `contexts` | ids of consultation instances that take the use case over although its sectors do not match theirs, separated by `;`, for example `bag-alterspruefung-tabak`; an instance created from the [consultation template](https://github.com/DIDAS-swiss/trust-consultation-template) syncs every use case that names its id. The column does not reach the issue |
 | `dependencies` | `e-id` or `trust-infrastructure`: links the [dependencies page](../dependencies.md) instead of repeating the shared timing |
 
 Placeholders such as "no official figure" stay in the file but are left out of
