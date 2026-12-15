@@ -105,14 +105,16 @@ Findings:
 7. The record is published (`publicationLevel`: Public) with the access right
    *Restricted*; it lists no documentation, landing page or distribution.
 8. I14Y publishes version 1.0.0 in two forms whose property names differ. The
-   structure export of the I14Y API (federated in this repository) uses
+   structure export of the I14Y API uses
    `dwelling_address`, `issuing_municipality`, `move_data`, `person_Information`,
    `simple_Proof_Of_Residence` and `issuing_date`. The Linked Data form on
    `register.ld.admin.ch` uses `dwellingAddress`, `issuingMunicipality`,
    `moveData`, `personInformation`, `simpleProofOfResidence` and `issue_date`
    (identifier `issueance_date`); `comesFrom` has the identifier `comes_from`.
    Which names an issuer uses in the credential is open. The table above uses the
-   names of the API export.
+   names of the API export. Both forms are federated in this repository
+   (`structure.ttl` and `structure-lindas.nt`); `scripts/i14y_sync.py` lists the
+   differing paths in the schema section below at every sync.
 9. In the Linked Data form, nine `rdfs:comment` texts tagged as German
    (`@de`) are in French, e.g. for `issue_date`: "Date de délivrance de
    l'attestation".
