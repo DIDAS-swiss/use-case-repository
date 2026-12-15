@@ -13,7 +13,9 @@ name: Sync project board
 on:
   issues:
     types: [opened, edited, labeled, unlabeled, closed, reopened]
-  pull_request_target:
+  # pull_request, not pull_request_target: runs from branches of this
+  # repository get the secret; runs from forks do not, and only warn.
+  pull_request:
     types: [opened, reopened, ready_for_review, closed, labeled, unlabeled]
   workflow_dispatch:
 
@@ -218,7 +220,17 @@ jobs:
               core.info(`#${content.number}: type ${type || '-'}, status ${status || item.status?.name || '-'}, sector ${sector || '-'}, group ${group || '-'}`);
             }
 
-            let project = await loadProject();
+            // A rejected token (expired or revoked) fails a manual run; on issue and
+            // pull request events it is only a warning, as a missing token is.
+            let project;
+            try {
+              project = await loadProject();
+            } catch (e) {
+              if (e.status !== 401) throw e;
+              const msg = 'PROJECT_TOKEN was rejected (401 Bad credentials): it has expired or was revoked. Renew it, see PROJECT.md, One-time setup. The project board was not updated.';
+              if (context.eventName === 'workflow_dispatch') { core.setFailed(msg); } else { core.warning(msg); }
+              return;
+            }
             if (context.eventName === 'workflow_dispatch') {
               await ensureField(project, 'Status', STATUS);
               // 'Type' is reserved: GitHub Projects use it for issue types.

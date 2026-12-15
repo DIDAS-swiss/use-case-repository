@@ -97,6 +97,10 @@ without this.
    It creates the fields, writes the description and README, and adds the
    existing issues and pull requests. From then on it runs on every issue and
    pull request event.
+
+   When the token expires or is revoked, the event runs only warn ("PROJECT_TOKEN
+   was rejected") and the board stops updating. Create a new token as in step 1,
+   replace the secret and run the workflow once by hand to catch up.
 4. **Views** cannot be created through GitHub's API. Create them once, from the
    board's view menu:
 
