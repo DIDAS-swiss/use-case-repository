@@ -13,12 +13,12 @@ issuer_type: federal
 vct_values: ["urn:vct:ch.admin.bcs.betaid", "betaid-sdjwt"]
 i14y_dataset: urn:vct:ch.admin.bcs.betaid
 i14y_id: f7223759-b198-41eb-96be-3f3bd54689fb
-schema_refs: [https://swiyu-admin-ch.github.io/cookbooks/how-to-use-beta-id/]
+schema_refs: [https://swiyu-admin-ch.github.io/cookbooks/how-to-use-beta-id/, https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/6d8f7f8422e5bf6c48186005b6835c078f762a67/rulebooks/pid/pid-rulebook.md, https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims]
 claims: [family_name, given_name, birth_date, age_over_16, age_over_18, age_over_65, age_birth_year, sex, place_of_origin, birth_place, nationality, portrait, personal_administrative_number, additional_person_info, document_number, issuance_date, expiry_date, reference_id_type, referende_id_expiry_date, verification_type, verification_organization, issuing_authority, issuing_country]
 used_by: []
 demand_issues: []
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-15
 ---
 
 # Beta-ID
@@ -93,6 +93,63 @@ conforms to, is the federated schema below.
   the dataset's I14Y contact.
 - **Glossary**: [Beta-ID](https://didas-swiss.github.io/didas-glossary/#term:beta-id).
 
+### Mapping to the EU PID (for information)
+
+The I14Y structure of the Beta-ID is authoritative. The mapping to the EU PID is
+for information only: it shows where a verifier that also reads EU PIDs has to
+translate. It does not ask the Beta-ID or the e-ID to adopt PID names or values.
+
+State 2026-12-15. Source: the I14Y structure of the Beta-ID (version 1.0.0),
+which has the attribute set of the coming e-ID. Target: the EU Person
+Identification Data (PID) in the SD-JWT VC encoding of the
+[PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/6d8f7f8422e5bf6c48186005b6835c078f762a67/rulebooks/pid/pid-rulebook.md), version 1.7 of 17 July 2026, section 4.1.1; definitions
+from sections 2.2 to 2.5. The method is that of the
+[credential template](https://github.com/DIDAS-swiss/use-case-repository/blob/main/credentials/_template.md): matching names do not establish semantic
+equivalence.
+
+| Source concept (I14Y) | Target concept (PID, SD-JWT VC) | Relationship | Transformation | Source reference |
+|---|---|---|---|---|
+| `family_name` (personOfficialName) | `family_name` | partially equivalent | the Swiss official name against the PID's current last name(s); scope to be checked | PID 2.2, 4.1.1 |
+| `given_name` (personFirstName) | `given_name` | partially equivalent | the PID includes middle names; whether the Swiss first names match is to be checked | PID 2.2, 4.1.1 |
+| `birth_date` | `birthdate` | different representation | rename only; ISO 8601 date in both | PID 2.2, 4.1.1; OIDC 5.1 |
+| `birth_place` (string) | `place_of_birth` (object with `country`, `region`, `locality`) | transformation required | a string must be split into at least one of the three members | PID 2.2, 4.1.1 |
+| `nationality` (string, 0..n) | `nationalities` (array of alpha-2 codes) | different representation | collect the values into an array; codes `QU` and `QS` for unknown and none exist only in the PID | PID 2.2, 3.1.3, 4.1.1 |
+| `portrait` (base64binary) | `picture` (data URL, JPEG) | transformation required | wrap as a data URL; image format and the quality requirement of ISO/IEC 39794-5 to be checked | PID 2.2, 4.1.1 |
+| `sex` (code list DV_SEXE, eCH-0044: 1 male, 2 female, 3 undefined) | `sex` (number: 0 not known, 1 male, 2 female, 3 other, 4 inter, 5 diverse, 6 open, 9 not applicable) | partially equivalent | codes 1 and 2 match; code 3 means *undefined* in the source and *other* in the PID, so it cannot be copied | PID 2.3, 4.1.1; I14Y DV_SEXE |
+| `personal_administrative_number` (AHV number) | `personal_administrative_number` | partially equivalent | same claim name; the PID leaves the number scheme to the member state; whether a social insurance number may be disclosed in this role is a legal question | PID 2.3, 4.1.1 |
+| `document_number` (Beta-ID number) | `document_number` | equivalent | none | PID 2.5, 4.1.1 |
+| `issuance_date` | `date_of_issuance` | different representation | rename only | PID 2.5, 4.1.1 |
+| `expiry_date` | `date_of_expiry` | different representation | rename only | PID 2.5, 4.1.1 |
+| `issuing_authority` | `issuing_authority` | equivalent | none | PID 2.4, 4.1.1 |
+| `issuing_country` | `issuing_country` | equivalent | none | PID 2.4, 4.1.1 |
+| `age_over_16`, `age_over_18`, `age_over_65` (string `true`/`false`) | – | no equivalent | the PID Rulebook removed the age attributes in version 1.1 (CIR 2024/2977) | PID change log 1.1 |
+| `age_birth_year` | – | no equivalent | as above | PID change log 1.1 |
+| `place_of_origin` | – | no equivalent | the Swiss place of origin (Heimatort) is not the place of birth | I14Y |
+| `additional_person_info` | – | no equivalent | – | I14Y |
+| `reference_id_type`, `referende_id_expiry_date` | – | no equivalent | the identity document the e-ID was issued on | I14Y |
+| `verification_type`, `verification_organization` | – | no equivalent | how and by whom the identity was verified | I14Y |
+| – | `address.*` (resident address), `birth_family_name`, `birth_given_name`, `email`, `phone_number`, `issuing_jurisdiction` | no equivalent in the source | optional in the PID | PID 2.3, 2.5, 4.1.1 |
+
+Differences for a verifier that reads both:
+
+1. The core identity attributes have a PID counterpart; most need a rename or a
+   transformation, not only a copy. The Beta-ID keeps names close to the PID data
+   identifiers (`birth_date`, `nationality`, `expiry_date`), not to its SD-JWT VC
+   claim names (`birthdate`, `nationalities`, `date_of_expiry`).
+2. **`sex` code 3 differs in meaning.** I14Y code 3 (*unbestimmt*, eCH-0044) and PID code 3
+   (*other*) are the same number with different meanings. A verifier that reads
+   both must map by meaning, not by code.
+3. The age attributes, which make the Beta-ID usable for age checks without the
+   birth date, have no PID counterpart since PID Rulebook 1.1. Several I14Y
+   concepts are named `PID_…` (e.g. `PID_AGE_OVER_18`, `PID_PLACE_OF_ORIGIN`);
+   the name does not establish equivalence with the current PID.
+4. All attributes except the AHV number have cardinality 0..n in the I14Y
+   structure, including `birth_date` and `family_name`. The PID makes
+   `family_name`, `given_name`, `birth_date`, `birth_place`, `nationality` and
+   `portrait` mandatory (section 2.2).
+5. The Beta-ID carries no resident address. Use cases that need an address
+   need another credential, such as the [residence confirmation](residence-confirmation.md).
+
 ## Supply status
 
 `available` in the swiyu **sandbox** (test environment): anyone can obtain a
@@ -111,3 +168,6 @@ Not relied on by any use case as evidence. It is the test stand-in for the
 - [How to use Beta-ID for my business](https://swiyu-admin-ch.github.io/cookbooks/how-to-use-beta-id/), swiyu cookbook
 - [swiyu release note, 2026-06-25](https://swiyu-admin-ch.github.io/2026/06/25/new-versions-released.html): `vct` activation
 - [DIDAS Glossary: Beta-ID](https://didas-swiss.github.io/didas-glossary/#term:beta-id)
+- [PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/6d8f7f8422e5bf6c48186005b6835c078f762a67/rulebooks/pid/pid-rulebook.md), EUDI attestation rulebooks catalog, version 1.7, 17 July 2026 (commit 6d8f7f8), sections 2.2 to 2.5, 3.1.3 and 4.1.1, change log
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims), section 5.1 Standard Claims
+- [I14Y concept DV_SEXE 2.0.0](https://www.i14y.admin.ch/de/catalog/concepts/08dae1d6-4aab-d80c-96cc-4400b6cdae38/description), code list retrieved through the public I14Y API on 2026-12-15
