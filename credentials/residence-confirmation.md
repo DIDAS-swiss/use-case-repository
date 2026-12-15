@@ -94,9 +94,20 @@ Findings:
    [SD-JWT VC draft 25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25)
    requires a collision-resistant name (RFC 7515, section 2) for `vct`. The draft
    is not yet an RFC.
-4. The identifier contains "residency-permit", the content is a residence
-   confirmation of the municipality (title on I14Y: *Einfache
-   Wohnsitzbestätigung*).
+4. **Risk of confusion.** The identifier contains "residency-permit", the
+   content is a residence confirmation of the municipality (title on I14Y:
+   *Einfache Wohnsitzbestätigung*). In Swiss federal usage, "residence permit"
+   is the migration permit for foreign nationals (permit B, *Aufenthaltsbewilligung*),
+   issued under migration law by the canton (SEM). That is a different document,
+   with a different issuer and a different verifier question: the residence
+   confirmation attests where a person is registered, a residence permit attests
+   a foreign national's right to stay. The backlog already holds a separate
+   *Residence permit credential* ([cross-border residence-status check](https://github.com/DIDAS-swiss/use-case-repository/issues/29))
+   and an *S permit (Ausweis S) credential* ([protection status S](https://github.com/DIDAS-swiss/use-case-repository/issues/53)).
+   A verifier who selects a credential type by its `vct` can request the wrong
+   credential, and a wallet or a catalogue that shows the identifier rather than
+   the title can mislead the holder. Whether DVS will change the identifier
+   before the structure leaves status *Candidate* is open.
 5. The I14Y structure does not state which attributes are selectively
    disclosable. Vehicle leasing needs only `dwelling_address` and
    `move_data.arrival_date`.
@@ -142,4 +153,5 @@ Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/i
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims), section 5.1 Standard Claims
 - [SD-JWT-based Verifiable Credentials, draft-ietf-oauth-sd-jwt-vc-25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25), November 2026
 - [I14Y Linked Data: structure of urn:vct:ch.egovernment.residency-permit-simple](https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure), LINDAS, retrieved 2026-12-15
+- [Residence permit (B permit), EU/EFTA nationals](https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_b_eu_efta.html), State Secretariat for Migration SEM, retrieved 2026-12-15
 - [OOTS data model Proof of domicile 0.0.1](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
