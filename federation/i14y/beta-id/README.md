@@ -40,3 +40,9 @@ Exports: [`structure.ttl`](structure.ttl) (SHACL, Turtle) · [`structure.jsonld`
 | `verification_organization` | Identity verification by · Identitätsprüfung durch · Vérification d'identité par · Procedura di verifica del'identità tramite | string | 0..n | GENERAL_TEXT_MEDIUM 1.0.0 |
 | `issuing_authority` | Issuing authority · Ausgabestelle · Autorité de délivrance · Autorità di emissione | string | 0..n | GENERAL_TEXT_MEDIUM 1.0.0 |
 | `issuing_country` | Issuing country · Herausgebender Staat · Pays d'émission · Paese di emissione |  | 0..n | [ST_ISO_3166_ALPHA_2_2024 1.0.0](https://www.i14y.admin.ch/de/catalog/concepts/08dc79aa-981b-7d9b-a00c-63519522b3c3/description) |
+
+## Linked Data form
+
+I14Y also publishes the structure as Linked Data on `register.ld.admin.ch` (LINDAS): [`structure-lindas.nt`](structure-lindas.nt).
+
+In the LINDAS form, the identifier (`dct:identifier`) differs from the last part of the path: `ch_admin_beta_id/referende_id_expiry_date` → `reference_id_expiry_date`.

@@ -9,7 +9,10 @@ I14Y API and writes, under federation/i14y/<credential-id>/:
   structure.jsonld the structure (SHACL shapes), as published, key-sorted
   structure.ttl    the same structure in Turtle, as published
   schema.json      a compact attribute list derived from the structure
-  README.md        the attribute list as a table, readable on GitHub
+  structure-lindas.nt  the same structure as I14Y publishes it as Linked Data on
+                   register.ld.admin.ch (LINDAS), sorted N-Triples
+  README.md        the attribute list as a table, readable on GitHub, and the
+                   property paths in which the two published forms differ
 
 and copies README.md's table to _includes/i14y/<credential-id>.md, where the
 site layout picks it up. It also lists every credential dataset on I14Y (any
@@ -29,10 +32,15 @@ import json
 import pathlib
 import re
 import sys
+import urllib.parse
 import urllib.request
 
 API = "https://api.i14y.admin.ch/api/public/v1"
 CATALOG = "https://www.i14y.admin.ch/de/catalog"
+REPO_BLOB = "https://github.com/DIDAS-swiss/use-case-repository/blob/main"
+LINDAS_SPARQL = "https://register.ld.admin.ch/query"
+LINDAS_GRAPH = "https://lindas.admin.ch/fso/i14y"
+LINDAS_DATASET = "https://register.ld.admin.ch/i14y/dataset/"
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGS = ("en", "de", "fr", "it")
 
@@ -47,6 +55,83 @@ def get(url, raw=False):
     with urllib.request.urlopen(req, timeout=120) as resp:
         body = resp.read().decode("utf-8")
     return body if raw else json.loads(body)
+
+
+def lindas(urn):
+    """The dataset and its structure (shapes and property shapes) as published on
+    LINDAS, as sorted N-Triples; None if LINDAS does not answer."""
+    d = LINDAS_DATASET + urn
+    query = ("PREFIX dct: <http://purl.org/dc/terms/> PREFIX sh: <http://www.w3.org/ns/shacl#> "
+             f"CONSTRUCT {{ ?s ?p ?o }} WHERE {{ GRAPH <{LINDAS_GRAPH}> {{ "
+             f"{{ BIND(<{d}> AS ?s) }} UNION {{ BIND(<{d}/structure> AS ?s) }} UNION "
+             f"{{ <{d}/structure> dct:hasPart ?s }} UNION {{ <{d}/structure> dct:hasPart/sh:property ?s }} "
+             "?s ?p ?o } }")
+    req = urllib.request.Request(LINDAS_SPARQL, data=urllib.parse.urlencode({"query": query}).encode(),
+                                 headers={"User-Agent": "didas-use-case-repository i14y-sync",
+                                          "Accept": "application/n-triples"})
+    try:
+        with urllib.request.urlopen(req, timeout=120) as resp:
+            body = resp.read().decode("utf-8")
+    except OSError as e:
+        print(f"LINDAS: no answer for {urn} ({e}); structure-lindas.nt left as it is")
+        return None
+    lines = sorted({l.strip() for l in body.splitlines() if l.strip() and not l.startswith("#")})
+    return "\n".join(lines) + "\n" if lines else None
+
+
+def paths(base, pairs):
+    """{property path relative to <dataset>/structure/: identifier} from (subject, path, identifier)."""
+    prefix = base + "/structure/"
+    return {p[len(prefix):]: i for p, i in pairs if p.startswith(prefix)}
+
+
+def lindas_paths(nt, base):
+    path_of, ident = {}, {}
+    for l in nt.splitlines():
+        m = re.match(r'<([^>]+)> <([^>]+)> (.+) \.$', l)
+        if not m:
+            continue
+        s, p, o = m.groups()
+        if p == SH + "path":
+            path_of[s] = o.strip("<>")
+        elif p == DCT + "identifier":
+            ident[s] = o.split('"')[1] if o.startswith('"') else ""
+    return paths(base, [(path_of[s], ident.get(s, "")) for s in path_of])
+
+
+def api_paths(graph, base):
+    out = []
+    for n in graph:
+        for p in n.get(SH + "path") or []:
+            i = (n.get(DCT + "identifier") or [{}])[0].get("@value", "")
+            out.append((p["@id"], i))
+    return paths(base, out)
+
+
+def compare(api, lin, link="structure-lindas.nt"):
+    """Markdown on how the API export and the LINDAS form differ."""
+    lines = ["## Linked Data form", "",
+             f"I14Y also publishes the structure as Linked Data on `register.ld.admin.ch` "
+             f"(LINDAS): [`structure-lindas.nt`]({link}).", ""]
+    only_api = sorted(set(api) - set(lin))
+    only_lin = sorted(set(lin) - set(api))
+    ident = sorted(k for k in set(api) & set(lin) if lin[k] and lin[k] != k.rsplit("/", 1)[-1])
+    ident += sorted(k for k in only_lin if lin[k] and lin[k] != k.rsplit("/", 1)[-1])
+    if not (only_api or only_lin or ident):
+        lines.append("Both forms use the same property paths.")
+        return "\n".join(lines) + "\n"
+    if only_api or only_lin:
+        lines += ["The two forms differ in these property paths:", "",
+                  "| Only in the API export | Only in the LINDAS form |", "|---|---|"]
+        for i in range(max(len(only_api), len(only_lin))):
+            a = f"`{only_api[i]}`" if i < len(only_api) else ""
+            b = f"`{only_lin[i]}`" if i < len(only_lin) else ""
+            lines.append(f"| {a} | {b} |")
+        lines.append("")
+    if ident:
+        lines += ["In the LINDAS form, the identifier (`dct:identifier`) differs from the last part of the path: "
+                  + ", ".join(f"`{k}` → `{lin[k]}`" for k in ident) + "."]
+    return "\n".join(lines) + "\n"
 
 
 def front_matter(path):
@@ -220,6 +305,14 @@ def sync(path, concepts):
     schema = {"credential": credential_id, "dataset": record["identifiers"][0],
               "dataset_url": dataset_url, **schema}
     table = render(credential_id, record, schema, dataset_url)
+    base = LINDAS_DATASET + record["identifiers"][0]
+    nt = lindas(record["identifiers"][0])
+    if nt is None and (out / "structure-lindas.nt").exists():
+        nt = (out / "structure-lindas.nt").read_text(encoding="utf-8")
+    api, lin = (api_paths(graph, base), lindas_paths(nt, base)) if nt else ({}, {})
+    linked = compare(api, lin) if nt else ""
+    blob = f"{REPO_BLOB}/federation/i14y/{credential_id}/structure-lindas.nt"
+    linked_page = ("\n" + compare(api, lin, blob).replace("## Linked Data form", "#### Linked Data form")) if nt else ""
     title = (record.get("title") or {}).get("en") or (record.get("title") or {}).get("de") or credential_id
 
     dump = lambda o: json.dumps(o, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
@@ -235,14 +328,17 @@ def sync(path, concepts):
             f"Exports: [`structure.ttl`](structure.ttl) (SHACL, Turtle) · "
             f"[`structure.jsonld`](structure.jsonld) · [`schema.json`](schema.json) (compact) · "
             f"[`dataset.json`](dataset.json) (dataset record)\n\n" + table
+            + ("\n" + linked if linked else "")
         ),
-        ROOT / "_includes" / "i14y" / f"{credential_id}.md": table,
+        ROOT / "_includes" / "i14y" / f"{credential_id}.md": table + linked_page,
     }
     # The Turtle export is only rewritten when the structure itself changed,
     # so a reordered serialisation never shows up as a change.
     old_graph = (out / "structure.jsonld").read_text(encoding="utf-8") if (out / "structure.jsonld").exists() else None
     if old_graph != files[out / "structure.jsonld"] or not (out / "structure.ttl").exists():
         files[out / "structure.ttl"] = ttl
+    if nt:
+        files[out / "structure-lindas.nt"] = nt
 
     changed = []
     for f, content in files.items():

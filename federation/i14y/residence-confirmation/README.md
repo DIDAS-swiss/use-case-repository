@@ -66,3 +66,20 @@ Exports: [`structure.ttl`](structure.ttl) (SHACL, Turtle) · [`structure.jsonld`
 |---|---|---|---|---|
 | `issuing_date` | Issue Date · Ausstelldatum · Date de délivrance · Rilasciato il | date | 1..1 | [issuanceDate 1.0.0](https://www.i14y.admin.ch/de/catalog/concepts/2c8ecd25-db10-4c33-933d-f629e2d91127/description) |
 | `issuing_authority` | Issuing Authority · Ausstellende Behörde · Autorité d'établissement · Autorità di emissione | token | 1..1 | [issuingAuthority 1.0.0](https://www.i14y.admin.ch/de/catalog/concepts/2281e447-0d31-470b-927d-3a2cfccf7b3e/description) |
+
+## Linked Data form
+
+I14Y also publishes the structure as Linked Data on `register.ld.admin.ch` (LINDAS): [`structure-lindas.nt`](structure-lindas.nt).
+
+The two forms differ in these property paths:
+
+| Only in the API export | Only in the LINDAS form |
+|---|---|
+| `imported_dataset/dwelling_address` | `imported_dataset/dwellingAddress` |
+| `imported_dataset/issuing_municipality` | `imported_dataset/issuingMunicipality` |
+| `imported_dataset/move_data` | `imported_dataset/moveData` |
+| `imported_dataset/person_Information` | `imported_dataset/personInformation` |
+| `imported_dataset/simple_Proof_Of_Residence` | `imported_dataset/simpleProofOfResidence` |
+| `simpleProofOfResidenceType/issuing_date` | `simpleProofOfResidenceType/issue_date` |
+
+In the LINDAS form, the identifier (`dct:identifier`) differs from the last part of the path: `moveDataType/comesFrom` → `comes_from`, `simpleProofOfResidenceType/issue_date` → `issueance_date`.
