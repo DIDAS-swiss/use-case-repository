@@ -111,7 +111,7 @@ can check an eLFA with ASTRA's [LicenceCheck](https://licencecheck.astra.admin.c
 Needed by [learner-driver carsharing](https://github.com/DIDAS-swiss/use-case-repository/issues/76).
 Checked at traffic stops through LicenceCheck; the traffic-control use case
 ([#40](https://github.com/DIDAS-swiss/use-case-repository/issues/40)) is about
-the full driving licence and lists the eLFA as excluded. Also considered as an
+the full driving licence and does not list the eLFA. Also considered as an
 age-proof option ([#52](https://github.com/DIDAS-swiss/use-case-repository/issues/52)).
 
 ## Sources

@@ -150,7 +150,7 @@ def known(ids, table, what, title, warnings):
 
 
 LIST_FIELDS = ("sectors", "ambition_levels", "trust_flows", "ifm_patterns", "i14y_credentials",
-               "credentials_reused", "credentials_new", "credentials_excluded", "related_use_cases",
+               "credentials_reused", "credentials_new", "related_use_cases",
                "upstream_use_cases", "downstream_use_cases", "variant_of", "glossary_terms")
 
 LIGHTHOUSE_LABELS = ("lighthouse", "lighthouse-candidate")
@@ -281,7 +281,7 @@ def issue(c, batch, warnings, published_path=None, numbers=None):
         return "\n".join(f"- `{x}`" + (f" (#{numbers[x]})" if x in numbers else "") for x in c.get(key) or [])
 
     creds = [listed_text("credentials")]
-    for label, key in (("Reused", "credentials_reused"), ("New", "credentials_new"), ("Deliberately excluded", "credentials_excluded")):
+    for label, key in (("Reused", "credentials_reused"), ("New", "credentials_new")):
         if c.get(key):
             creds.append(f"- **{label}**: " + ", ".join(cred(x) for x in c[key]))
     on_i14y = list(c.get("i14y_credentials") or [])

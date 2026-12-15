@@ -145,7 +145,7 @@ body:
     id: credentials
     attributes:
       label: Credentials needed (optional)
-      description: Which credentials carry the facts above? Say which are reused from another use case, which are new, and which are deliberately not requested. Required before a use case is qualified.
+      description: Which credentials carry the facts above? Say which are reused from another use case and which are new. List only credentials that create value in this use case. Required before a use case is qualified.
   - type: dropdown
     id: described_credentials
     attributes:

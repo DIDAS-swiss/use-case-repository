@@ -50,20 +50,20 @@ def credentials_named(text, label):
     return [a or b for a, b in found]
 
 
-def credentials_table(reused, new, excluded, claims_needed):
+def credentials_table(reused, new, claims_needed):
     """The entry's «Credentials» table. Its «Claims needed» column is generated from
     claims_needed (<credential-id>#<claim-id>), so the two cannot drift apart."""
-    if not (reused or new or excluded):
+    if not (reused or new):
         return ""
     by_cred = {}
     for item in claims_needed:
         cred, _, claim = str(item).partition("#")
         by_cred.setdefault(cred, []).append(claim)
     rows = ["| Credential | In this use case | Claims needed |", "|---|---|---|"]
-    for role, ids_ in (("reused", reused), ("new", new), ("excluded", excluded)):
+    for role, ids_ in (("reused", reused), ("new", new)):
         for c in ids_:
             title = links.CREDENTIALS.get(c, c)
-            claims = ", ".join(f"`{x}`" for x in by_cred.get(c, [])) or ("to be defined" if role != "excluded" else "")
+            claims = ", ".join(f"`{x}`" for x in by_cred.get(c, [])) or "to be defined"
             rows.append(f"| [{title}](../credentials/{c}.md) | {role} | {claims} |")
     return "\n".join(rows)
 
@@ -81,9 +81,8 @@ def draft(body, number, labels=()):
     described = links.chosen("described_credentials", f.get("described_credentials"))
     reused = [c for c in credentials_named(f.get("credentials"), "Reused") if c in known_creds]
     new = [c for c in credentials_named(f.get("credentials"), "New") if c in known_creds]
-    excluded = [c for c in credentials_named(f.get("credentials"), "Deliberately excluded") if c in known_creds]
     for c in described:
-        if c not in reused + new + excluded:
+        if c not in reused + new:
             new.append(c)
 
     def relations(key):
@@ -108,7 +107,7 @@ def draft(body, number, labels=()):
         "title_it": titles.get("IT", "").strip() or None,
         "stage": "signal", "ambition_levels": als, "sectors": sectors,
         "domain_steward": "vacant", "proposed_by": f.get("organisation") or None, "intake_issue": number,
-        "credentials_reused": reused, "credentials_new": new, "credentials_excluded": excluded,
+        "credentials_reused": reused, "credentials_new": new,
         "claims_needed": [],
         "related_use_cases": related, "upstream_use_cases": upstream, "downstream_use_cases": downstream,
         "variant_of": variant_of,
@@ -135,7 +134,7 @@ def draft(body, number, labels=()):
     process = f.get("process_flow") or ""
     if f.get("design_basis"):
         process += ("\n\n" if process else "") + "**Design basis**: " + f["design_basis"]
-    creds = credentials_table(reused, new, excluded, fm.get("claims_needed") or [])
+    creds = credentials_table(reused, new, fm.get("claims_needed") or [])
     if f.get("credentials"):
         creds += ("\n\n" if creds else "") + f["credentials"]
     if f.get("schemas"):

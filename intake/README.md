@@ -43,7 +43,7 @@ Free-text fields (`summary`, `actors`, `credentials`, `governance`, `demand`,
 A batch can also be a CSV file, one candidate per row, with the column names of the
 use-case front matter and body: `title`, `title_de`, `title_fr`, `title_it`,
 `ambition_levels`, `sectors`, `credentials_reused`, `credentials_new`,
-`credentials_excluded`, `related_use_cases` (lists separated by `;`), and
+`related_use_cases` (lists separated by `;`), and
 `summary`, `summary_de`, `outcome`, `outcome_de`, `actors`, `process_flow`,
 `design_basis`, `credentials`, `legal_basis`, `trust_frameworks`,
 `verifier_governance`, `sensitive_attributes`, `relying_parties`,
