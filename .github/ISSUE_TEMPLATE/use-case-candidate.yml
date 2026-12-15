@@ -7,12 +7,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for proposing a use case. The first six questions are enough to file it:
+        The first six questions are enough to file a use case:
         the decision, a short summary, who is involved, the facts to prove, why it matters,
         and how far the evidence goes. An idea without evidence yet is welcome: choose
         *Hypothesis* and say what you expect. Plain prose is fine; "unknown" is a valid answer.
         A curator or working group adds the details further down later
         (see [GOVERNANCE.md](https://github.com/DIDAS-swiss/use-case-repository/blob/main/GOVERNANCE.md)).
+        Text in this repository follows the [editorial policy](https://github.com/DIDAS-swiss/use-case-repository/blob/main/EDITORIAL_POLICY.md).
 
         Please first check the [backlog](https://didas-swiss.github.io/use-case-repository/backlog.html) for duplicates.
   - type: input

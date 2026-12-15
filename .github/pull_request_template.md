@@ -15,3 +15,4 @@ Closes #
 - [ ] Cross-references kept in step (`credentials_*` ↔ `used_by`)
 - [ ] Sources given for legal bases and supply status
 - [ ] Changelog entry in `changelog/`
+- [ ] Text reviewed against [EDITORIAL_POLICY.md](https://github.com/DIDAS-swiss/use-case-repository/blob/main/EDITORIAL_POLICY.md), section 13

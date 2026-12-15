@@ -8,6 +8,23 @@ You do not need to write an entry to contribute. A *Use-case candidate* or
 *Credential need* issue is a complete contribution, and a curator will help
 structure it. This guide is for anyone who opens the pull request.
 
+## Language and editorial policy
+
+All text in this repository follows [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md):
+entries, templates, issue forms, issues, pull requests, comments and text that
+scripts generate. The policy is common to the DIDAS repositories. This guide
+sets the structure of an entry; the policy sets the language, the handling of
+normative statements and the separation of Swiss and EU material. Where this
+guide is more specific, for example on the body headings or on sources, both
+apply.
+
+`python3 scripts/editorial_check.py --changed origin/main` lists the patterns
+from the policy that can be found mechanically (listed expressions, contrasts,
+em dashes, `ß`, American spellings) in the files a branch changes. A finding is
+a prompt for review: names, quotations and identifiers keep their original
+spelling. The *Editorial check* workflow runs the same check on each pull
+request and reports without failing.
+
 ## The form is the structure
 
 Every use case starts as an issue in the fields of the
@@ -311,3 +328,4 @@ Write for the decision:
 - [ ] Sources given for legal bases and supply status
 - [ ] Changelog entry in `changelog/`
 - [ ] `Closes #N` for the intake issue
+- [ ] Text reviewed against [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md), section 13

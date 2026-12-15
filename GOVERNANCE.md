@@ -8,7 +8,7 @@ repository, and follows the intake model of the
 
 ## Principles
 
-1. **Issues are intake, the pull request is the governance artifact, merge to
+1. **Issues are intake, the pull request is the governance artefact, merge to
    `main` is publication.** Every decision is recorded in issue and PR history.
 2. **Low threshold to enter, stronger controls to advance.** Anyone can propose a
    use case or signal a need. Moving an entry up the lifecycle needs evidence and
@@ -182,6 +182,12 @@ for a split. The intake adds the review to the issue's comment. A recommendation
 is not a decision: it does not close, open or merge issues, and it does not
 change stages, working groups or lighthouse selections. Splits, merges and
 parking are decided by the working group or a curator, issue by issue.
+
+Curators review the text of a pull request against
+[EDITORIAL_POLICY.md](EDITORIAL_POLICY.md) before merging. Editorial corrections
+and changes that alter technical, semantic, legal or normative meaning go in
+separate pull requests, so that a change of meaning is reviewed as one
+(policy, section 14).
 
 Shared dependencies, such as the timing of the state e-ID, are kept once on the
 [dependencies page](dependencies.md).
