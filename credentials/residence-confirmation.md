@@ -80,8 +80,11 @@ compares only the names of the same data. "–" means: no counterpart.
 
 Findings:
 
-1. The I14Y dataset declares no conformity with another standard (field
-   `conformsTo` empty).
+1. The dataset declares no conformity with an external standard: in the record
+   of the I14Y API `conformsTo` is empty, in the Linked Data record it names only
+   the dataset's own structure. 15 attributes refer to I14Y concepts; of these,
+   only the nationality code list (`ST_ISO_3166_ALPHA_2_2024`) follows an
+   international standard (ISO 3166-1 alpha-2).
 2. Attribute names mix snake_case and camelCase (`person_Information`,
    `simple_Proof_Of_Residence`, `comesFrom` next to `goes_to`). SD-JWT VC, the PID
    and OpenID Connect use snake_case.
@@ -101,6 +104,18 @@ Findings:
    English, but title and description exist only in German.
 7. The record is published (`publicationLevel`: Public) with the access right
    *Restricted*; it lists no documentation, landing page or distribution.
+8. I14Y publishes version 1.0.0 in two forms whose property names differ. The
+   structure export of the I14Y API (federated in this repository) uses
+   `dwelling_address`, `issuing_municipality`, `move_data`, `person_Information`,
+   `simple_Proof_Of_Residence` and `issuing_date`. The Linked Data form on
+   `register.ld.admin.ch` uses `dwellingAddress`, `issuingMunicipality`,
+   `moveData`, `personInformation`, `simpleProofOfResidence` and `issue_date`
+   (identifier `issueance_date`); `comesFrom` has the identifier `comes_from`.
+   Which names an issuer uses in the credential is open. The table above uses the
+   names of the API export.
+9. In the Linked Data form, nine `rdfs:comment` texts tagged as German
+   (`@de`) are in French, e.g. for `issue_date`: "Date de délivrance de
+   l'attestation".
 
 The EU Once-Only Technical System has a data model
 [*Proof of domicile*](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
@@ -124,4 +139,5 @@ Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/i
 - [PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md), EUDI attestation rulebooks catalog, version 1.6, 1 July 2026
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims), section 5.1 Standard Claims
 - [SD-JWT-based Verifiable Credentials, draft-ietf-oauth-sd-jwt-vc-25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25), November 2026
+- [I14Y Linked Data: structure of urn:vct:ch.egovernment.residency-permit-simple](https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure), LINDAS, retrieved 2026-12-15
 - [OOTS data model Proof of domicile 0.0.1](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
