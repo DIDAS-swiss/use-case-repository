@@ -50,6 +50,47 @@ published by Digital Public Services Switzerland (DVS), registration status
 The pre-study's mockup used the illustrative identifier `ch.schema.residence.simple.v1`;
 the published credential type (`vct`) is `urn:vct:ch.egovernment.residency-permit-simple`.
 
+### Why international semantic interoperability matters
+
+Facts:
+
+- Switzerland is not legally obliged to adopt the eIDAS Regulation. Given its
+  close economic and social ties with most EU member states, it has an interest
+  in designing its electronic identity system to be interoperable with that of
+  the EU ([Botschaft 23.073](https://www.fedlex.admin.ch/eli/fga/2023/2842/de), section 3).
+- BGEID Art. 32 allows the Federal Council to conclude international treaties to
+  facilitate the use of the Swiss E-ID, its legal recognition abroad and the
+  recognition of foreign E-IDs in Switzerland. The message names mutual
+  recognition, in particular with the EU, as the aim.
+- The message requires the ordinance to ensure the interoperability of all
+  communicating systems and to set data formats and interfaces precisely. BGEID
+  Art. 33 lit. a and b assign the format of electronic proofs and the standards
+  and protocols to the Federal Council.
+- In the EU, the same facts are already defined twice: as address claims of the
+  PID (table below) and as the evidence type *Proof of domicile* of the
+  Once-Only Technical System (see Sources).
+
+Assessment:
+
+- A relying party that accepts residence evidence from Swiss and EU wallets, for
+  example a bank onboarding clients who live in Switzerland and in the EU
+  ([digital bank onboarding](https://github.com/DIDAS-swiss/use-case-repository/issues/49)),
+  needs one mapping per differing schema. Matching names and structures remove
+  that work on the verifier side.
+- A signature proves origin, not meaning. Recognition under a treaty is only
+  usable if the receiving side can read the attributes without a bilateral
+  mapping table.
+- Names are cheapest to change while the structure has status *Candidate*. Once
+  credentials are issued in production, every change needs a new version and
+  verifiers must support both.
+
+Open questions:
+
+- BGEID Art. 32 names the E-ID. Whether a treaty would also cover other
+  electronic proofs such as the residence confirmation is open.
+- Which international claim set DVS should align to (PID, OOTS *Proof of
+  domicile* or both) is open.
+
 ### Mapping to international claim sets
 
 State 2026-12-15. Left: the I14Y structure (version 1.0.0). Right: the claim
@@ -170,5 +211,7 @@ use case below is to be verified and confirmed with a comment on #183.
 - [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims), section 5.1 Standard Claims
 - [SD-JWT-based Verifiable Credentials, draft-ietf-oauth-sd-jwt-vc-25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25), November 2026
 - [I14Y Linked Data: structure of urn:vct:ch.egovernment.residency-permit-simple](https://register.ld.admin.ch/i14y/dataset/urn:vct:ch.egovernment.residency-permit-simple/structure), LINDAS, retrieved 2026-12-15
+- [Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (BGEID)](https://www.fedlex.admin.ch/eli/fga/2025/20/de), BBl 2025 20, Art. 32 and 33
+- [Botschaft zum Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (23.073)](https://www.fedlex.admin.ch/eli/fga/2023/2842/de), 22 November 2023, sections 3 and 7.2 and the comments on Art. 31 and 32 of the draft
 - [Residence permit (B permit), EU/EFTA nationals](https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_b_eu_efta.html), State Secretariat for Migration SEM, retrieved 2026-12-15
 - [OOTS data model Proof of domicile 0.0.1](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
