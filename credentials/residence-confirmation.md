@@ -97,6 +97,10 @@ Findings:
 5. The I14Y structure does not state which attributes are selectively
    disclosable. Vehicle leasing needs only `dwelling_address` and
    `move_data.arrival_date`.
+6. The dataset record declares the languages German, French, Italian and
+   English, but title and description exist only in German.
+7. The record is published (`publicationLevel`: Public) with the access right
+   *Restricted*; it lists no documentation, landing page or distribution.
 
 The EU Once-Only Technical System has a data model
 [*Proof of domicile*](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
