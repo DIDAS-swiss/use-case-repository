@@ -160,7 +160,6 @@ detail belongs in the body.
 | `intake_issue` | no | issue number of the candidate |
 | `credentials_reused` | no | credential ids taken over from another use case or from an existing issuer |
 | `credentials_new` | no | credential ids this use case newly requires |
-| `credentials_excluded` | no | credential ids deliberately **not** requested, which makes data minimisation explicit |
 | `claims_needed` | no | the claims the verifier needs, as `<credential-id>#<claim-id>`, for example `beta-id#age_over_18`; a combination across credentials is several items. Each credential must be in `credentials_reused` or `credentials_new`, each claim id in that credential's `claims` |
 | `related_use_cases` | no | use-case ids, for relations with no sequence |
 | `upstream_use_cases` | no | use-case ids that must happen first, because they issue a credential this use case verifies |

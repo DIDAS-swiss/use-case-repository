@@ -59,7 +59,7 @@ class Claims(unittest.TestCase):
         self.assertEqual(errors, [])
 
     def test_draft_table_is_generated_from_claims_needed(self):
-        table = draft_entry.credentials_table(["beta-id"], ["learner-permit-elfa"], [],
+        table = draft_entry.credentials_table(["beta-id"], ["learner-permit-elfa"],
                                               ["beta-id#age_over_18", "beta-id#birth_date"])
         self.assertIn("| reused | `age_over_18`, `birth_date` |", table)
         self.assertIn("| new | to be defined |", table)

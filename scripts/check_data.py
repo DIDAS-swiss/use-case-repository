@@ -384,7 +384,7 @@ def main():
             errors.append(f"{where}: names itself in variant_of")
         if fm.get("lighthouse") not in (None, "", "selected", "candidate"):
             errors.append(f"{where}: lighthouse must be selected, candidate or empty")
-        for field in ("credentials_reused", "credentials_new", "credentials_excluded"):
+        for field in ("credentials_reused", "credentials_new"):
             refs(where, fm, field, credentials, "credential")
         if fm.get("working_group") and fm["working_group"] not in wg.GROUPS:
             errors.append(f"{where}: unknown working_group {fm['working_group']!r}")

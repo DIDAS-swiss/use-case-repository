@@ -50,7 +50,7 @@ federated into this repository.
 
 ## Demand
 
-Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123). Deliberately **excluded** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
+Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123).
 
 ## Sources
 

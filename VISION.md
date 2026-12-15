@@ -48,8 +48,8 @@ It covers five of the MVP's functional priorities (§9.3) at repository scale:
    board
 4. **Lifecycle and maturity visibility**: the six stages of §8.10, applied to
    every entry
-5. **Explicit reuse and deliberate exclusion at use-case level**: each credential
-   in a use case is marked `reused`, `new` or `excluded`
+5. **Explicit reuse at use-case level**: each credential in a use case is marked
+   `reused` or `new`. A credential that creates no value in a use case is not listed
 
 Issuer and verifier discovery and live federation with I14Y and the swiyu Trust
 Registry need a running system. This repository takes weekly snapshots instead:
