@@ -32,6 +32,7 @@ import re
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 import yaml
@@ -209,7 +210,14 @@ def main():
     issues = pages(here, f"/repos/{REPO}/issues?state=all&labels=use-case")
     defined = defined_terms()
     wanted = collect(issues, defined)
-    glossary_issues = glossary_issue_index(pages(there, f"/repos/{GLOSSARY}/issues?state=all&labels={urllib.parse.quote('new term')}"))
+    try:
+        glossary_issues = glossary_issue_index(pages(there, f"/repos/{GLOSSARY}/issues?state=all&labels={urllib.parse.quote('new term')}"))
+    except urllib.error.HTTPError as e:
+        if e.code != 401:
+            raise
+        # an expired or revoked token only warns, as a missing one does
+        print("::warning::The glossary token (GLOSSARY_TOKEN or PROJECT_TOKEN) was rejected (401): it has expired or was revoked, so no glossary request is opened. Renew it, see CONTRIBUTING.md, Glossary requests.")
+        return 0
     raw = there("GET", f"/repos/{GLOSSARY}/contents/{GLOSSARY_FORM}")
     import base64
     glossary_form = yaml.safe_load(base64.b64decode(raw["content"]).decode("utf-8"))
