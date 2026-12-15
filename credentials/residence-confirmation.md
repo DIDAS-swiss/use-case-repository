@@ -15,7 +15,7 @@ i14y_id: 49ad2ad8-6792-4902-bc0c-c2c3b41fb909
 schema_refs: [https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md, https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims]
 claims: [dwelling_address, arrival_date]
 used_by: []
-demand_issues: []
+demand_issues: [183]
 created: 2026-10-30
 updated: 2026-12-15
 ---
@@ -143,7 +143,26 @@ mapping shows it with a cantonal issuer.
 
 ## Demand
 
-Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123). Deliberately **excluded** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
+Demand signal: [#183](https://github.com/DIDAS-swiss/use-case-repository/issues/183)
+(`credential-need`), filed by DIDAS for the use cases below. None of their
+verifiers has confirmed the need yet.
+
+| Use case | What it needs the confirmation for |
+|---|---|
+| [Moving: prove tenancy when registering a new residence](https://github.com/DIDAS-swiss/use-case-repository/issues/84) | Issued by the new municipality after registration |
+| [GA Familia or Duo](https://github.com/DIDAS-swiss/use-case-repository/issues/107) | Household members, confirmed by the residents' office, at most 30 days old |
+| [Residence evidence for an external check](https://github.com/DIDAS-swiss/use-case-repository/issues/41) | Issuer side |
+| [Vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) | Address and arrival date |
+| [Digital bank onboarding](https://github.com/DIDAS-swiss/use-case-repository/issues/49) | Residential address |
+| [Bank re-KYC](https://github.com/DIDAS-swiss/use-case-repository/issues/91) | Address compared with the bank's records |
+| [KYC update and KYC credential](https://github.com/DIDAS-swiss/use-case-repository/issues/104) | Current address |
+| [Insurance application](https://github.com/DIDAS-swiss/use-case-repository/issues/74) | Applicant's address |
+| [Childcare voucher](https://github.com/DIDAS-swiss/use-case-repository/issues/26) | Residence in the deciding municipality |
+| [Local-resident tariff](https://github.com/DIDAS-swiss/use-case-repository/issues/79) | Residence; not sufficient alone, tax liability is also required |
+| [Benefit-eligibility check](https://github.com/DIDAS-swiss/use-case-repository/issues/19) | Residence in the competent municipality |
+| [Protection status S](https://github.com/DIDAS-swiss/use-case-repository/issues/53) | Assignment to a canton or municipality |
+
+Deliberately **excluded** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
 
 ## Sources
 
