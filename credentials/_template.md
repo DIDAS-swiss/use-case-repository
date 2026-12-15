@@ -53,13 +53,28 @@ set `i14y_dataset` and `i14y_id` so its schema is federated into
 `federation/i14y/<id>/`. Otherwise link eCH standards or sectoral schemas, or
 write "Not published on I14Y (checked YYYY-MM-DD)".
 
+A mapping to another claim set (e.g. the EU PID, OpenID Connect, an eCH
+standard) uses this table. Matching names do not establish semantic
+equivalence; name the version of the target specification.
+
+| Source concept | Target concept | Relationship | Transformation | Source reference |
+|---|---|---|---|---|
+| | | equivalent · partially equivalent · different representation · transformation required · no equivalent | | |
+
 ## Supply status
 
 Why the status is `available`, `emerging` or `missing`, with a source.
 
 ## Demand
 
-The use cases that rely on it, and any `credential-need` issues.
+The use cases that rely on it, and any `credential-need` issues. For each:
+the fact the relying party needs, the minimum data to establish it, the
+freshness required, and what the credential cannot prove alone. Requirements
+derived from automated mapping stay unconfirmed until the relying party or an
+authoritative source confirms them.
+
+List separately the use cases in which the credential is an output (issued as
+a result), not a demand.
 
 ## Sources
 
