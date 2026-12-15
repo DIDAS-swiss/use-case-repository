@@ -12,12 +12,12 @@ likely_issuer: Municipal residents' registration office (Einwohnerkontrolle)
 issuer_type: municipal
 i14y_dataset: urn:vct:ch.egovernment.residency-permit-simple
 i14y_id: 49ad2ad8-6792-4902-bc0c-c2c3b41fb909
-schema_refs: []
+schema_refs: [https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md, https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims]
 claims: [dwelling_address, arrival_date]
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-02
+updated: 2026-12-15
 ---
 
 # Residence confirmation
@@ -50,6 +50,59 @@ published by Digital Public Services Switzerland (DVS), registration status
 The pre-study's mockup used the illustrative identifier `ch.schema.residence.simple.v1`;
 the published credential type (`vct`) is `urn:vct:ch.egovernment.residency-permit-simple`.
 
+### Mapping to international claim sets
+
+State 2026-12-15. Left: the I14Y structure (version 1.0.0). Right: the claim
+names of the EU Person Identification Data (PID) in the SD-JWT VC encoding of the
+[PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md)
+(version 1.6, 1 July 2026), which takes most names from the standard claims of
+[OpenID Connect Core 1.0, section 5.1](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims).
+The PID is an identity credential, not a residence confirmation; the table
+compares only the names of the same data. "–" means: no counterpart.
+
+| I14Y attribute | PID claim (SD-JWT VC) | Note |
+|---|---|---|
+| `dwelling_address.street` | `address.street_address` | OIDC |
+| `dwelling_address.house_number` | `address.house_number` | extension of `address` in the PID Rulebook |
+| `dwelling_address.zip_code` | `address.postal_code` | OIDC |
+| `dwelling_address.locality` | `address.locality` | OIDC |
+| – | `address.country` | the I14Y structure has no country |
+| `dwelling_address.EGID`, `dwelling_address.EWID` | – | Swiss building and dwelling register |
+| `issuing_municipality.municipality_id`, `.municipality_name` | – | Swiss municipality number |
+| `move_data.arrival_date`, `.departure_date`, `.comesFrom`, `.goes_to` | – | |
+| `person_Information.official_name` | `family_name` | OIDC |
+| `person_Information.first_name` | `given_name` | OIDC |
+| `person_Information.date_of_birth` | `birthdate` | OIDC |
+| `person_Information.place_of_origin` | – | Swiss place of origin (Heimatort), 1..100; not the place of birth (`place_of_birth`) |
+| `person_Information.nationality` (one ISO 3166 alpha-2 code) | `nationalities` (array of alpha-2 codes) | |
+| `simple_Proof_Of_Residence.issuing_date` | `date_of_issuance` | |
+| `simple_Proof_Of_Residence.issuing_authority` | `issuing_authority` | |
+
+Findings:
+
+1. The I14Y dataset declares no conformity with another standard (field
+   `conformsTo` empty).
+2. Attribute names mix snake_case and camelCase (`person_Information`,
+   `simple_Proof_Of_Residence`, `comesFrom` next to `goes_to`). SD-JWT VC, the PID
+   and OpenID Connect use snake_case.
+3. The type identifier uses the URN namespace `vct`, which is not in the
+   [IANA register of URN namespaces](https://www.iana.org/assignments/urn-namespaces/urn-namespaces.xhtml)
+   (checked 2026-12-15). The
+   [SD-JWT VC draft 25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25)
+   requires a collision-resistant name (RFC 7515, section 2) for `vct`. The draft
+   is not yet an RFC.
+4. The identifier contains "residency-permit", the content is a residence
+   confirmation of the municipality (title on I14Y: *Einfache
+   Wohnsitzbestätigung*).
+5. The I14Y structure does not state which attributes are selectively
+   disclosable. Vehicle leasing needs only `dwelling_address` and
+   `move_data.arrival_date`.
+
+The EU Once-Only Technical System has a data model
+[*Proof of domicile*](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
+(release 0.0.1), based on the public documents of Regulation (EU) 2016/1191 and on
+the INSPIRE address representation. A mapping of its properties is open.
+
 ## Supply status
 
 `emerging`: a schema is published on I14Y (status *Candidate*), but no production
@@ -63,4 +116,8 @@ Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/i
 ## Sources
 
 - [Pre-Study: Swiss Ecosystem Discovery Catalog](https://www.amministrazionedigitalesvizzera.ch/application/files/8317/8999/7309/Pre-Study_Swiss_Ecosystem_Discovery_Catalog_DPSS_June_2026.pdf), DPSS iSVC / Accelerate.swiss, June 2026
-- [I14Y dataset urn:vct:ch.egovernment.residency-permit-simple](https://www.i14y.admin.ch/de/catalog/datasets/urn:vct:ch.egovernment.residency-permit-simple/description), retrieved through the public I14Y API on 2026-11-05
+- [I14Y dataset urn:vct:ch.egovernment.residency-permit-simple](https://www.i14y.admin.ch/de/catalog/datasets/urn:vct:ch.egovernment.residency-permit-simple/description), retrieved through the public I14Y API on 2026-11-05 and 2026-12-15
+- [PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/main/rulebooks/pid/pid-rulebook.md), EUDI attestation rulebooks catalog, version 1.6, 1 July 2026
+- [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html#StandardClaims), section 5.1 Standard Claims
+- [SD-JWT-based Verifiable Credentials, draft-ietf-oauth-sd-jwt-vc-25](https://datatracker.ietf.org/doc/html/draft-ietf-oauth-sd-jwt-vc-25), November 2026
+- [OOTS data model Proof of domicile 0.0.1](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
