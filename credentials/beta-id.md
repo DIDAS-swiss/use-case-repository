@@ -93,7 +93,11 @@ conforms to, is the federated schema below.
   the dataset's I14Y contact.
 - **Glossary**: [Beta-ID](https://didas-swiss.github.io/didas-glossary/#term:beta-id).
 
-### Mapping to the EU PID
+### Mapping to the EU PID (for information)
+
+The I14Y structure of the Beta-ID is authoritative. The mapping to the EU PID is
+for information only: it shows where a verifier that also reads EU PIDs has to
+translate. It does not ask the Beta-ID or the e-ID to adopt PID names or values.
 
 State 2026-12-15. Source: the I14Y structure of the Beta-ID (version 1.0.0),
 which has the attribute set of the coming e-ID. Target: the EU Person
@@ -126,13 +130,13 @@ equivalence.
 | `verification_type`, `verification_organization` | – | no equivalent | how and by whom the identity was verified | I14Y |
 | – | `address.*` (resident address), `birth_family_name`, `birth_given_name`, `email`, `phone_number`, `issuing_jurisdiction` | no equivalent in the source | optional in the PID | PID 2.3, 2.5, 4.1.1 |
 
-Findings:
+Differences for a verifier that reads both:
 
 1. The core identity attributes have a PID counterpart; most need a rename or a
    transformation, not only a copy. The Beta-ID keeps names close to the PID data
    identifiers (`birth_date`, `nationality`, `expiry_date`), not to its SD-JWT VC
    claim names (`birthdate`, `nationalities`, `date_of_expiry`).
-2. **`sex` code 3 conflicts.** I14Y code 3 (*unbestimmt*, eCH-0044) and PID code 3
+2. **`sex` code 3 differs in meaning.** I14Y code 3 (*unbestimmt*, eCH-0044) and PID code 3
    (*other*) are the same number with different meanings. A verifier that reads
    both must map by meaning, not by code.
 3. The age attributes, which make the Beta-ID usable for age checks without the
