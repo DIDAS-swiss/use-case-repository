@@ -162,8 +162,6 @@ use case below is to be verified and confirmed with a comment on #183.
 | [Benefit-eligibility check](https://github.com/DIDAS-swiss/use-case-repository/issues/19) | Residence in the competent municipality |
 | [Protection status S](https://github.com/DIDAS-swiss/use-case-repository/issues/53) | Assignment to a canton or municipality |
 
-Deliberately **excluded** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
-
 ## Sources
 
 - [Pre-Study: Swiss Ecosystem Discovery Catalog](https://www.amministrazionedigitalesvizzera.ch/application/files/8317/8999/7309/Pre-Study_Swiss_Ecosystem_Discovery_Catalog_DPSS_June_2026.pdf), DPSS iSVC / Accelerate.swiss, June 2026
