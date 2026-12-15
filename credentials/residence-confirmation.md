@@ -144,8 +144,8 @@ mapping shows it with a cantonal issuer.
 ## Demand
 
 Demand signal: [#183](https://github.com/DIDAS-swiss/use-case-repository/issues/183)
-(`credential-need`), filed by DIDAS for the use cases below. None of their
-verifiers has confirmed the need yet.
+(`credential-need`), filed by DIDAS from automated mapping suggestions. Each
+use case below is to be verified and confirmed with a comment on #183.
 
 | Use case | What it needs the confirmation for |
 |---|---|
