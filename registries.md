@@ -22,16 +22,26 @@ shows when each was taken. The registries remain the authoritative source.
 
 A verification query statement is a verifier's published request: its purpose
 and the credentials and claims it asks for. A DID counts as active when its log
-resolves in the base registry and is not deactivated. Signatures are not
-checked; the figures are evidence for curators, not a trust decision.
+resolves in the base registry and is not deactivated.
+
+A statement counts only when its signature verifies with the key its `kid`
+names, the key is in the `assertionMethod` of the signing DID's current log
+entry in the base registry, and the statement is within its validity period
+(`nbf`, `exp`); the algorithm is ES256 or Ed25519
+([Swiss Profile Anchor](https://swiyu-admin-ch.github.io/specifications/swiss-profile-anchor/)).
+Statements that fail are counted as unverified and left out of every other
+figure. Not checked: the integrity proofs of the DID logs, the status lists the
+statements refer to, and whether the signing DID is a root trust anchor of
+[Swiss Profile Trust](https://swiyu-admin-ch.github.io/specifications/swiss-profile-trust/).
+The figures are evidence for curators, not a trust decision.
 
 ## Totals
 
 <table>
-<thead><tr><th>Environment</th><th>Identity trust statements</th><th>Active DIDs</th><th>Verification query statements</th><th>Verifiers</th><th>Protected verification authorizations</th></tr></thead>
+<thead><tr><th>Environment</th><th>Identity trust statements</th><th>Active DIDs</th><th>Verification query statements</th><th>Verifiers</th><th>Protected verification authorizations</th><th>Protected issuance authorizations</th><th>Unverified statements</th></tr></thead>
 <tbody>
 {%- for t in site.data["swiyu-registry-totals"] %}
-<tr><td>{{ t.environment }}</td><td>{{ t.identity_trust_statements }}</td><td>{{ t.active_identity_dids }}</td><td>{{ t.verification_query_statements }}</td><td>{{ t.verifiers }}</td><td>{{ t.protected_verification_authorizations }}</td></tr>
+<tr><td>{{ t.environment }}</td><td>{{ t.identity_trust_statements }}</td><td>{{ t.active_identity_dids }}</td><td>{{ t.verification_query_statements }}</td><td>{{ t.verifiers }}</td><td>{{ t.protected_verification_authorizations }}</td><td>{{ t.protected_issuance_authorizations }}</td><td>{{ t.unverified_statements }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -53,6 +63,48 @@ check compares this with the entry's `supply`.
 {%- endfor %}
 </tbody>
 </table>
+
+## Authorised issuers
+
+A protected issuance authorisation names a DID that the governing actor
+authorises to issue a protected credential type (`can_issue`,
+[Trust Protocol 2.0](https://swiyu-admin-ch.github.io/specifications/trust-protocol-v2-0/)).
+For each credential of this repository whose types appear there: the
+authorised organisations, grouped by the name and UID of their identity trust
+statements ("unnamed" for a DID without one), the number of authorised DIDs,
+the type's published name per language, and the earliest `nbf`. The data check
+compares the production organisations with the entry's `likely_issuer` and notes
+a difference for review.
+
+<table>
+<thead><tr><th>Credential</th><th>Environment</th><th>Organisation</th><th>UID</th><th>DIDs</th><th>Name of the type</th><th>Since</th></tr></thead>
+<tbody>
+{%- for a in site.data["swiyu-issuers"] %}
+{%- assign c = credentials | where_exp: "p", "p.id == a.credential" | first %}
+<tr><td>{% if c %}<a href="{{ c.url | relative_url }}">{{ c.title }}</a>{% else %}{{ a.credential }}{% endif %}</td><td>{{ a.environment }}</td><td>{{ a.organisation }}</td><td>{{ a.uid }}</td><td>{{ a.dids }}</td><td>{{ a.vct_names }}</td><td>{{ a.since }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+
+{% if site.data["swiyu-issuer-metadata"].size > 0 %}
+### Issuer metadata
+
+For entries that name their issuer's credential issuer URL (`credential_issuer`):
+what the Credential Issuer Metadata and the Type Metadata it points to publish
+([Swiss Profile Issuance](https://swiyu-admin-ch.github.io/specifications/swiss-profile-issuance/),
+section 12.2; [Swiss Profile VC](https://swiyu-admin-ch.github.io/specifications/swiss-profile-vc/),
+sections 5 and 7), and whether the trust statements the metadata carries are in
+the Trust Registry.
+
+<table>
+<thead><tr><th>Credential</th><th>Type</th><th>Metadata signature</th><th>Type Metadata</th><th>Schema</th><th>OCA bundle</th><th>Trust statements</th></tr></thead>
+<tbody>
+{%- for m in site.data["swiyu-issuer-metadata"] %}
+<tr><td>{{ m.credential }}</td><td><code>{{ m.vct }}</code></td><td>{{ m.metadata_signature }}</td><td>{{ m.vct_metadata_uri }}</td><td>{{ m.schema_uri }}</td><td>{{ m.oca_uri }}</td><td>{{ m.trust_statements }}</td></tr>
+{%- endfor %}
+</tbody>
+</table>
+{% endif %}
 
 ## Organisations
 

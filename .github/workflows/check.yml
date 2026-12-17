@@ -35,8 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - name: Install PyYAML
-        run: python3 -m pip install --quiet pyyaml
+      - name: Install PyYAML and cryptography
+        run: python3 -m pip install --quiet pyyaml cryptography
       - name: Check
         run: python3 scripts/check_data.py
       - name: Form, intake and links tests

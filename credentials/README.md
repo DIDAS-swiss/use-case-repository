@@ -21,7 +21,10 @@ A credential on the swiyu trust infrastructure names its credential types in
 `vct_values`. The weekly sync counts, per environment, the verification query
 statements that ask for them ([swiyu registries](../registries.md)); the data
 check warns when `supply: available` has no such evidence in production, or
-`supply: missing` has.
+`supply: missing` has. It also reads the protected issuance authorisations, which
+name the organisations authorised to issue a type; the entry page shows them
+next to `likely_issuer`, and the data check notes where the two differ. Only
+statements whose signature verifies count.
 
 ## Gap board
 

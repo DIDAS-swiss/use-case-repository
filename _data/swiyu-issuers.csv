@@ -1,0 +1,4 @@
+credential,environment,organisation,uid,dids,vct_names,since
+beta-id,sandbox,Adnovum,CHE-106.013.711,3,de-CH: Beta-ID; en-GB: Beta-ID; fr-CH: Beta-ID; it-CH: Beta-ID,2026-12-15
+beta-id,sandbox,Beta Credential Service,CHE-444.796.174,1,de-CH: Beta-ID; en-GB: Beta-ID; fr-CH: Beta-ID; it-CH: Beta-ID,2026-12-02
+swiss-e-id,production,Bundesamt für Polizei (fedpol),CHE-444.796.174,1,de-CH: e-ID; en-CH: e-ID; fr-CH: e-ID; it-CH: e-ID,2026-12-16

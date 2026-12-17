@@ -11,6 +11,9 @@ ambition_level: AL2
 likely_issuer:
 issuer_type:
 vct_values: []   # credential types (vct) as the swiyu Trust Registry knows them; counted by scripts/swiyu_sync.py
+credential_issuer:   # optional; only from a source the issuer publishes, never derived
+  url:               # the credential issuer URL (OpenID4VCI), https
+  source:            # where the issuer publishes it
 i14y_dataset:   # I14Y dataset identifier, usually the vct, e.g. urn:vct:ch.admin.bcs.betaid
 i14y_id:        # the dataset's I14Y id (uuid); the federation-sync workflow federates its schema
 schema_refs: []

@@ -207,6 +207,8 @@ detail belongs in the body.
 | `ambition_level` | yes | `AL1`, `AL2` or `AL3` |
 | `likely_issuer` | yes | the organisation or kind of organisation with the mandate or the data |
 | `issuer_type` | yes | `federal` · `cantonal` · `municipal` · `sectoral` · `private` |
+| `vct_values` | on swiyu | the credential types (`vct`) as the swiyu Trust Registry knows them; the weekly sync reads the verification queries and the protected issuance authorisations for them |
+| `credential_issuer` | no | `url`: the issuer's credential issuer URL (OpenID4VCI), https; `source`: where the issuer publishes it. Only from a source the issuer publishes. With it, the sync reads the Credential Issuer Metadata and the Type Metadata it points to (`vct_metadata_uri`, `schema_uri`, OCA bundle) |
 | `i14y_dataset` | where published | the I14Y dataset identifier, usually the credential type (`vct`), for example `urn:vct:ch.admin.bcs.betaid` |
 | `i14y_id` | where published | the dataset's I14Y id (a uuid, the `id` in the I14Y API). With it, the schema is federated (see *Credentials on I14Y* below) |
 | `schema_refs` | no | further links: eCH standards, sectoral schemas, specifications. **Never** invent an identifier |
