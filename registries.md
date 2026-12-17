@@ -74,3 +74,32 @@ query statements ask for.
 </tbody>
 </table>
 {% endfor %}
+
+## Trust infrastructure services
+
+Beyond the two registries, the trust infrastructure publishes further services
+under `*.trust-infra.swiyu.admin.ch`. The table records a reachability check of
+the production hosts, done by hand with read-only GET requests on 17 December
+2026. It is not part of the weekly sync, and it is reachability and published
+API metadata only, not a security assessment or a trust decision. The
+registries remain the authoritative source.
+
+| Host | Reachable | What responds |
+|---|---|---|
+| `trust-reg` | yes | The signed trust statements under `/api/v2/`, as above. |
+| `identifier-reg` | yes | DID logs under `/api/v1/did/{uuid}/`. No list or search endpoint; any other path returns a JSON 404. |
+| `status-reg` | yes | Status lists under `/api/v1/statuslist/{uuid}`. No other open path. |
+| `identifier-reg-api`, `status-reg-api`, `trust-reg-api` | yes | The authenticated core business APIs. No path answered without a token; health and API documentation were not reachable without one. |
+| `attestations` | yes | The `swiyu-attestation-service`. OpenAPI at `/api-docs`: app, key and verifier attestation endpoints for Android and iOS, a `challenge` endpoint and one-time-password endpoints. |
+| `versioning` | yes | The `swiyu-versioning-service`, with one `GET /api/versioning` endpoint. |
+| `auth`, `portal`, `push-api`, `noncompliance`, `wallet-ve` | no | Returned HTTP 503 on every path at the time of the check; either not publicly reachable or not available then. |
+
+The sandbox hosts `trust-reg` and `identifier-reg` under
+`*.trust-infra.swiyu-int.admin.ch` behave as their production counterparts; the
+sandbox core business APIs are authenticated in the same way.
+
+Sources: swiyu, [introduction](https://swiyu-admin-ch.github.io/introduction/)
+and the service repositories under
+[github.com/swiyu-admin-ch](https://github.com/swiyu-admin-ch); the service
+names and endpoints are those each host's published OpenAPI document and build
+information returned on 17 December 2026.
