@@ -10,6 +10,9 @@
   - the published-entry list (use-cases/README.md) agrees with use-cases/
   - a credential's `supply` agrees with the swiyu Trust Registry snapshot
     (_data/swiyu-registry.csv, written by scripts/swiyu_sync.py): warnings only
+  - a credential's `credential_issuer` is an https URL with a source, and its
+    `likely_issuer` is compared with the organisations the swiyu production
+    registry authorises to issue it (_data/swiyu-issuers.csv): a note for review
 
 Errors fail the check; notes are printed for information. Runs in CI on every
 pull request that touches data or entries.
@@ -121,6 +124,46 @@ def registry_findings(credentials, rows):
         if fm.get("supply") == "missing" and evidence:
             warnings.append(f"{where}: supply is missing, but the swiyu production registry has "
                             f"{prod['verification_query_statements']} verification queries or a trust-list entry for it")
+    return errors, warnings, notes
+
+
+def issuer_rows():
+    """[row] from the swiyu protected issuance authorizations snapshot."""
+    path = ROOT / "_data" / "swiyu-issuers.csv"
+    if not path.exists():
+        return []
+    with open(path, encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def names_issuer(likely, organisation):
+    """True when `likely_issuer` names the organisation: its full name, or a short name it
+    gives in parentheses, e.g. "(fedpol)"."""
+    likely, organisation = likely.lower(), organisation.lower()
+    shorts = [x.strip() for x in re.findall(r"\(([^)]+)\)", organisation)]
+    return organisation in likely or any(x and x in likely for x in shorts)
+
+
+def issuer_findings(credentials, rows):
+    """`credential_issuer` is checked; `likely_issuer` is compared with the organisations the
+    swiyu production registry authorises to issue the credential. The registry may name the
+    operator rather than the mandate holder, so a difference is a note for review, not a
+    correction. Returns (errors, warnings, notes)."""
+    errors, warnings, notes = [], [], []
+    for cred, (where, fm) in credentials.items():
+        ci = fm.get("credential_issuer")
+        if ci not in (None, "", {}):
+            url = ci.get("url") if isinstance(ci, dict) else None
+            source = ci.get("source") if isinstance(ci, dict) else None
+            if not (isinstance(url, str) and url.startswith("https://")):
+                errors.append(f"{where}: credential_issuer.url must be the issuer's https URL")
+            if not (isinstance(source, str) and source.strip()):
+                errors.append(f"{where}: credential_issuer.source must name where the issuer publishes the URL")
+        orgs = [r for r in rows if r.get("credential") == cred and r.get("environment") == "production"]
+        likely = str(fm.get("likely_issuer") or "")
+        if orgs and not any(names_issuer(likely, r["organisation"]) for r in orgs):
+            notes.append(f"{where}: likely_issuer is {likely!r}; the swiyu production registry authorises "
+                         f"{'; '.join(r['organisation'] for r in orgs)} to issue it. Review whether they agree")
     return errors, warnings, notes
 
 
@@ -411,6 +454,10 @@ def main():
     notes += n
     credential_claim_tables(credentials, errors)
     e, w, n = registry_findings(credentials, registry_rows())
+    errors += e
+    warnings += w
+    notes += n
+    e, w, n = issuer_findings(credentials, issuer_rows())
     errors += e
     warnings += w
     notes += n
