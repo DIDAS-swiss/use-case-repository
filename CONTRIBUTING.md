@@ -23,7 +23,8 @@ from the policy that can be found mechanically (listed expressions, contrasts,
 em dashes, `ß`, American spellings) in the files a branch changes. A finding is
 a prompt for review: names, quotations and identifiers keep their original
 spelling. The *Editorial check* workflow runs the same check on each pull
-request and reports without failing.
+request and reports without failing. Tools and automated workflows follow
+[AGENTS.md](AGENTS.md), which refers to the same rules.
 
 ## The form is the structure
 
