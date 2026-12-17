@@ -100,14 +100,14 @@ for information only: it shows where a verifier that also reads EU PIDs has to
 translate. It does not ask the Beta-ID or the e-ID to adopt PID names or values.
 
 State 2026-12-15. Source: the I14Y structure of the Beta-ID (version 1.0.0),
-which has the attribute set of the coming e-ID. Target: the EU Person
+which has the attribute set of the coming e-ID. Compared with: the EU Person
 Identification Data (PID) in the SD-JWT VC encoding of the
 [PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/6d8f7f8422e5bf6c48186005b6835c078f762a67/rulebooks/pid/pid-rulebook.md), version 1.7 of 17 July 2026, section 4.1.1; definitions
 from sections 2.2 to 2.5. The method is that of the
 [credential template](https://github.com/DIDAS-swiss/use-case-repository/blob/main/credentials/_template.md): matching names do not establish semantic
 equivalence.
 
-| Source concept (I14Y) | Target concept (PID, SD-JWT VC) | Relationship | Transformation | Source reference |
+| Source concept (I14Y) | Comparison concept (EU PID, SD-JWT VC) | Relationship | Transformation | Source reference |
 |---|---|---|---|---|
 | `family_name` (personOfficialName) | `family_name` | partially equivalent | the Swiss official name against the PID's current last name(s); scope to be checked | PID 2.2, 4.1.1 |
 | `given_name` (personFirstName) | `given_name` | partially equivalent | the PID includes middle names; whether the Swiss first names match is to be checked | PID 2.2, 4.1.1 |

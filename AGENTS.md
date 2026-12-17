@@ -25,8 +25,13 @@ People follow the same rules through [CONTRIBUTING.md](CONTRIBUTING.md).
    including the option values of the issue forms, which
    `scripts/use_case_form.py` parses.
 5. Do not present a proposal as a DIDAS position (policy, section 12).
-6. Do not merge or approve pull requests. Curators decide (GOVERNANCE.md).
-7. A merge to `main` that touches `intake/` runs the intake live and changes
+6. In a credential or semantic mapping, the Swiss source (Swiss legislation, an
+   official swiyu specification, a Swiss Profile, or the Swiss data structure
+   cited, such as the I14Y structure) is authoritative. Name a European or other
+   foreign claim set as a comparison, never as the target or the authority the
+   Swiss credential maps towards (policy, sections 8 and 10).
+7. Do not merge or approve pull requests. Curators decide (GOVERNANCE.md).
+8. A merge to `main` that touches `intake/` runs the intake live and changes
    issues. Before proposing such a change, run
    `python3 scripts/intake.py --reconcile --write DIR` and report the plan in
    the pull request.

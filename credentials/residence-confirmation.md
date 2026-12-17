@@ -114,12 +114,12 @@ A mapping distinguishes five relationships: equivalent, partially equivalent
 (same fact, different scope or representation), different representation only,
 transformation required, and no equivalent. Matching attribute names do not
 establish semantic equivalence. Each row names the source definition and the
-version of the target specification; datatype, cardinality and value constraints
-are those of the federated I14Y structure and of the target specification.
+version of the comparison specification; datatype, cardinality and value constraints
+are those of the federated I14Y structure and of the comparison specification.
 
 ### Mapping to international claim sets
 
-State 2026-12-15. Source: the I14Y structure (version 1.0.0). Target: the EU
+State 2026-12-15. Source: the I14Y structure (version 1.0.0). Compared with: the EU
 Person Identification Data (PID) in the SD-JWT VC encoding of the
 [PID Rulebook](https://github.com/eu-digital-identity-wallet/eudi-doc-attestation-rulebooks-catalog/blob/6d8f7f8422e5bf6c48186005b6835c078f762a67/rulebooks/pid/pid-rulebook.md), version 1.7 of 17 July 2026, section 4.1.1, which takes
 most names from the standard claims of
@@ -127,7 +127,7 @@ most names from the standard claims of
 The PID is an identity credential, not a residence confirmation; the table
 compares only the same facts.
 
-| Source concept (I14Y) | Target concept (PID, SD-JWT VC) | Relationship | Transformation | Source reference |
+| Source concept (I14Y) | Comparison concept (EU PID, SD-JWT VC) | Relationship | Transformation | Source reference |
 |---|---|---|---|---|
 | `dwelling_address.street` | `address.street_address` | partially equivalent | OIDC allows house number and further address lines in `street_address`; a composition rule is needed | OIDC 5.1.1; PID 4.1.1 |
 | `dwelling_address.house_number` | `address.house_number` | equivalent | none | PID 4.1.1 (extension of OIDC `address`) |

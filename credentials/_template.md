@@ -55,11 +55,15 @@ set `i14y_dataset` and `i14y_id` so its schema is federated into
 `federation/i14y/<id>/`. Otherwise link eCH standards or sectoral schemas, or
 write "Not published on I14Y (checked YYYY-MM-DD)".
 
-A mapping to another claim set (e.g. the EU PID, OpenID Connect, an eCH
-standard) uses this table. Matching names do not establish semantic
-equivalence; name the version of the target specification.
+A comparison with another claim set (e.g. the EU PID, OpenID Connect, an eCH
+standard) uses this table. The I14Y structure, or the Swiss source named above,
+stays authoritative; an EU or other foreign claim set is a comparative
+reference only, never a target the Swiss credential maps towards or takes
+authority from (EDITORIAL_POLICY.md, section 8). Matching names do not
+establish semantic equivalence; name the version of the comparison
+specification.
 
-| Source concept | Target concept | Relationship | Transformation | Source reference |
+| Source concept | Comparison concept | Relationship | Transformation | Source reference |
 |---|---|---|---|---|
 | | | equivalent · partially equivalent · different representation · transformation required · no equivalent | | |
 
