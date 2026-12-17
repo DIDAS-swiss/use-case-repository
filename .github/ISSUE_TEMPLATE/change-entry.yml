@@ -3,6 +3,11 @@ description: Correct or extend a use case or credential, or propose a stage tran
 title: "[Change] "
 labels: ["change"]
 body:
+  - type: markdown
+    attributes:
+      value: |
+        Text in this repository follows the [editorial policy](https://github.com/DIDAS-swiss/use-case-repository/blob/main/EDITORIAL_POLICY.md).
+        A correction of wording and a change of meaning are filed separately.
   - type: input
     id: entry
     attributes:

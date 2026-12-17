@@ -161,7 +161,8 @@ def draft(body, number, labels=()):
     head = re.sub(r": null$", ":", head, flags=re.M)   # empty fields stay empty, as in the template
     text = (f"---\n{head}---\n\n# {title}\n\n"
             f"> **Draft from #{number}.** Written from the issue's form fields; the working group "
-            f"refines it before a curator advances its stage.\n\n"
+            f"refines it, following CONTRIBUTING.md and EDITORIAL_POLICY.md, before a curator "
+            f"advances its stage.\n\n"
             + "\n\n".join(f"## {h}\n\n{(v or '').strip() or 'Not yet known.'}" for h, v in sections) + "\n")
     (ROOT / "use-cases" / f"{uid}.md").write_text(text, encoding="utf-8")
 

@@ -21,6 +21,8 @@ created: YYYY-MM-DD
 updated: YYYY-MM-DD
 ---
 
+<!-- Structure: CONTRIBUTING.md. Language and wording: EDITORIAL_POLICY.md. -->
+
 # What it attests
 
 ## What it attests

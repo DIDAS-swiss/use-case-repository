@@ -58,7 +58,7 @@ federated sources current.
 ## How a use case enters (the funnel)
 
 The intake works like the [DIDAS Glossary](https://github.com/DIDAS-swiss/didas-glossary)'s:
-**issues are intake, the pull request is the governance artifact, and merging to `main` is
+**issues are intake, the pull request is the governance artefact, and merging to `main` is
 publication.**
 
 ```
@@ -79,7 +79,8 @@ publication.**
    open a pull request directly.
 
 The lifecycle stages, roles and review gates are in [GOVERNANCE.md](GOVERNANCE.md).
-How to write an entry is in [CONTRIBUTING.md](CONTRIBUTING.md).
+How to write an entry is in [CONTRIBUTING.md](CONTRIBUTING.md), and the language
+and editorial rules for all text are in [EDITORIAL_POLICY.md](EDITORIAL_POLICY.md).
 
 ## What this repository does not do
 
