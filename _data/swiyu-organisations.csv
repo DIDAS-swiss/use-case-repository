@@ -11,6 +11,7 @@ sandbox,ABACUS - DEMO (INT),,no,1,1,0,
 sandbox,AbaPlato Demo AG,,no,1,1,0,
 sandbox,Adnovum,CHE-106.013.711,no,3,3,1,beta-id
 sandbox,AGOV eID Public Beta verifier,,no,1,1,1,beta-id
+sandbox,AGOV on Sandbox,,no,1,1,0,
 sandbox,AMD Demo,,no,1,1,0,
 sandbox,amétiq connect ag,,no,1,1,2,beta-id
 sandbox,Artus Guenes,,no,1,1,0,
@@ -22,7 +23,8 @@ sandbox,Bank Cler AG,,no,1,1,0,
 sandbox,BBV Hackathon 2026,,no,2,2,9,beta-id
 sandbox,bbv Software Services AG,,no,1,1,4,beta-id
 sandbox,Beta Credential Service,CHE-444.796.174,yes,1,1,27,beta-id
-sandbox,BIT Sandbox Testing,CHE-111.222.333,no,1,1,0,
+sandbox,BIT Sandbox Testing,CHE-111.222.333,no,2,2,0,
+sandbox,Blueforce Digital Solutions,CHE-209.440.754,no,1,1,4,beta-id
 sandbox,calac GmbH,,no,1,1,0,
 sandbox,CraftVCS-test,,no,3,3,4,
 sandbox,Credport,,no,1,1,0,
@@ -68,8 +70,9 @@ sandbox,gredig internet solutions,CHE-105.403.156,no,1,1,1,beta-id
 sandbox,HackOrg,,no,1,1,0,
 sandbox,HashCert,,no,1,1,5,beta-id
 sandbox,Hopae S.A.,,no,1,0,2,beta-id
+sandbox,Immo  Licht GmbH,CHE-424.012.154,no,1,1,0,
 sandbox,Innosolv AG,,no,1,1,0,
-sandbox,kacon gmbh,CHE-325.059.057,no,3,2,0,
+sandbox,kacon gmbh,CHE-325.059.057,no,4,2,0,
 sandbox,Kantonspolizei St. Gallen,CHE-114.795.820,no,1,1,0,
 sandbox,Karim Kummer,,no,2,2,0,
 sandbox,Karim Kummer BIT,,no,2,2,5,
@@ -89,7 +92,7 @@ sandbox,Nevis Security AG,,no,2,1,0,
 sandbox,NoumenaDigital,CHE-289.789.695,no,2,2,0,
 sandbox,"OHNEXUS PROTOCOL, S.L.",,no,1,1,0,
 sandbox,OptimaNet Schweiz AG,,no,1,1,0,
-sandbox,Parax,,no,5,5,0,
+sandbox,Parax,,no,6,6,0,
 sandbox,Pentest Research GmbH,,no,1,1,0,
 sandbox,Procivis AG,CHE-366.466.141,no,1,1,0,
 sandbox,PulsarSol,CHE-381.665.156,no,1,1,0,
@@ -102,7 +105,7 @@ sandbox,SBB CFF FFS,CHE-102.909.703,no,1,1,0,
 sandbox,Security Test AG,,no,1,1,0,
 sandbox,secuveri GmbH,CHE-216.700.481,no,1,1,0,
 sandbox,Sergej Blokverse,,no,1,1,0,
-sandbox,SIGN8 AG,CHE-410.954.825,no,1,1,22,beta-id
+sandbox,SIGN8 AG,CHE-410.954.825,no,1,1,23,beta-id
 sandbox,SmartCities.ch,,no,1,1,0,
 sandbox,Springfield DEV,,no,1,1,8,beta-id
 sandbox,Stadt Chur,CHE-150.232.731,no,1,1,0,
@@ -111,7 +114,7 @@ sandbox,Stadt Felsenau - INT,,no,1,1,7,beta-id
 sandbox,Stadt Uster,,no,1,1,4,beta-id
 sandbox,starlightsmovementz,,no,3,3,0,
 sandbox,Sweelo,,no,1,0,2,beta-id
-sandbox,Swisscom AG,,no,4,4,13,beta-id
+sandbox,Swisscom AG,,no,4,4,16,beta-id
 sandbox,Swisscom Age Validator,CHE-102.753.938,no,3,3,0,
 sandbox,SwissSign AG,,no,1,1,0,
 sandbox,Tennisclub Degersheim,,no,1,1,0,
@@ -125,7 +128,7 @@ sandbox,Touring Club Suisse (TCS),,no,1,1,29,beta-id
 sandbox,TREUHAND SUISSE Schweizerischer Treuhänderver,,no,1,1,2,
 sandbox,Ubique Innovation AG,,no,2,1,10,
 sandbox,Unic Apps AG,,no,1,1,3,beta-id
-sandbox,Unxos GmbH,CHE-114.660.887,no,2,2,0,
+sandbox,Unxos GmbH,CHE-114.660.887,no,2,2,2,
 sandbox,Valyda,,no,1,0,0,
 sandbox,vE Bildungsexzellenz,CHE-211.128.160,no,1,1,0,
 sandbox,Viandar GmbH,CHE-255.887.093,no,1,1,3,

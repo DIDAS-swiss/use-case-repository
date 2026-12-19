@@ -1,6 +1,6 @@
 credential,environment,verification_query_statements,verifiers,protected_issuance_trust_list
 beta-id,production,0,0,no
-beta-id,sandbox,240,44,yes
+beta-id,sandbox,248,45,yes
 digital-driving-licence,production,3,1,no
 digital-driving-licence,sandbox,0,0,no
 learner-permit-elfa,production,1699,1,no
