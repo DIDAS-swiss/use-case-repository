@@ -15,7 +15,7 @@ claims: [target_disease, occurrence_date, dose_number, doses_in_series, vaccine_
 used_by: []
 demand_issues: []
 created: 2026-11-05
-updated: 2026-11-05
+updated: 2026-12-19
 ---
 
 # Immunization record
@@ -38,27 +38,31 @@ trust infrastructure (see the use case).
 
 ## Claims (indicative)
 
-| Claim | Description | Needed by |
-|---|---|---|
-| `target_disease` | Diseases protected against (SNOMED CT) | vaccination record (travel clinic) |
-| `occurrence_date` | Date given | vaccination record (travel clinic) |
-| `dose_number` | Position in the series | vaccination record (travel clinic) |
-| `doses_in_series` | Position in the series | vaccination record (travel clinic) |
-| `vaccine_code` | The product and its administration | practice, pharmacy |
-| `vaccine_name` | The product and its administration | practice, pharmacy |
-| `lot_number` | The product and its administration | practice, pharmacy |
-| `route` | The product and its administration | practice, pharmacy |
-| `site` | The product and its administration | practice, pharmacy |
-| `next_dose_due` | The product and its administration | practice, pharmacy |
-| `patient_given_name` | The subject | practice |
-| `patient_family_name` | The subject | practice |
-| `patient_birth_date` | The subject | practice |
-| `performer_name` | Who recorded it, where | practice |
-| `performer_gln` | Who recorded it, where | practice |
-| `organization_name` | Who recorded it, where | practice |
-| `country` | Who recorded it, where | practice |
-| `immunization_id` | Who recorded it, where | practice |
+From the showcase's [definition](https://github.com/DIDAS-swiss/digital-health_swiyu/blob/main/docs/credentials/immunization.md)
+(label, type and constraint, code system from its *Semantic binding* column),
+read on 19 December 2026. The showcase is DIDAS's own and unreviewed by the
+standards bodies.
 
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+| `target_disease` | array of strings, SNOMED CT codes | Protects against | showcase definition | vaccination record (travel clinic) |
+| `occurrence_date` | string, date | Date given | showcase definition | vaccination record (travel clinic) |
+| `dose_number` | integer, 1 to 20 | Dose number | showcase definition | vaccination record (travel clinic) |
+| `doses_in_series` | integer, 1 to 20 | Doses in series | showcase definition | vaccination record (travel clinic) |
+| `vaccine_code` | string, `^[0-9]{6,18}$`, SNOMED CT code | Vaccine code | showcase definition | practice, pharmacy |
+| `vaccine_name` | string, ≤ 300 chars | Vaccine | showcase definition | practice, pharmacy |
+| `lot_number` | string, ≤ 64 chars | Lot number | showcase definition | practice, pharmacy |
+| `route` | string, one of IM, SC, ID, PO, NASINHL | Route | showcase definition | practice, pharmacy |
+| `site` | string, ≤ 100 chars | Site | showcase definition | practice, pharmacy |
+| `next_dose_due` | string, date | Next dose due | showcase definition | practice, pharmacy |
+| `patient_given_name` | string, ≤ 200 chars | Given name(s) | showcase definition | practice |
+| `patient_family_name` | string, ≤ 200 chars | Surname | showcase definition | practice |
+| `patient_birth_date` | string, date | Date of birth | showcase definition | practice |
+| `performer_name` | string, ≤ 200 chars | Administered by | showcase definition | practice |
+| `performer_gln` | string, `^[0-9]{13}$`, GLN | GLN | showcase definition | practice |
+| `organization_name` | string, ≤ 200 chars | Location | showcase definition | practice |
+| `country` | string, `^[A-Z]{2}$`, ISO 3166-1 alpha-2 | Country | showcase definition | practice |
+| `immunization_id` | string, ≤ 64 chars | Record number | showcase definition | practice |
 18 claims in all, every one selectively disclosable under the Swiss Profile.
 
 ## Schema and semantic references

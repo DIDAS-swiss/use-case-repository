@@ -44,11 +44,10 @@ authority, and the technical issuer. Which of them signs the credential is open.
 
 ## Claims (indicative)
 
-| Claim | Description | Needed by |
-|---|---|---|
-| `dwelling_address` | Registered dwelling address: street, house number, postcode, locality; building and dwelling identifiers (EGID, EWID) where known (I14Y type dwellingAddressType) | vehicle leasing (address check) |
-| `move_data.arrival_date` | Date of arrival in the registering municipality (I14Y concept *residenceArrivalDate*, characteristic no. 531 of the official catalogue for register harmonisation). It is not the date of moving into the current dwelling; for persons registered since birth it is the date of birth | not confirmed: vehicle leasing (#123) documents an address check, no need for the arrival date |
-
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+| `dwelling_address` | structured, I14Y type `dwellingAddressType` | Registered dwelling address: street, house number, postcode, locality; building and dwelling identifiers (EGID, EWID) where known | I14Y structure 1.0.0 | vehicle leasing (address check) |
+| `move_data.arrival_date` | date | Date of arrival in the registering municipality (I14Y concept *residenceArrivalDate*, characteristic no. 531 of the official catalogue for register harmonisation). It is not the date of moving into the current dwelling; for persons registered since birth it is the date of birth | I14Y structure 1.0.0, concept residenceArrivalDate 1.0.0 | not confirmed: vehicle leasing (#123) documents an address check, no need for the arrival date |
 The claim ids are the attribute paths of the I14Y schema below.
 
 ## Schema and semantic references

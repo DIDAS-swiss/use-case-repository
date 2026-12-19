@@ -30,8 +30,13 @@ People follow the same rules through [CONTRIBUTING.md](CONTRIBUTING.md).
    cited, such as the I14Y structure) is authoritative. Name a European or other
    foreign claim set as a comparison, never as the target or the authority the
    Swiss credential maps towards (policy, sections 8 and 10).
-7. Do not merge or approve pull requests. Curators decide (GOVERNANCE.md).
-8. A merge to `main` that touches `intake/` runs the intake live and changes
+7. A credential claim is one data element with a defined type, taken from a
+   source: the issuer's schema, I14Y, a standard or the law that defines the
+   document. Never write a bundle of facts, an alternative or a free-text
+   summary as a claim, and never invent claims where no source defines them;
+   leave the table empty and say so (CONTRIBUTING.md, *Claims*).
+8. Do not merge or approve pull requests. Curators decide (GOVERNANCE.md).
+9. A merge to `main` that touches `intake/` runs the intake live and changes
    issues. Before proposing such a change, run
    `python3 scripts/intake.py --reconcile --write DIR` and report the plan in
    the pull request.
