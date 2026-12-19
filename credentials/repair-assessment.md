@@ -11,11 +11,11 @@ ambition_level: AL3
 likely_issuer: Certified garage or vehicle damage expert
 issuer_type: private
 schema_refs: []
-claims: [vehicle, damage, estimated_cost, assessor]
+claims: []
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-11-05
+updated: 2026-12-19
 ---
 
 # Repair assessment
@@ -30,19 +30,24 @@ Garages and independent experts carry out the assessment. Which body certifies t
 
 ## Claims (indicative)
 
-| Claim | Description | Needed by |
-|---|---|---|
-| `vehicle` | Plate or vehicle identification | motor vehicle claims |
-| `damage` | Description of the damage | motor vehicle claims |
-| `estimated_cost` | Estimated repair cost | motor vehicle claims |
-| `assessor` | Who assessed, and their certification | motor vehicle claims |
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+
+No source defining the data elements of a vehicle damage or repair assessment
+was found: no I14Y dataset, no eCH standard, no federal form and no published
+schema of the Swiss Insurance Association (SVV) or the vehicle-expert
+associations (checked 2026-12-19). The only related SVV document found covers
+the assessment of damaged high-voltage batteries alone. Claims are therefore
+not listed. The use case needs the vehicle concerned, the damage found, the
+estimated repair cost and who assessed it (*What it attests*); defining these
+as data elements is open.
 
 These claims are indicative. The authoritative schema is defined in I14Y, eCH or
 a sectoral repository, not here.
 
 ## Schema and semantic references
 
-Not published on [I14Y](https://www.i14y.admin.ch/) (checked 2026-11-05). Once a
+Not published on [I14Y](https://www.i14y.admin.ch/) (checked 2026-12-19). Once a
 schema is published there, set `i14y_dataset` and `i14y_id` and the schema is
 federated into this repository.
 
@@ -57,3 +62,4 @@ Needed by [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-c
 ## Sources
 
 - [Pre-Study: Swiss Ecosystem Discovery Catalog](https://www.amministrazionedigitalesvizzera.ch/application/files/8317/8999/7309/Pre-Study_Swiss_Ecosystem_Discovery_Catalog_DPSS_June_2026.pdf), DPSS iSVC / Accelerate.swiss, June 2026
+- [Anhang «Umgang mit beschädigten Hochvolt-Fahrzeugbatterien» zum BTVE-Leitfaden «Analyse von HV-Batterien»](https://svv.ch/sites/default/files/media/documents/2026-03/202600227_Anhang%20Leitfaden_HV-Batterie%20Analyse_DE.pdf), SVV, version 9

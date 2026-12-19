@@ -46,32 +46,31 @@ Beta-ID number, for revocation; revocation cannot be reverted.
 
 ## Claims (indicative)
 
-| Claim | Description | Needed by |
-|---|---|---|
-| `family_name` | Surname | testing the identification step of any use case |
-| `given_name` | Given name(s) | testing the identification step of any use case |
-| `birth_date` | Date of birth | testing the identification step of any use case |
-| `age_over_16` | Over the age of 16 | testing age checks |
-| `age_over_18` | Over the age of 18 | testing age checks |
-| `age_over_65` | Over the age of 65 | testing age checks |
-| `age_birth_year` | Year of birth | testing age checks |
-| `sex` | Sex |  |
-| `place_of_origin` | Place of origin |  |
-| `birth_place` | Place of birth |  |
-| `nationality` | Nationality |  |
-| `portrait` | Face image | testing the identification step of any use case |
-| `personal_administrative_number` | AHV number (protected field) |  |
-| `additional_person_info` | Additional information about the person |  |
-| `document_number` | Beta-ID number |  |
-| `issuance_date` | Date of issuance |  |
-| `expiry_date` | Date of expiry |  |
-| `reference_id_type` | Identification document type |  |
-| `referende_id_expiry_date` | Identification document date of expiry (I14Y spelling) |  |
-| `verification_type` | Identity verification process |  |
-| `verification_organization` | Identity verification by |  |
-| `issuing_authority` | Issuing authority |  |
-| `issuing_country` | Issuing country |  |
-
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+| `family_name` | string | Surname | I14Y structure 1.0.0, concept personOfficialName 1.0.0 | testing the identification step of any use case |
+| `given_name` | string | Given name(s) | I14Y structure 1.0.0, concept personFirstName 1.0.0 | testing the identification step of any use case |
+| `birth_date` | date | Date of birth | I14Y structure 1.0.0, concept dateOfBirth 1.0.0 | testing the identification step of any use case |
+| `age_over_16` | string (`true`, `false`) | Over the age of 16 | I14Y structure 1.0.0, concept PID_AGE_OVER_16 1.0.0 | testing age checks |
+| `age_over_18` | string (`true`, `false`) | Over the age of 18 | I14Y structure 1.0.0, concept PID_AGE_OVER_18 1.0.0 | testing age checks |
+| `age_over_65` | string (`true`, `false`) | Over the age of 65 | I14Y structure 1.0.0, concept PID_AGE_OVER_65 1.0.0 | testing age checks |
+| `age_birth_year` | decimal | Year of birth | I14Y structure 1.0.0 | testing age checks |
+| `sex` | code, I14Y code list concept DV_SEXE 2.0.0 | Sex | I14Y structure 1.0.0, concept DV_SEXE 2.0.0 |  |
+| `place_of_origin` | string | Place of origin | I14Y structure 1.0.0, concept PID_PLACE_OF_ORIGIN 1.0.0 |  |
+| `birth_place` | string | Place of birth | I14Y structure 1.0.0, concept PID_PLACE_OF_BIRTH 1.0.0 |  |
+| `nationality` | string | Nationality | I14Y structure 1.0.0, concept ST_ISO_3166_ALPHA_2_2024 1.0.0 |  |
+| `portrait` | base64binary | Face image | I14Y structure 1.0.0, concept PID_FACIAL_IMAGE 1.0.0 | testing the identification step of any use case |
+| `personal_administrative_number` | string | AHV number (protected field) | I14Y structure 1.0.0, concept AHVN13 1.0.0 |  |
+| `additional_person_info` | string | Additional information about the person | I14Y structure 1.0.0, concept PID_ADDITIONAL_PERSON_INFORMATION 1.0.0 |  |
+| `document_number` | string | Beta-ID number | I14Y structure 1.0.0, concept EID_NUMBER 1.0.0 |  |
+| `issuance_date` | date | Date of issuance | I14Y structure 1.0.0, concept EID_ISSUANCE_DATE 1.0.0 |  |
+| `expiry_date` | date | Date of expiry | I14Y structure 1.0.0, concept EID_EXPIRY_DATE 1.0.0 |  |
+| `reference_id_type` | code, I14Y code list concept EID_REFERENCE_ID_TYPE 1.0.0 | Identification document type | I14Y structure 1.0.0, concept EID_REFERENCE_ID_TYPE 1.0.0 |  |
+| `referende_id_expiry_date` | date | Identification document date of expiry (I14Y spelling) | I14Y structure 1.0.0, concept EID_REFERENCE_ID_EXPIRY_DATE 1.0.0 |  |
+| `verification_type` | code, I14Y code list concept EID_VERIFICATION_TYPE 1.0.0 | Identity verification process | I14Y structure 1.0.0, concept EID_VERIFICATION_TYPE 1.0.0 |  |
+| `verification_organization` | string | Identity verification by | I14Y structure 1.0.0, concept GENERAL_TEXT_MEDIUM 1.0.0 |  |
+| `issuing_authority` | string | Issuing authority | I14Y structure 1.0.0, concept GENERAL_TEXT_MEDIUM 1.0.0 |  |
+| `issuing_country` | code, I14Y code list concept ST_ISO_3166_ALPHA_2_2024 1.0.0 | Issuing country | I14Y structure 1.0.0, concept ST_ISO_3166_ALPHA_2_2024 1.0.0 |  |
 The full attribute list, with labels, types and the I14Y concepts each attribute
 conforms to, is the federated schema below.
 

@@ -16,7 +16,7 @@ claims: [family_name, given_name, birth_date, age_over_18]
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-11-10
+updated: 2026-12-19
 ---
 
 # Swiss e-ID
@@ -34,12 +34,20 @@ swiyu, which the Federal Office of Justice (FOJ) is building.
 
 ## Claims (indicative)
 
-| Claim | Description | Needed by |
-|---|---|---|
-| `family_name` | Family name (attribute set as the Beta-ID) | vehicle leasing, motor vehicle claims |
-| `given_name` | Given names | vehicle leasing, motor vehicle claims |
-| `birth_date` | Date of birth | vehicle leasing, motor vehicle claims |
-| `age_over_18` | Over 18 (derived age attribute) | age checks |
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+| `family_name` | string | Surname | Beta-ID I14Y structure 1.0.0, concept personOfficialName 1.0.0 | vehicle leasing, motor vehicle claims |
+| `given_name` | string | Given name(s) | Beta-ID I14Y structure 1.0.0, concept personFirstName 1.0.0 | vehicle leasing, motor vehicle claims |
+| `birth_date` | date | Date of birth | Beta-ID I14Y structure 1.0.0, concept dateOfBirth 1.0.0 | vehicle leasing, motor vehicle claims |
+| `age_over_18` | string (`true`, `false`) | Over the age of 18 | Beta-ID I14Y structure 1.0.0, concept PID_AGE_OVER_18 1.0.0 | age checks |
+
+The e-ID has no dataset of its own on I14Y yet. The swiyu documentation states
+that the Beta-ID "is a blueprint of the coming e-ID credential. All attribute
+definitions are equal to the e-ID credential"
+([How to use the Beta-ID](https://swiyu-admin-ch.github.io/cookbooks/how-to-use-beta-id/),
+read on 19 December 2026). The types and concepts above are therefore those of
+the [Beta-ID](beta-id.md) structure. Only the claims the use cases need are
+listed; the full set is the Beta-ID's.
 
 The authoritative attribute set is defined by the BGEID and its ordinance.
 

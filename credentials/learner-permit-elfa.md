@@ -11,12 +11,15 @@ ambition_level: AL2
 likely_issuer: Cantonal road traffic office (Strassenverkehrsamt), in the federal pilot run with asa
 issuer_type: cantonal
 vct_values: ["urn:vct:ch.admin.astra.vz.elfa"]
-schema_refs: ["https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/elfa"]
+schema_refs: ["https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/elfa", "https://vz-api.astra.admin.ch/public/issuer/oid4vci/vct/elfa1"]
+credential_issuer:
+  url: https://vz-api.astra.admin.ch/public/issuer/oid4vci
+  source: https://vz-api.astra.admin.ch/public/issuer/oid4vci/.well-known/openid-credential-issuer
 claims: [lastName, firstName, dateOfBirth, hometown, photoImage, signatureImage, categoryCode, categoryIcon, categoryRestrictions, restrictionsA, restrictionsB, licenceNumber, faberPin, issuerEntity, issuerEntityDate, dateOfExpiration, policeQRImage, vct, iss, sub, iat, nbf, exp, cnf, status]
 used_by: []
 demand_issues: []
 created: 2026-11-10
-updated: 2026-11-16
+updated: 2026-12-19
 ---
 
 # Electronic learner's permit (eLFA)
@@ -40,36 +43,38 @@ permit need not be carried.
 
 ## Claims
 
-From the issuer's published JSON Schema (draft 2020-12), as fetched on
-16 November 2026. *Required* is the schema's own `required` list.
+From the issuer's published JSON Schema (draft 2020-12) and the claim labels
+of its Credential Issuer Metadata (configuration `elfa1-sdjwt`, English and
+German label), both read on 19 December 2026. *Required* and
+*optional* follow the schema's `required` list.
 
-| Claim | Type | Required | Meaning (DIDAS reading of the name) |
-|---|---|---|---|
-| `lastName` | string | yes | Holder's name |
-| `firstName` | string | yes | Holder's name |
-| `dateOfBirth` | string | yes | Holder's date of birth |
-| `hometown` | string | yes | Place of origin (Heimatort) |
-| `photoImage` | string | yes | Holder's photo |
-| `signatureImage` | string | yes | Holder's signature image |
-| `categoryCode` | string | yes | Vehicle category of the permit, for example B |
-| `categoryIcon` | string | yes | Pictogram of the category |
-| `categoryRestrictions` | string | yes | Restrictions on the permit |
-| `restrictionsA` | string | yes | Restrictions on the permit |
-| `restrictionsB` | string | yes | Restrictions on the permit |
-| `licenceNumber` | string | yes | Permit number |
-| `faberPin` | number | yes | Holder's number in the federal register of driving licences (FABER) |
-| `issuerEntity` | string | yes | Issuing road traffic office and issue date |
-| `issuerEntityDate` | string | yes | Issuing road traffic office and issue date |
-| `dateOfExpiration` | string | yes | End of validity |
-| `policeQRImage` | string | no | QR code for police checks |
-| `vct` | string | yes | Credential type and issuer (SD-JWT VC registered claims) |
-| `iss` | string | yes | Credential type and issuer (SD-JWT VC registered claims) |
-| `sub` | string / number | no | Subject, issued at, not before, expiry |
-| `iat` | string / number | no | Subject, issued at, not before, expiry |
-| `nbf` | string / number | no | Subject, issued at, not before, expiry |
-| `exp` | string / number | no | Subject, issued at, not before, expiry |
-| `cnf` | object | no | Holder key binding |
-| `status` | object | no | Status reference (revocation) |
+| Claim | Type | Description | Source | Needed by |
+|---|---|---|---|---|
+| `lastName` | string | Family name · de: Name | ASTRA schema `elfa`, required | all |
+| `firstName` | string | First name · de: Vorname | ASTRA schema `elfa`, required | all |
+| `dateOfBirth` | string | Date of birth · de: Geburtsdatum | ASTRA schema `elfa`, required | all |
+| `hometown` | string | Place of origin · de: Heimatort | ASTRA schema `elfa`, required |  |
+| `photoImage` | string | Photo · de: Foto | ASTRA schema `elfa`, required | all |
+| `signatureImage` | string | Signature · de: Unterschrift | ASTRA schema `elfa`, required |  |
+| `categoryCode` | string | Category · de: Kategorie | ASTRA schema `elfa`, required | carsharing for learner drivers (#76) |
+| `categoryIcon` | string | Category pictogram · de: Kategorie Piktogramm | ASTRA schema `elfa`, required |  |
+| `categoryRestrictions` | string | Additional information for the category · de: Zusatzangaben auf der Kategorie | ASTRA schema `elfa`, required | carsharing for learner drivers (#76) |
+| `restrictionsA` | string | Additional information (A) · de: Zusatzangaben (A) | ASTRA schema `elfa`, required | carsharing for learner drivers (#76) |
+| `restrictionsB` | string | Additional information (B) · de: Zusatzangaben (B) | ASTRA schema `elfa`, required | carsharing for learner drivers (#76) |
+| `licenceNumber` | string | Learner-driver permit number · de: Nummer des Lernfahrausweises | ASTRA schema `elfa`, required |  |
+| `faberPin` | number | FABER PIN · de: FABER-PIN | ASTRA schema `elfa`, required |  |
+| `issuerEntity` | string | Issuing authority · de: Ausstellende Behörde | ASTRA schema `elfa`, required |  |
+| `issuerEntityDate` | string | Date of issue · de: Ausstelldatum | ASTRA schema `elfa`, required |  |
+| `dateOfExpiration` | string | Expiry date · de: Ablaufdatum | ASTRA schema `elfa`, required | all |
+| `policeQRImage` | string | Police control, QR code · de: Polizeikontrolle, QR-Code | ASTRA schema `elfa`, optional |  |
+| `vct` | string | Credential type | SD-JWT VC registered claim, in the issuer's schema, required |  |
+| `iss` | string | Issuer identifier | SD-JWT VC registered claim, in the issuer's schema, required |  |
+| `sub` | string | Subject identifier | SD-JWT VC registered claim, in the issuer's schema, optional |  |
+| `iat` | number | Time of issuance | SD-JWT VC registered claim, in the issuer's schema, optional |  |
+| `nbf` | number | Not valid before | SD-JWT VC registered claim, in the issuer's schema, optional |  |
+| `exp` | number | Not valid after | SD-JWT VC registered claim, in the issuer's schema, optional |  |
+| `cnf` | object | Holder key binding (confirmation method) | SD-JWT VC registered claim, in the issuer's schema, optional |  |
+| `status` | object | Status list reference | SD-JWT VC registered claim, in the issuer's schema, optional |  |
 
 What the schema means for the use cases:
 
@@ -80,14 +85,24 @@ What the schema means for the use cases:
   checks for a learner driver
   ([#76](https://github.com/DIDAS-swiss/use-case-repository/issues/76)); the
   accompanying driver is not part of this credential.
-- The meanings in the last column are read from the claim names; the schema
-  gives types only. The issuer's documentation is authoritative.
+- The schema gives types only; dates are strings without a stated format.
+  The descriptions are the issuer's own labels. The issuer's documentation is
+  authoritative.
 
 ## Schema and semantic references
 
 - **Published by the issuer:** [JSON Schema for the eLFA](https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/elfa) at ASTRA's
   OpenID4VCI issuer endpoint (`application/schema+json`). This repository keeps
   the reference, not a copy.
+- **Issuer metadata:** the [Credential Issuer Metadata](https://vz-api.astra.admin.ch/public/issuer/oid4vci/.well-known/openid-credential-issuer)
+  lists four configurations for `urn:vct:ch.admin.astra.vz.elfa` (`elfa1-sdjwt`
+  to `elfa4-sdjwt`) with the same claims and labels in de-CH, fr-CH, it-CH,
+  en-US and rm-CH. Each points through `vct_metadata_uri` to Type Metadata, for
+  example [`vct/elfa1`](https://vz-api.astra.admin.ch/public/issuer/oid4vci/vct/elfa1),
+  which names the schema (`schema_uri`) and an
+  [OCA bundle](https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa)
+  for rendering. The Type Metadata calls itself "Preliminary Version" (read on
+  19 December 2026).
 - **Not on [I14Y](https://www.i14y.admin.ch/):** no learner's permit or driving
   licence dataset is in the I14Y catalogue (rechecked 2026-11-16, 2,673
   datasets; still only two credential datasets). So `schema_status` is

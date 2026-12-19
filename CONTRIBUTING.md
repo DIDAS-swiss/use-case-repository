@@ -217,6 +217,30 @@ detail belongs in the body.
 | `demand_issues` | no | `credential-need` issue numbers |
 | `created`, `updated` | yes | `YYYY-MM-DD` |
 
+### Claims
+
+A claim is one attribute of the credential: one data element with a defined
+type. The «Claims» table of a credential has the columns *Claim*, *Type*,
+*Description*, *Source* and *Needed by*.
+
+- **One value of one type.** A date, a time, a number, an amount with its
+  currency, a boolean, a string with a stated format, a code from a named code
+  list, or a binary object such as an image. A structured value or a list is one
+  claim only where a cited schema defines its structure, for example the I14Y
+  type `dwellingAddressType` or the `driving_privileges` element of ISO/IEC
+  18013-5.
+- **Not a claim:** two facts in one row ("date and place", "name and
+  identifier"), an alternative ("plate or vehicle identification"), a free-text
+  summary, description or assessment, or a whole document.
+- **From a source.** Each claim comes from the issuer's published schema, an
+  I14Y dataset, an eCH or other standard, or the law that defines the document,
+  with the field number where the source numbers its fields. Where no source
+  defines the data elements, the table stays empty and the entry says so; the
+  facts the use cases need are then described in *What it attests*, and no
+  claim is invented to fill the table.
+- **Its own description.** One line about this claim alone, not copied from a
+  group of claims.
+
 ## Anchors
 
 A use case links the existing DIDAS work and external sources that concern it.
