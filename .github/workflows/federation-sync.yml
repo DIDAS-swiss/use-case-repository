@@ -1,5 +1,6 @@
 # Keeps everything this repository anchors to current: the credential schemas
-# and the credential catalogue from I14Y, the flows of the Trust Flow Diagram
+# and the credential catalogue from I14Y, the schemas and Type Metadata that
+# issuers publish themselves (federation/issuers/), the flows of the Trust Flow Diagram
 # Repository, the patterns and sectors of the Industry Function Graph, the terms
 # of the DIDAS Glossary, the counts and organisations of the swiyu trust and
 # base registries (production and sandbox), and the issue-form choice lists
@@ -40,15 +41,23 @@ jobs:
         run: python3 scripts/i14y_sync.py
       - name: Query the swiyu trust and base registries
         run: python3 scripts/swiyu_sync.py
+      - name: Mirror the schemas issuers publish
+        run: python3 scripts/issuer_schema_sync.py
       - name: Fetch trust flows, patterns and sectors
         run: python3 scripts/sources_sync.py
       - name: Rebuild the issue-form choice lists
         run: python3 scripts/build_issue_form.py
+      - name: Compare the claims with the published schemas
+        run: |
+          python3 scripts/check_data.py > check.log 2>&1 || true
+          grep -E "published schema|leaves out" check.log > drift.txt || true
+          cat drift.txt
       - name: Open or update the pull request
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+          rm -f check.log
+          if git diff --quiet && [ -z "$(git ls-files --others --exclude-standard -- . ':!drift.txt')" ]; then
             echo "Federated sources are up to date."
             exit 0
           fi
@@ -61,5 +70,9 @@ jobs:
           if [ -z "$(gh pr list --head automation/federation-sync --state open --json number --jq '.[].number')" ]; then
             gh pr create --head automation/federation-sync --base main \
               --title "Federated sources changed" \
-              --body "The sync found changes in one or more federated sources: I14Y credential schemas or catalogue (\`federation/i14y/\`, \`_data/i14y-credentials.csv\`), Trust Flow Diagram Repository flows, Industry Function Graph patterns or sectors (\`_data/\`), swiyu trust and base registries (\`_data/swiyu-*.csv\`). The issue-form choice lists were rebuilt from them. Review the diff, check whether affected entries need updating, then merge to publish."
+              --body "The sync found changes in one or more federated sources: I14Y credential schemas or catalogue (\`federation/i14y/\`, \`_data/i14y-credentials.csv\`), schemas and Type Metadata published by issuers (\`federation/issuers/\`), Trust Flow Diagram Repository flows, Industry Function Graph patterns or sectors (\`_data/\`), swiyu trust and base registries (\`_data/swiyu-*.csv\`). The issue-form choice lists were rebuilt from them. Review the diff, check whether affected entries need updating, then merge to publish."
+          fi
+          if [ -s drift.txt ]; then
+            { echo "Claims compared with the published schemas (\`scripts/check_data.py\`):"; echo; echo '```'; cat drift.txt; echo '```'; } > comment.md
+            gh pr comment automation/federation-sync --body-file comment.md
           fi

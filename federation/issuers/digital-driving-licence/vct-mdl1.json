@@ -1,0 +1,59 @@
+{
+ "description": "A digital representation of a driving licence according to ISO/IEC 18013-5 for use in mobile devices.",
+ "display": [
+  {
+   "lang": "de-CH",
+   "name": "mDL OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl",
+     "uri#integrity": "sha256-efNeW/fZC7le6r28K5PhrgPidCaB5GbZDNyMPXe+EIE="
+    }
+   }
+  },
+  {
+   "lang": "en-US",
+   "name": "mDL OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl",
+     "uri#integrity": "sha256-efNeW/fZC7le6r28K5PhrgPidCaB5GbZDNyMPXe+EIE="
+    }
+   }
+  },
+  {
+   "lang": "fr-CH",
+   "name": "mDL OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl",
+     "uri#integrity": "sha256-efNeW/fZC7le6r28K5PhrgPidCaB5GbZDNyMPXe+EIE="
+    }
+   }
+  },
+  {
+   "lang": "it-CH",
+   "name": "mDL OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl",
+     "uri#integrity": "sha256-efNeW/fZC7le6r28K5PhrgPidCaB5GbZDNyMPXe+EIE="
+    }
+   }
+  },
+  {
+   "lang": "rm-CH",
+   "name": "mDL OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl",
+     "uri#integrity": "sha256-efNeW/fZC7le6r28K5PhrgPidCaB5GbZDNyMPXe+EIE="
+    }
+   }
+  }
+ ],
+ "name": "Mobile Driving Licence (mDL)",
+ "schema_uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/mdl",
+ "schema_uri#integrity": "sha256-tZQRejQLbzgt7Vf+mjgjt+B1d1pXXSvuM/pOeZneAfE=",
+ "vct": "urn:vct:ch.admin.astra.vz.mdl"
+}
