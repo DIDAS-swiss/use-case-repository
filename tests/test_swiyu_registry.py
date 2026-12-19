@@ -166,6 +166,59 @@ class Snapshot(unittest.TestCase):
         self.assertTrue(swiyu_sync.did_active("did:webvh:Q:h:did:x", fetch_text=lambda u: log.split("\n")[0]))
 
 
+TDW = "did:tdw:QZ:reg.example:api:v1:did:tdw"
+
+
+def tdw_log(did, key, assertion="assert-1", patch=None, deactivated=False):
+    """A did:tdw 0.3 log: arrays [versionId, versionTime, parameters, {"value"|"patch"}, proof]."""
+    doc = {"id": did, "verificationMethod": [{"id": f"{did}#{assertion}", "type": "JsonWebKey2020",
+                                              "controller": did, "publicKeyJwk": jwk(key)}],
+           "assertionMethod": [f"{did}#{assertion}"]}
+    lines = [["1-x", "2025-06-05T08:12:21Z", {"method": "did:tdw:0.3", "scid": "QZ"}, {"value": doc}, [{}]]]
+    if patch is not None:
+        lines.append(["2-y", "2025-07-01T00:00:00Z", {}, {"patch": patch}, [{}]])
+    if deactivated:
+        lines.append(["3-z", "2025-08-01T00:00:00Z", {"deactivated": True}, {"value": doc}, [{}]])
+    return "\n".join(json.dumps(x) for x in lines)
+
+
+class DidTdw(unittest.TestCase):
+    claims = {"sub": A, "nbf": NOW - 10, "exp": NOW + 10}
+
+    def test_log_url(self):
+        self.assertEqual(swiyu_sync.did_log_url(
+            "did:tdw:QmC:identifier-reg.trust-infra.swiyu.admin.ch:api:v1:did:dd71"),
+            "https://identifier-reg.trust-infra.swiyu.admin.ch/api/v1/did/dd71/did.jsonl")
+
+    def test_statement_signed_by_tdw_did_verifies(self):
+        self.assertEqual(swiyu_sync.verify(jwt(self.claims, kid=TDW + "#assert-1"),
+                                           logs({TDW: tdw_log(TDW, EC_KEY)}), NOW)["sub"], A)
+
+    def test_patch_entry_updates_the_key(self):
+        other = ec.generate_private_key(ec.SECP256R1())
+        patch = [{"op": "replace", "path": "/verificationMethod/0/publicKeyJwk", "value": jwk(other)}]
+        table = logs({TDW: tdw_log(TDW, EC_KEY, patch=patch)})
+        self.assertIsNone(swiyu_sync.verify(jwt(self.claims, kid=TDW + "#assert-1"), table, NOW))
+        self.assertEqual(swiyu_sync.verify(jwt(self.claims, other, TDW + "#assert-1"), table, NOW)["sub"], A)
+
+    def test_unsupported_patch_leaves_no_key(self):
+        patch = [{"op": "move", "from": "/assertionMethod", "path": "/x"}]
+        table = logs({TDW: tdw_log(TDW, EC_KEY, patch=patch)})
+        self.assertTrue(table.active(TDW))
+        self.assertIsNone(swiyu_sync.verify(jwt(self.claims, kid=TDW + "#assert-1"), table, NOW))
+
+    def test_deactivated_tdw_did(self):
+        log = tdw_log(TDW, EC_KEY, deactivated=True)
+        self.assertFalse(swiyu_sync.did_active(TDW, fetch_text=lambda u: log))
+        self.assertTrue(swiyu_sync.did_active(TDW, fetch_text=lambda u: tdw_log(TDW, EC_KEY)))
+
+    def test_json_patch(self):
+        doc = {"a": [1, 2], "b": {"c": 1}}
+        self.assertEqual(swiyu_sync.json_patch(doc, [{"op": "add", "path": "/a/-", "value": 3},
+                                                     {"op": "remove", "path": "/b/c"}]), {"a": [1, 2, 3], "b": {}})
+        self.assertIsNone(swiyu_sync.json_patch(doc, [{"op": "replace", "path": "/x", "value": 1}]))
+        self.assertEqual(doc, {"a": [1, 2], "b": {"c": 1}})
+
 class Authorisations(unittest.TestCase):
     def rows(self):
         return swiyu_sync.snapshot("production", "https://reg/api/v2", TYPES, FETCH, logs=logs(), now=NOW)[3]
