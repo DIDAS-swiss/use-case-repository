@@ -22,6 +22,7 @@ Needs PyYAML.
 """
 
 import csv
+import json
 import pathlib
 import re
 import sys
@@ -30,6 +31,8 @@ import yaml
 
 import working_groups as wg
 
+# Registered SD-JWT VC claims (Swiss Profile VC); an issuer schema need not define them.
+JWT_CLAIMS = {"vct", "iss", "sub", "iat", "nbf", "exp", "cnf", "status"}
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
@@ -321,6 +324,65 @@ def credential_claim_tables(credentials, errors):
             errors.append(f"{where}: claims {listed} do not match the first column of «Claims» {table}")
 
 
+def schema_attribute_names(schema, claims):
+    """Attribute names of a JSON Schema: each property, and the properties inside a property
+    (object or array items) unless the property itself is a claim."""
+    names = set()
+
+    def walk(node):
+        if not isinstance(node, dict):
+            return
+        for name, sub in (node.get("properties") or {}).items():
+            names.add(name)
+            if name not in claims:
+                walk(sub)
+        walk(node.get("items"))
+        for key in ("allOf", "anyOf", "oneOf"):
+            for sub in node.get(key) or []:
+                walk(sub)
+    walk(schema)
+    return names
+
+
+def published_schema_names(cred, claims):
+    """{source label: attribute names} of the I14Y structure and the mirrored JSON Schemas
+    of one credential."""
+    out = {}
+    i14y = ROOT / "federation" / "i14y" / cred / "schema.json"
+    if i14y.exists():
+        data = json.loads(i14y.read_text(encoding="utf-8"))
+        out["I14Y structure"] = {a["key"] for g in data.get("groups") or [] for a in g.get("attributes") or []}
+    folder = ROOT / "federation" / "issuers" / cred
+    if folder.exists():
+        for path in sorted(folder.glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if "properties" in data:
+                out[f"federation/issuers/{cred}/{path.name}"] = schema_attribute_names(data, claims)
+    return out
+
+
+def schema_drift_findings(credentials):
+    """Claims that no published schema of the credential defines (warning), and schema
+    attributes the «Claims» table leaves out (note). Returns (warnings, notes)."""
+    warnings, notes = [], []
+    for cred, (where, fm) in credentials.items():
+        claims = {str(c) for c in fm.get("claims") or []}
+        schemas = published_schema_names(cred, claims)
+        if not schemas or not claims:
+            continue
+        defined = set().union(*schemas.values()) | {c for c in claims if "." in c and c.split(".")[-1] in
+                                                    set().union(*schemas.values())}
+        unknown = sorted(c for c in claims - defined if c not in JWT_CLAIMS)
+        if unknown:
+            warnings.append(f"{where}: claims not defined in its published schema ({', '.join(schemas)}): "
+                            f"{', '.join(unknown)}")
+        for label, names in schemas.items():
+            left_out = sorted(names - claims)
+            if left_out:
+                notes.append(f"{where}: {label} defines attributes the «Claims» table leaves out: "
+                             f"{', '.join(left_out)}")
+    return warnings, notes
+
 def boundary_records(use_cases):
     """Verifier fields of the published entries and of the batch candidates."""
     out = []
@@ -453,6 +515,9 @@ def main():
     warnings += w
     notes += n
     credential_claim_tables(credentials, errors)
+    w, n = schema_drift_findings(credentials)
+    warnings += w
+    notes += n
     e, w, n = registry_findings(credentials, registry_rows())
     errors += e
     warnings += w

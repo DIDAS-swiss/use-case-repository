@@ -1,0 +1,59 @@
+{
+ "description": "This is our development version of the Elfa credential. Don't panic.",
+ "display": [
+  {
+   "lang": "de-CH",
+   "name": "ELFA OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa",
+     "uri#integrity": "sha256-e5zSKnY+Dbwak7TxV/lCtPoII/Fd+eP8+Zhxng7h1lU="
+    }
+   }
+  },
+  {
+   "lang": "en-US",
+   "name": "ELFA OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa",
+     "uri#integrity": "sha256-e5zSKnY+Dbwak7TxV/lCtPoII/Fd+eP8+Zhxng7h1lU="
+    }
+   }
+  },
+  {
+   "lang": "fr-CH",
+   "name": "ELFA OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa",
+     "uri#integrity": "sha256-e5zSKnY+Dbwak7TxV/lCtPoII/Fd+eP8+Zhxng7h1lU="
+    }
+   }
+  },
+  {
+   "lang": "it-CH",
+   "name": "ELFA OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa",
+     "uri#integrity": "sha256-e5zSKnY+Dbwak7TxV/lCtPoII/Fd+eP8+Zhxng7h1lU="
+    }
+   }
+  },
+  {
+   "lang": "rm-CH",
+   "name": "ELFA OCA",
+   "rendering": {
+    "oca": {
+     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/elfa",
+     "uri#integrity": "sha256-e5zSKnY+Dbwak7TxV/lCtPoII/Fd+eP8+Zhxng7h1lU="
+    }
+   }
+  }
+ ],
+ "name": "Example Elfa Credential - Preliminary Version",
+ "schema_uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/elfa",
+ "schema_uri#integrity": "sha256-p2zrETAogWDzSSn8YcSczfCQE6mVgFxvXosGc2ztYUM=",
+ "vct": "urn:vct:ch.admin.astra.vz.elfa"
+}
