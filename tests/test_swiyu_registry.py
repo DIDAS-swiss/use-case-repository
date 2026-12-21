@@ -293,13 +293,14 @@ class IssuerMetadata(unittest.TestCase):
     ISSUER = "https://issuer.example/oid4vci"
     TM = "https://issuer.example/vct/eid.json"
 
-    def meta(self, statements=True):
+    def meta(self, statements=True, statement_key=None):
         config = {"format": "dc+sd-jwt", "vct": "urn:vct:x.eid", "vct_metadata_uri": self.TM}
         meta = {"credential_issuer": self.ISSUER, "credential_configurations_supported": {"eid": config,
                 "other": {"vct": "urn:vct:other"}}}
         if statements:
-            meta["credential_issuer_identity_trust_statement"] = jwt({"sub": B, "jti": "i1"})
-            config["protected_issuance_authorization_trust_statement"] = jwt({"sub": B, "jti": "p1"})
+            sign = (lambda c: jwt(c, statement_key)) if statement_key else jwt
+            meta["credential_issuer_identity_trust_statement"] = sign({"sub": B, "jti": "i1"})
+            config["protected_issuance_authorization_trust_statement"] = sign({"sub": B, "jti": "p1"})
         return meta
 
     def fetcher(self, body):
@@ -315,18 +316,25 @@ class IssuerMetadata(unittest.TestCase):
         return fetch
 
     def rows(self, body, jtis=frozenset({"i1", "p1"})):
-        return swiyu_sync.metadata_rows("eid", self.ISSUER, {"urn:vct:x.eid"}, set(jtis), self.fetcher(body),
+        return swiyu_sync.metadata_rows("eid", self.ISSUER, {"urn:vct:x.eid"},
+                                        {j: "production" for j in jtis}, self.fetcher(body),
                                         logs(), NOW)
 
     def test_signed_metadata_is_followed_to_type_metadata(self):
         [row] = self.rows(jwt(self.meta()))
         self.assertEqual((row["metadata_signature"], row["vct_metadata_uri"], row["schema_uri"], row["oca_uri"]),
                          ("verified", self.TM, "https://issuer.example/schema.json", "https://issuer.example/oca.json"))
-        self.assertEqual(row["trust_statements"], "in registry")
+        self.assertEqual(row["trust_statements"], "in registry (production)")
 
     def test_statements_not_in_the_registry_are_reported(self):
         [row] = self.rows(jwt(self.meta()), jtis={"i1"})
-        self.assertEqual(row["trust_statements"], "not verified or not in registry: 1 of 2")
+        self.assertEqual(row["trust_statements"],
+                         "not found in the registries read (production): 1 of 2")
+
+    def test_statements_that_do_not_verify_are_reported_apart(self):
+        other = ec.generate_private_key(ec.SECP256R1())
+        [row] = self.rows(jwt(self.meta(statement_key=other)))
+        self.assertTrue(row["trust_statements"].startswith("signature, key or validity not verified: 2 of 2"))
 
     def test_unsigned_metadata_is_marked(self):
         [row] = self.rows(json.dumps(self.meta(statements=False)))

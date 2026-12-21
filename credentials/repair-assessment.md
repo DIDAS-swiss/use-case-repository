@@ -15,7 +15,7 @@ claims: []
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Repair assessment
@@ -57,7 +57,7 @@ federated into this repository.
 
 ## Demand
 
-Needed by [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
+Listed by [insurance evidence by claim type](https://github.com/DIDAS-swiss/use-case-repository/issues/73) and [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83) (checked 2026-12-21).
 
 ## Sources
 

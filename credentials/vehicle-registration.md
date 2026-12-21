@@ -15,7 +15,7 @@ claims: [master_number, vin, type_approval_number, make_and_type, vehicle_kind, 
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Vehicle registration
@@ -86,7 +86,7 @@ federated into this repository.
 
 ## Demand
 
-Created in [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) and **reused** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83). One issuer decision unblocks both.
+Listed by [vehicle registration document](https://github.com/DIDAS-swiss/use-case-repository/issues/42), [fleet management](https://github.com/DIDAS-swiss/use-case-repository/issues/63) and [provisional registration](https://github.com/DIDAS-swiss/use-case-repository/issues/98) (checked 2026-12-21). [Vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) and [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83) no longer present it: leasing treats registration as a separate process, and the claims entry was narrowed to the repair assessment.
 
 ## Sources
 

@@ -25,6 +25,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: read
 
 concurrency:
   group: federation-sync
@@ -43,6 +44,10 @@ jobs:
         run: python3 scripts/swiyu_sync.py
       - name: Mirror the schemas issuers publish
         run: python3 scripts/issuer_schema_sync.py
+      - name: Count the demand per credential from the use-case issues
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/demand_sync.py
       - name: Fetch trust flows, patterns and sectors
         run: python3 scripts/sources_sync.py
       - name: Rebuild the issue-form choice lists

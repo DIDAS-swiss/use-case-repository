@@ -15,7 +15,7 @@ claims: [officeData, subject, findings.serial, findings.dateIssued, collection.c
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Debt enforcement register extract
@@ -85,7 +85,7 @@ not an eCH standard.
 
 ## Demand
 
-Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123).
+Listed by [consumer credit application](https://github.com/DIDAS-swiss/use-case-repository/issues/18), [instalment-credit decision](https://github.com/DIDAS-swiss/use-case-repository/issues/21), [debt-enforcement extract for a decision](https://github.com/DIDAS-swiss/use-case-repository/issues/39), [public tender](https://github.com/DIDAS-swiss/use-case-repository/issues/99) and [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) (checked 2026-12-21).
 
 ## Sources
 

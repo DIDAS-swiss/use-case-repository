@@ -2,7 +2,8 @@
 
 Mirrored by `scripts/issuer_schema_sync.py`; do not edit. The publisher stays the
 authoritative source. Files are stored byte for byte as published; SHA-256 of
-each file as last fetched.
+each file as last fetched. The checksum shows that the file is unchanged since it
+was fetched; it is not a signature of the publisher.
 
 | File | Source | SHA-256 |
 |---|---|---|

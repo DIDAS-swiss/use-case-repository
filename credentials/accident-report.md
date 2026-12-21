@@ -15,7 +15,7 @@ claims: [accident_date, accident_time, accident_type, main_cause, property_damag
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Accident report
@@ -115,7 +115,7 @@ form, not a credential schema.
 
 ## Demand
 
-Needed by [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
+Listed by [insurance evidence by claim type](https://github.com/DIDAS-swiss/use-case-repository/issues/73) (checked 2026-12-21). [Motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83) was narrowed to the repair assessment and no longer presents it.
 
 ## Sources
 
