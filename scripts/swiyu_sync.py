@@ -10,7 +10,8 @@ environments with the same paths:
 
 Signatures. A statement counts only when its signature verifies: the header
 names the algorithm (ES256 or Ed25519, Swiss Profile Anchor) and, in `kid`, a
-key of a DID in the base registry (did:webvh). The key must be in the
+key of a DID in the base registry (did:webvh, or did:tdw 0.3, which some
+issuers still use). The key must be in the
 `assertionMethod` of the DID's current log entry, the DID must not be
 deactivated, and `nbf` and `exp` must hold at the time of the sync. A statement
 that fails is counted as unverified (`unverified_statements`) and is otherwise
@@ -51,7 +52,8 @@ metadata carries with those in the Trust Registry. One row per credential and
 type in _data/swiyu-issuer-metadata.csv. Nothing is generated.
 
 For every identity, the script also resolves its DID in the base registry
-(identifier registry, did:webvh): https://<host>/api/v1/did/<uuid>/did.jsonl.
+(identifier registry, did:webvh or did:tdw 0.3):
+https://<host>/api/v1/did/<uuid>/did.jsonl.
 A DID counts as active when its log resolves and its last entry is not
 deactivated (`active_dids` per organisation, `active_identity_dids` in total).
 
@@ -137,8 +139,71 @@ def payload(jwt):
     return json.loads(b64d(jwt.split(".")[1]))
 
 
+def json_patch(doc, ops):
+    """`doc` with the RFC 6902 operations add, replace and remove applied; None for
+    any other operation or a path that does not resolve."""
+    doc = json.loads(json.dumps(doc))
+    try:
+        for op in ops:
+            keys = [k.replace("~1", "/").replace("~0", "~") for k in op["path"].split("/")[1:]]
+            if not keys:
+                if op["op"] not in ("add", "replace"):
+                    return None
+                doc = op["value"]
+                continue
+            parent = doc
+            for k in keys[:-1]:
+                parent = parent[int(k)] if isinstance(parent, list) else parent[k]
+            last = keys[-1]
+            if isinstance(parent, list):
+                i = len(parent) if last == "-" else int(last)
+                if op["op"] == "add":
+                    parent.insert(i, op["value"])
+                elif op["op"] == "replace":
+                    parent[i] = op["value"]
+                elif op["op"] == "remove":
+                    del parent[i]
+                else:
+                    return None
+            elif op["op"] in ("add", "replace"):
+                if op["op"] == "replace" and last not in parent:
+                    return None
+                parent[last] = op["value"]
+            elif op["op"] == "remove":
+                del parent[last]
+            else:
+                return None
+    except (KeyError, IndexError, ValueError, TypeError):
+        return None
+    return doc
+
+
+def log_entries(lines):
+    """DID log entries in one shape: {"versionId", "parameters", "state"}.
+    did:webvh 1.0 writes an object per line. did:tdw 0.3 writes an array
+    [versionId, versionTime, parameters, {"value": document} or {"patch": [...]}, proof];
+    a patch applies to the previous state, and a state that cannot be rebuilt is None."""
+    entries, state = [], None
+    for raw in lines:
+        if isinstance(raw, dict):
+            entries.append(raw)
+            continue
+        if not isinstance(raw, list) or len(raw) < 4 or not isinstance(raw[3], dict):
+            raise ValueError("unknown DID log entry")
+        data = raw[3]
+        if "value" in data:
+            state = data["value"]
+        elif "patch" in data and state is not None:
+            state = json_patch(state, data["patch"])
+        else:
+            state = None
+        entries.append({"versionId": raw[0], "versionTime": raw[1],
+                        "parameters": raw[2] if isinstance(raw[2], dict) else {}, "state": state})
+    return entries
+
+
 class DidLogs:
-    """did:webvh logs from the base registry, read once per DID.
+    """did:webvh and did:tdw 0.3 logs from the base registry, read once per DID.
     A DID whose log does not resolve (HTTP error, malformed log) has no entries;
     a dropped connection raises, so that the environment keeps its earlier rows."""
 
@@ -153,7 +218,7 @@ class DidLogs:
             if url:
                 try:
                     text = self.fetch_text(url)
-                    entries = [json.loads(ln) for ln in text.splitlines() if ln.strip()]
+                    entries = log_entries(json.loads(ln) for ln in text.splitlines() if ln.strip())
                 except (urllib.error.HTTPError, ValueError):
                     entries = []
             self.cache[did] = entries
@@ -303,9 +368,10 @@ def uid(statement):
 
 
 def did_log_url(did):
-    """did:webvh:<scid>:<host>:<path…> -> https://<host>/<path…>/did.jsonl (did:webvh 1.0)."""
+    """did:webvh:<scid>:<host>:<path…> -> https://<host>/<path…>/did.jsonl (did:webvh 1.0);
+    did:tdw (0.3) resolves the same way."""
     parts = (did or "").split(":")
-    if len(parts) < 4 or parts[:2] != ["did", "webvh"]:
+    if len(parts) < 4 or parts[0] != "did" or parts[1] not in ("webvh", "tdw"):
         return None
     return "https://" + "/".join([parts[3].replace("%3A", ":")] + parts[4:]) + "/did.jsonl"
 
