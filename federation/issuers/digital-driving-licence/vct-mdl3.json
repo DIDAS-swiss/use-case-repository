@@ -1,60 +1,60 @@
 {
- "description": "A digital representation of a driving licence according to ISO/IEC 18013-5 for use in mobile devices.",
- "display": [
-  {
-   "lang": "de-CH",
-   "name": "mDL OCA",
-   "rendering": {
-    "oca": {
-     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
-     "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+  "profile_version": "swiss-profile-vc:1.0.0",
+  "vct": "urn:vct:ch.admin.astra.vz.mdl",
+  "name": "Mobile Driving Licence (mDL)",
+  "description": "A digital representation of a driving licence according to ISO/IEC 18013-5 for use in mobile devices.",
+  "schema_uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/mdl",
+  "schema_uri#integrity": "sha256-tZQRejQLbzgt7Vf+mjgjt+B1d1pXXSvuM/pOeZneAfE=",
+  "display": [
+    {
+      "lang": "de-CH",
+      "name": "mDL OCA",
+      "rendering": {
+        "oca": {
+          "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
+          "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+        }
+      }
+    },
+    {
+      "lang": "en-US",
+      "name": "mDL OCA",
+      "rendering": {
+        "oca": {
+          "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
+          "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+        }
+      }
+    },
+    {
+      "lang": "fr-CH",
+      "name": "mDL OCA",
+      "rendering": {
+        "oca": {
+          "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
+          "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+        }
+      }
+    },
+    {
+      "lang": "it-CH",
+      "name": "mDL OCA",
+      "rendering": {
+        "oca": {
+          "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
+          "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+        }
+      }
+    },
+    {
+      "lang": "rm-CH",
+      "name": "mDL OCA",
+      "rendering": {
+        "oca": {
+          "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
+          "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
+        }
+      }
     }
-   }
-  },
-  {
-   "lang": "en-US",
-   "name": "mDL OCA",
-   "rendering": {
-    "oca": {
-     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
-     "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
-    }
-   }
-  },
-  {
-   "lang": "fr-CH",
-   "name": "mDL OCA",
-   "rendering": {
-    "oca": {
-     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
-     "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
-    }
-   }
-  },
-  {
-   "lang": "it-CH",
-   "name": "mDL OCA",
-   "rendering": {
-    "oca": {
-     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
-     "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
-    }
-   }
-  },
-  {
-   "lang": "rm-CH",
-   "name": "mDL OCA",
-   "rendering": {
-    "oca": {
-     "uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/oca/mdl3",
-     "uri#integrity": "sha256-rRod58e1eUxm5VD29B2+FAHAoOzQfZsEPjuJrxkEUkU="
-    }
-   }
-  }
- ],
- "name": "Mobile Driving Licence (mDL)",
- "profile_version": "swiss-profile-vc:1.0.0",
- "schema_uri": "https://vz-api.astra.admin.ch/public/issuer/oid4vci/json-schema/mdl",
- "schema_uri#integrity": "sha256-tZQRejQLbzgt7Vf+mjgjt+B1d1pXXSvuM/pOeZneAfE=",
- "vct": "urn:vct:ch.admin.astra.vz.mdl"
+  ]
 }

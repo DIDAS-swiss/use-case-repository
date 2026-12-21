@@ -26,10 +26,11 @@ class FileNames(unittest.TestCase):
 
 
 class Render(unittest.TestCase):
-    def test_json_schema_and_type_metadata_are_sorted(self):
-        text = iss.render("a.json", json.dumps({"vct": "urn:x", "a": 1}).encode())
-        self.assertEqual(json.loads(text), {"a": 1, "vct": "urn:x"})
-        self.assertLess(text.index('"a"'), text.index('"vct"'))
+    def test_schemas_are_stored_byte_for_byte(self):
+        body = b'{"vct": "urn:x",  "a": 1}'
+        self.assertEqual(iss.render("a.json", body), body)
+        xsd = b'<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"/>'
+        self.assertEqual(iss.render("x.xsd", xsd), xsd)
 
     def test_pages_and_documents_are_not_schemas(self):
         self.assertIsNone(iss.render("page.json", b"<html></html>"))
@@ -53,6 +54,10 @@ class Sync(unittest.TestCase):
         written, kept, removed = iss.sync("c", list(bodies), bodies.__getitem__)
         self.assertEqual((written, kept, removed), (["json-schema-mdl.json"], [], []))
         self.assertIn("https://x/json-schema/mdl", (iss.OUT / "c" / "README.md").read_text())
+        import hashlib
+        stored = (iss.OUT / "c" / "json-schema-mdl.json").read_bytes()
+        self.assertEqual(stored, bodies["https://x/json-schema/mdl"])
+        self.assertIn(hashlib.sha256(stored).hexdigest(), (iss.OUT / "c" / "README.md").read_text())
 
         def down(url):
             raise OSError("down")

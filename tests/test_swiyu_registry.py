@@ -161,9 +161,12 @@ class Snapshot(unittest.TestCase):
         self.assertIsNone(swiyu_sync.did_log_url("did:web:example.org"))
 
     def test_deactivated_did_is_not_active(self):
-        log = '{"parameters": {"method": "did:webvh:1.0"}}\n{"parameters": {"deactivated": true}}\n'
+        log = ('{"parameters": {"method": "did:webvh:1.0"}, "state": {"id": "x"}}\n'
+               '{"parameters": {"deactivated": true}, "state": {"id": "x"}}\n')
         self.assertFalse(swiyu_sync.did_active("did:webvh:Q:h:did:x", fetch_text=lambda u: log))
         self.assertTrue(swiyu_sync.did_active("did:webvh:Q:h:did:x", fetch_text=lambda u: log.split("\n")[0]))
+        stateless = '{"parameters": {"method": "did:webvh:1.0"}}\n'
+        self.assertFalse(swiyu_sync.did_active("did:webvh:Q:h:did:x", fetch_text=lambda u: stateless))
 
 
 TDW = "did:tdw:QZ:reg.example:api:v1:did:tdw"
@@ -204,7 +207,7 @@ class DidTdw(unittest.TestCase):
     def test_unsupported_patch_leaves_no_key(self):
         patch = [{"op": "move", "from": "/assertionMethod", "path": "/x"}]
         table = logs({TDW: tdw_log(TDW, EC_KEY, patch=patch)})
-        self.assertTrue(table.active(TDW))
+        self.assertFalse(table.active(TDW))   # resolves, but its state cannot be rebuilt
         self.assertIsNone(swiyu_sync.verify(jwt(self.claims, kid=TDW + "#assert-1"), table, NOW))
 
     def test_deactivated_tdw_did(self):

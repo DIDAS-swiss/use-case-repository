@@ -1,120 +1,120 @@
 {
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "properties": {
-  "cnf": {
-   "type": "object"
-  },
-  "dateOfBirth": {
-   "type": "string"
-  },
-  "dateOfExpiration": {
-   "type": "string"
-  },
-  "dlNumber": {
-   "type": "string"
-  },
-  "exp": {
-   "type": "number"
-  },
-  "faberPin": {
-   "type": "number"
-  },
-  "firstName": {
-   "type": "string"
-  },
-  "hometown": {
-   "type": "string"
-  },
-  "iat": {
-   "type": "number"
-  },
-  "iss": {
-   "type": "string"
-  },
-  "issuerEntity": {
-   "type": "string"
-  },
-  "issuerEntityDate": {
-   "type": "string"
-  },
-  "lastName": {
-   "type": "string"
-  },
-  "licenceCategories": {
-   "items": {
-    "properties": {
-     "categoryCode": {
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "vct": {
       "type": "string"
-     },
-     "categoryDateOfExpiration": {
-      "type": "string"
-     },
-     "categoryIcon": {
-      "type": "string"
-     },
-     "categoryIssueDate": {
-      "type": "string"
-     },
-     "categoryRestrictions": {
-      "type": "string"
-     }
     },
-    "required": [
-     "categoryCode",
-     "categoryIcon",
-     "categoryRestrictions",
-     "categoryIssueDate",
-     "categoryDateOfExpiration"
-    ],
-    "type": "object"
-   },
-   "type": "array"
+    "iss": {
+      "type": "string"
+    },
+    "nbf": {
+      "type": "number"
+    },
+    "exp": {
+      "type": "number"
+    },
+    "cnf": {
+      "type": "object"
+    },
+    "status": {
+      "type": "object"
+    },
+    "sub": {
+      "type": "string"
+    },
+    "iat": {
+      "type": "number"
+    },
+    "photoImage": {
+      "type": "string"
+    },
+    "lastName": {
+      "type": "string"
+    },
+    "firstName": {
+      "type": "string"
+    },
+    "dateOfBirth": {
+      "type": "string"
+    },
+    "hometown": {
+      "type": "string"
+    },
+    "issuerEntity": {
+      "type": "string"
+    },
+    "issuerEntityDate": {
+      "type": "string"
+    },
+    "dateOfExpiration": {
+      "type": "string"
+    },
+    "licenceCategories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "categoryCode": {
+            "type": "string"
+          },
+          "categoryIcon": {
+            "type": "string"
+          },
+          "categoryRestrictions": {
+            "type": "string"
+          },
+          "categoryIssueDate": {
+            "type": "string"
+          },
+          "categoryDateOfExpiration": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "categoryCode",
+          "categoryIcon",
+          "categoryRestrictions",
+          "categoryIssueDate",
+          "categoryDateOfExpiration"
+        ]
+      }
+    },
+    "restrictionsA": {
+      "type": "string"
+    },
+    "restrictionsB": {
+      "type": "string"
+    },
+    "dlNumber": {
+      "type": "string"
+    },
+    "faberPin": {
+      "type": "number"
+    },
+    "signatureImage": {
+      "type": "string"
+    },
+    "policeQRImage": {
+      "type": "string"
+    }
   },
-  "nbf": {
-   "type": "number"
-  },
-  "photoImage": {
-   "type": "string"
-  },
-  "policeQRImage": {
-   "type": "string"
-  },
-  "restrictionsA": {
-   "type": "string"
-  },
-  "restrictionsB": {
-   "type": "string"
-  },
-  "signatureImage": {
-   "type": "string"
-  },
-  "status": {
-   "type": "object"
-  },
-  "sub": {
-   "type": "string"
-  },
-  "vct": {
-   "type": "string"
-  }
- },
- "required": [
-  "iss",
-  "vct",
-  "photoImage",
-  "lastName",
-  "firstName",
-  "dateOfBirth",
-  "hometown",
-  "issuerEntity",
-  "issuerEntityDate",
-  "dateOfExpiration",
-  "licenceCategories",
-  "restrictionsA",
-  "restrictionsB",
-  "dlNumber",
-  "faberPin",
-  "signatureImage"
- ],
- "type": "object"
+  "required": [
+    "iss",
+    "vct",
+    "photoImage",
+    "lastName",
+    "firstName",
+    "dateOfBirth",
+    "hometown",
+    "issuerEntity",
+    "issuerEntityDate",
+    "dateOfExpiration",
+    "licenceCategories",
+    "restrictionsA",
+    "restrictionsB",
+    "dlNumber",
+    "faberPin",
+    "signatureImage"
+  ]
 }

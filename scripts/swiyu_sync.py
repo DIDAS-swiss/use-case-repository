@@ -54,8 +54,8 @@ type in _data/swiyu-issuer-metadata.csv. Nothing is generated.
 For every identity, the script also resolves its DID in the base registry
 (identifier registry, did:webvh or did:tdw 0.3):
 https://<host>/api/v1/did/<uuid>/did.jsonl.
-A DID counts as active when its log resolves and its last entry is not
-deactivated (`active_dids` per organisation, `active_identity_dids` in total).
+A DID counts as active when its log resolves, its current state can be
+rebuilt and its last entry is not deactivated (`active_dids` per organisation, `active_identity_dids` in total).
 
 Not kept: DIDs, and credential types that no entry names. The registry stays
 the authoritative source. A change reaches the repository as a pull request
@@ -226,7 +226,10 @@ class DidLogs:
 
     def active(self, did):
         entries = self.entries(did)
-        return bool(entries) and not (entries[-1].get("parameters") or {}).get("deactivated")
+        # A log whose current state cannot be rebuilt (an unsupported patch) is not
+        # evidence of an active DID, even though it resolves.
+        return (bool(entries) and isinstance(entries[-1].get("state"), dict)
+                and not (entries[-1].get("parameters") or {}).get("deactivated"))
 
 
 def assertion_key(kid, logs):
