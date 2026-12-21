@@ -9,6 +9,7 @@ To document a change, add a new dated file here as part of the same pull request
 
 ## Entries
 
+- [2026-12-21: Residence confirmation, three review points](2026-12-21-residence-review-points.md)
 - [2026-12-19: Issuer schemas are mirrored and compared with the claims](2026-12-19-issuer-schema-sync.md)
 - [2026-12-19: swiyu sync resolves did:tdw DIDs](2026-12-19-swiyu-did-tdw.md)
 - [2026-12-19: Claims are typed data elements from a source](2026-12-19-claims-as-attributes.md)
