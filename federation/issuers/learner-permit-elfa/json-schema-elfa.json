@@ -1,0 +1,101 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "properties": {
+  "categoryCode": {
+   "type": "string"
+  },
+  "categoryIcon": {
+   "type": "string"
+  },
+  "categoryRestrictions": {
+   "type": "string"
+  },
+  "cnf": {
+   "type": "object"
+  },
+  "dateOfBirth": {
+   "type": "string"
+  },
+  "dateOfExpiration": {
+   "type": "string"
+  },
+  "exp": {
+   "type": "number"
+  },
+  "faberPin": {
+   "type": "number"
+  },
+  "firstName": {
+   "type": "string"
+  },
+  "hometown": {
+   "type": "string"
+  },
+  "iat": {
+   "type": "number"
+  },
+  "iss": {
+   "type": "string"
+  },
+  "issuerEntity": {
+   "type": "string"
+  },
+  "issuerEntityDate": {
+   "type": "string"
+  },
+  "lastName": {
+   "type": "string"
+  },
+  "licenceNumber": {
+   "type": "string"
+  },
+  "nbf": {
+   "type": "number"
+  },
+  "photoImage": {
+   "type": "string"
+  },
+  "policeQRImage": {
+   "type": "string"
+  },
+  "restrictionsA": {
+   "type": "string"
+  },
+  "restrictionsB": {
+   "type": "string"
+  },
+  "signatureImage": {
+   "type": "string"
+  },
+  "status": {
+   "type": "object"
+  },
+  "sub": {
+   "type": "string"
+  },
+  "vct": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "iss",
+  "vct",
+  "photoImage",
+  "lastName",
+  "firstName",
+  "dateOfBirth",
+  "hometown",
+  "issuerEntity",
+  "issuerEntityDate",
+  "dateOfExpiration",
+  "categoryIcon",
+  "categoryCode",
+  "categoryRestrictions",
+  "restrictionsA",
+  "restrictionsB",
+  "faberPin",
+  "licenceNumber",
+  "signatureImage"
+ ],
+ "type": "object"
+}
