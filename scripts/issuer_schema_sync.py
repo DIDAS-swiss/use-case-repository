@@ -9,9 +9,9 @@ names them in `schema_refs`; the swiyu sync adds the `schema_uri` and
 (_data/swiyu-issuer-metadata.csv).
 
 For every credential, this fetches those URLs and writes them, unchanged in
-content, under federation/issuers/<credential-id>/: JSON key-sorted and
-indented so that a change upstream shows as a readable diff, XML Schema as
-published. Other URLs in `schema_refs` (web pages, documents compared with) are
+content, under federation/issuers/<credential-id>/, byte for byte as published,
+so that the stored file keeps the publisher's checksum. The README lists the
+SHA-256 of each file. Other URLs in `schema_refs` (web pages, documents compared with) are
 not mirrored. A README.md lists each file with its source URL. A URL that does
 not answer keeps its earlier file; a file whose URL is no longer named is
 removed. Nothing here is edited by hand: the issuer stays the authoritative
@@ -25,6 +25,7 @@ Run from the repository root:  python3 scripts/issuer_schema_sync.py
 """
 
 import csv
+import hashlib
 import json
 import pathlib
 import re
@@ -80,19 +81,19 @@ def file_name(url):
 
 
 def render(name, body):
-    """The file text for a schema: JSON Schema or SD-JWT VC Type Metadata key-sorted and
-    indented, XML Schema as published. None for anything else (a web page, a document),
-    which `schema_refs` may also name and which is not mirrored."""
+    """The bytes to store for a schema, exactly as published, so that the mirror keeps the
+    publisher's checksum: a JSON Schema or SD-JWT VC Type Metadata, or an XML Schema.
+    None for anything else (a web page, a document), which `schema_refs` may also name
+    and which is not mirrored."""
     if name.endswith(".xsd"):
-        text = body.decode("utf-8")
-        return text if "XMLSchema" in text[:2000] else None
+        return body if b"XMLSchema" in body[:2000] else None
     try:
         data = json.loads(body)
     except ValueError:
         return None
     if not isinstance(data, dict) or not ({"$schema", "properties", "vct"} & set(data)):
         return None
-    return json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    return body
 
 
 def sync(cred, urls, fetcher=fetch):
@@ -116,7 +117,7 @@ def sync(cred, urls, fetcher=fetch):
             del wanted[name]
             continue
         folder.mkdir(parents=True, exist_ok=True)
-        (folder / name).write_text(text, encoding="utf-8")
+        (folder / name).write_bytes(text)
         written.append(name)
     removed = []
     if folder.exists():
@@ -125,11 +126,14 @@ def sync(cred, urls, fetcher=fetch):
                 path.unlink()
                 removed.append(path.name)
         if wanted:
-            rows = "\n".join(f"| `{n}` | <{u}> |" for n, u in sorted(wanted.items()))
+            rows = "\n".join(
+                f"| `{n}` | <{u}> | `{hashlib.sha256((folder / n).read_bytes()).hexdigest()}` |"
+                for n, u in sorted(wanted.items()) if (folder / n).exists())
             (folder / "README.md").write_text(
                 f"# {cred}: published schemas\n\n"
                 "Mirrored by `scripts/issuer_schema_sync.py`; do not edit. The publisher stays the\n"
-                "authoritative source.\n\n| File | Source |\n|---|---|\n" + rows + "\n", encoding="utf-8")
+                "authoritative source. Files are stored byte for byte as published; SHA-256 of\n"
+                "each file as last fetched.\n\n| File | Source | SHA-256 |\n|---|---|---|\n" + rows + "\n", encoding="utf-8")
         else:
             for path in folder.iterdir():
                 path.unlink()
