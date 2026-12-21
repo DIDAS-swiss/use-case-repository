@@ -96,7 +96,7 @@ BY_CREDENTIAL = ROOT / "_data" / "swiyu-registry.csv"
 ORGANISATIONS = ROOT / "_data" / "swiyu-organisations.csv"
 ISSUERS = ROOT / "_data" / "swiyu-issuers.csv"
 ISSUER_METADATA = ROOT / "_data" / "swiyu-issuer-metadata.csv"
-TOTAL_FIELDS = ["environment", "identity_trust_statements", "verification_query_statements",
+TOTAL_FIELDS = ["environment", "observed", "identity_trust_statements", "verification_query_statements",
                 "verifiers", "protected_verification_authorizations", "protected_issuance_authorizations",
                 "active_identity_dids", "unverified_statements"]
 ORGANISATION_FIELDS = ["environment", "organisation", "uid", "state_actor", "dids", "active_dids",
@@ -468,7 +468,9 @@ def snapshot(env, base, types, fetch=get, logs=None, now=None):
     trust_list = set()
     for s in read["protected-issuance-trust-list-statement"]:
         trust_list |= set(s.get("vct_values") or [])
-    totals = {"environment": env, "identity_trust_statements": len(identity),
+    totals = {"environment": env,
+              "observed": datetime.datetime.fromtimestamp(now, datetime.timezone.utc).date().isoformat(),
+              "identity_trust_statements": len(identity),
               "verification_query_statements": len(vqps),
               "verifiers": len({s.get("sub") for s in vqps}),
               "protected_verification_authorizations": len(read["protected-verification-authorization-trust-statement"]),
@@ -518,15 +520,28 @@ def issuer_metadata(issuer, fetch_text, logs, now):
 
 
 def statement_check(meta, config, jtis, logs, now):
-    """Whether the trust statements the metadata carries are in the Trust Registry."""
+    """Whether the trust statements the metadata carries verify and are in the Trust Registry.
+    `jtis` maps each statement id read to its environment. Checked: signature, assertion key
+    of the signing DID, validity period, presence in the registry. Not checked: DID history,
+    root trust anchor, status list."""
     carried = [meta.get("credential_issuer_identity_trust_statement"),
                config.get("protected_issuance_authorization_trust_statement")]
     carried = [t for t in carried if isinstance(t, str) and t.count(".") == 2]
     if not carried:
         return "none"
     claims = [verify(t, logs, now) for t in carried]
-    missing = sum(1 for c in claims if c is None or c.get("jti") not in jtis)
-    return "in registry" if not missing else f"not verified or not in registry: {missing} of {len(carried)}"
+    unverified = sum(1 for c in claims if c is None)
+    found = sorted({jtis[c.get("jti")] for c in claims if c is not None and c.get("jti") in jtis})
+    absent = len(claims) - unverified - sum(1 for c in claims if c is not None and c.get("jti") in jtis)
+    if not unverified and not absent:
+        return f"in registry ({', '.join(found)})"
+    parts = []
+    if unverified:
+        parts.append(f"signature, key or validity not verified: {unverified} of {len(carried)}")
+    if absent:
+        read = ", ".join(sorted(set(jtis.values()))) or "none"
+        parts.append(f"not found in the registries read ({read}): {absent} of {len(carried)}")
+    return "; ".join(parts)
 
 
 def type_metadata(uri, fetch_text):
@@ -576,7 +591,7 @@ def main():
     fms = front_matter()
     types = credential_types(fms)
     old = {p: read_csv(p) for p in (TOTALS, BY_CREDENTIAL, ORGANISATIONS, ISSUERS, ISSUER_METADATA)}
-    totals, rows, orgs, auth, jtis = [], [], [], [], set()
+    totals, rows, orgs, auth, jtis = [], [], [], [], {}
     logs, now = DidLogs(), time.time()
     for env, base in ENVIRONMENTS.items():
         try:
@@ -592,7 +607,7 @@ def main():
         rows += r
         orgs += o
         auth += a
-        jtis |= j
+        jtis.update({jti: env for jti in j})
         print(f"swiyu {env}: {t['identity_trust_statements']} identity, {t['verification_query_statements']} "
               f"verification query statements from {t['verifiers']} verifier(s), "
               f"{t['protected_issuance_authorizations']} protected issuance authorization(s), "

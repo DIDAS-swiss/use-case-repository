@@ -86,5 +86,15 @@ class Drift(unittest.TestCase):
         self.assertIn("cats, icon, vct", n[0])
 
 
+class Fields(unittest.TestCase):
+    def test_path_type_and_required(self):
+        schema = {"type": "object", "required": ["a"], "properties": {
+            "a": {"type": "string", "format": "date"},
+            "b": {"type": "array", "items": {"type": "object", "required": ["c"],
+                                              "properties": {"c": {"type": "integer"}}}}}}
+        self.assertEqual(iss.schema_fields(schema), [
+            ("a", "string (date)", "yes"), ("b", "array", "no"), ("b[].c", "integer", "yes")])
+
+
 if __name__ == "__main__":
     unittest.main()

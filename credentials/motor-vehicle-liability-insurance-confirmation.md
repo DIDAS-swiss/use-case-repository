@@ -15,7 +15,7 @@ claims: [certificate_number, plate, vehicle_kind, make_and_type, vin, master_num
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Motor vehicle liability insurance confirmation
@@ -85,7 +85,7 @@ federated into this repository.
 
 ## Demand
 
-Created in [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) and **reused** in [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83).
+No open use case lists it (checked 2026-12-21). [Vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) treats insurance as a separate process, in which the insurer sends the certificate to the federal registration system (VVV Art. 4 Abs. 3), and [motor vehicle claims processing](https://github.com/DIDAS-swiss/use-case-repository/issues/83) was narrowed to the repair assessment.
 
 ## Sources
 

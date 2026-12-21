@@ -16,7 +16,7 @@ claims: [family_name, given_name, birth_date, age_over_18]
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Swiss e-ID
@@ -62,8 +62,19 @@ own I14Y dataset here once it is published.
 
 ## Supply status
 
-`emerging`: the pre-study expects swiyu to go live in the first half of 2027.
-This becomes `available` with a reference to the production launch.
+`emerging`. Two dates are to be kept apart (both from
+[swiyu, 30 June 2026](https://swiyu.admin.ch/de/20260630-neuer-zeitplan-fuer-die-einfuehrung-der-e-id-und-der-vertrauensinfrastruktur),
+checked 2026-12-21):
+
+- **E-ID:** the introduction was postponed on 30 June 2026 for further security
+  work. No new date is announced.
+- **Trust infrastructure (swiyu):** expected to start operating in the first
+  half of 2027, independently of the e-ID.
+
+The start of the trust infrastructure does not make the e-ID available. This
+entry becomes `available` with a reference to the start of e-ID issuance in
+production. The current status of both is kept on the
+[dependencies page](../dependencies.md#e-id-and-trust-infrastructure).
 
 ## Demand
 

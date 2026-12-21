@@ -15,7 +15,7 @@ claims: [HR-RC-Name, UID-BFS, EntryDate, WithdrawalDate, ActivityRate, Contract,
 used_by: []
 demand_issues: []
 created: 2026-10-30
-updated: 2026-12-19
+updated: 2026-12-21
 ---
 
 # Salary and employment confirmation
@@ -77,7 +77,7 @@ standard for enterprise identification, eCH-0097, is repealed.
 
 ## Demand
 
-Needed by [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123).
+Listed by [consumer credit application](https://github.com/DIDAS-swiss/use-case-repository/issues/18), [instalment-credit decision](https://github.com/DIDAS-swiss/use-case-repository/issues/21), [childcare voucher](https://github.com/DIDAS-swiss/use-case-repository/issues/26) and [vehicle leasing](https://github.com/DIDAS-swiss/use-case-repository/issues/123) (checked 2026-12-21).
 
 ## Sources
 

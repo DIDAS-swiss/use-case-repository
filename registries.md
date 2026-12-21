@@ -35,13 +35,20 @@ statements refer to, and whether the signing DID is a root trust anchor of
 [Swiss Profile Trust](https://swiyu-admin-ch.github.io/specifications/swiss-profile-trust/).
 The figures are evidence for curators, not a trust decision.
 
+Scope of the check: for each statement, the signature, the assertion key of the
+signing DID in its current DID log, and the validity period (`nbf`, `exp`). A
+DID counts as active when its current state can be rebuilt from its log and it
+is not deactivated. Not checked: the history of a DID log, the root trust anchor
+and status lists. *Observed* is the date of the last successful read of each
+environment; when a read fails, the earlier rows and their date are kept.
+
 ## Totals
 
 <table>
-<thead><tr><th>Environment</th><th>Identity trust statements</th><th>Active DIDs</th><th>Verification query statements</th><th>Verifiers</th><th>Protected verification authorizations</th><th>Protected issuance authorizations</th><th>Unverified statements</th></tr></thead>
+<thead><tr><th>Environment</th><th>Observed (UTC)</th><th>Identity trust statements</th><th>Active DIDs</th><th>Verification query statements</th><th>Verifiers</th><th>Protected verification authorizations</th><th>Protected issuance authorizations</th><th>Unverified statements</th></tr></thead>
 <tbody>
 {%- for t in site.data["swiyu-registry-totals"] %}
-<tr><td>{{ t.environment }}</td><td>{{ t.identity_trust_statements }}</td><td>{{ t.active_identity_dids }}</td><td>{{ t.verification_query_statements }}</td><td>{{ t.verifiers }}</td><td>{{ t.protected_verification_authorizations }}</td><td>{{ t.protected_issuance_authorizations }}</td><td>{{ t.unverified_statements }}</td></tr>
+<tr><td>{{ t.environment }}</td><td>{{ t.observed }}</td><td>{{ t.identity_trust_statements }}</td><td>{{ t.active_identity_dids }}</td><td>{{ t.verification_query_statements }}</td><td>{{ t.verifiers }}</td><td>{{ t.protected_verification_authorizations }}</td><td>{{ t.protected_issuance_authorizations }}</td><td>{{ t.unverified_statements }}</td></tr>
 {%- endfor %}
 </tbody>
 </table>
@@ -93,8 +100,9 @@ For entries that name their issuer's credential issuer URL (`credential_issuer`)
 what the Credential Issuer Metadata and the Type Metadata it points to publish
 ([Swiss Profile Issuance](https://swiyu-admin-ch.github.io/specifications/swiss-profile-issuance/),
 section 12.2; [Swiss Profile VC](https://swiyu-admin-ch.github.io/specifications/swiss-profile-vc/),
-sections 5 and 7), and whether the trust statements the metadata carries are in
-the Trust Registry.
+sections 5 and 7), and whether the trust statements the metadata carries verify (same scope as
+above) and are in the Trust Registry of the environments read. A statement that
+does not verify and one that is not found are reported apart.
 
 <table>
 <thead><tr><th>Credential</th><th>Type</th><th>Metadata signature</th><th>Type Metadata</th><th>Schema</th><th>OCA bundle</th><th>Trust statements</th></tr></thead>
