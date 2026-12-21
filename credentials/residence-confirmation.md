@@ -17,7 +17,7 @@ claims: [dwelling_address, move_data.arrival_date]
 used_by: []
 demand_issues: [183]
 created: 2026-10-30
-updated: 2026-12-15
+updated: 2026-12-21
 ---
 
 # Residence confirmation
@@ -47,7 +47,7 @@ authority, and the technical issuer. Which of them signs the credential is open.
 | Claim | Type | Description | Source | Needed by |
 |---|---|---|---|---|
 | `dwelling_address` | structured, I14Y type `dwellingAddressType` | Registered dwelling address: street, house number, postcode, locality; building and dwelling identifiers (EGID, EWID) where known | I14Y structure 1.0.0 | vehicle leasing (address check) |
-| `move_data.arrival_date` | date | Date of arrival in the registering municipality (I14Y concept *residenceArrivalDate*, characteristic no. 531 of the official catalogue for register harmonisation). It is not the date of moving into the current dwelling; for persons registered since birth it is the date of birth | I14Y structure 1.0.0, concept residenceArrivalDate 1.0.0 | not confirmed: vehicle leasing (#123) documents an address check, no need for the arrival date |
+| `move_data.arrival_date` | date | Date of arrival in the registering municipality (I14Y concept *residenceArrivalDate*, characteristic no. 531 of the official catalogue for register harmonisation). It is not the date of moving into the current dwelling (characteristic no. 622, *Umzugsdatum*, which the structure does not contain); for persons registered since birth it is the date of birth. Where the real arrival date is unknown, the catalogue admits the fictitious date 9999-12-31 | I14Y structure 1.0.0, concept residenceArrivalDate 1.0.0 | not confirmed: vehicle leasing (#123) documents an address check, no need for the arrival date |
 The claim ids are the attribute paths of the I14Y schema below.
 
 ## Schema and semantic references
@@ -141,7 +141,7 @@ compares only the same facts.
 | `person_Information.first_name` | `given_name` | partially equivalent | the PID includes middle names; whether `first_name` holds all first names is to be checked | PID 2.2, 4.1.1 |
 | `person_Information.date_of_birth` | `birthdate` | equivalent | ISO 8601 date in both | OIDC 5.1; PID 4.1.1 |
 | `person_Information.place_of_origin` | – | no equivalent | the Swiss place of origin (Heimatort) is not the place of birth (`place_of_birth`) | I14Y concept placeOfOriginName |
-| `person_Information.nationality` | `nationalities` | partially equivalent | scalar to array; the reverse mapping loses all but one nationality | PID 3.1.3 and 4.1.1 |
+| `person_Information.nationality` | `nationalities` | partially equivalent, source conflict | the I14Y property refers to the code list ISO 3166-1 alpha-2 but describes a three-character country code (finding 16); scalar to array, so the reverse mapping loses all but one nationality | PID 3.1.3 and 4.1.1 |
 | `simple_Proof_Of_Residence.issuing_date` | `date_of_issuance` | equivalent | none | PID 4.1.1 |
 | `simple_Proof_Of_Residence.issuing_authority` | `issuing_authority` | partially equivalent | the PID value is the authority that issued the PID, or a country code; here the municipal authority that issued the confirmation | PID 2.4, 4.1.1 |
 
@@ -215,11 +215,38 @@ Findings:
 13. Data protection: EGID, EWID, nationality, place of origin and the previous
     and next places of residence (`comesFrom`, `goes_to`) are to be assessed for
     their necessity in each use case.
+14. **Duration at the address.** The dataset description says the confirmation
+    states how long a person has lived in the municipality at a particular
+    address. The structure holds the arrival date in the municipality
+    (`move_data.arrival_date`, catalogue characteristic no. 531), not the date
+    of moving into the current dwelling (no. 622, *Umzugsdatum*), which the
+    catalogue keeps apart for a move within the municipality. For no. 531 the
+    catalogue admits the fictitious date 9999-12-31 where the real arrival date
+    is unknown. The structure can therefore not attest the duration at the
+    address as described. A verifier who needs the date from which the current
+    address applies needs a field defined for it, with its provenance.
+15. **Municipality of residence.** `issuing_municipality.municipality_id` is
+    described as the identifier of the issuing authority, and
+    `municipality_name` as derived from it. The structure has no attribute for
+    the municipality of residence. Reading it from the issuing municipality
+    needs a profile rule that ties the issuer to the competent residents'
+    register, also where a cantonal or shared service issues on the
+    municipality's behalf. The postal locality of `dwelling_address` is not a
+    municipality either; it would need its own mapping.
+16. **Nationality encoding.** `person_Information.nationality` refers to the
+    code list `ST_ISO_3166_ALPHA_2_2024` (ISO 3166-1 alpha-2, two letters), but
+    its description reads "Code pays à 3 caractères". Which code list applies is
+    to be confirmed with DVS before any conversion is defined. The attribute is
+    optional (0..1) and scalar: it cannot hold several nationalities, and a
+    profile has to keep apart a missing value, an unknown nationality and
+    statelessness.
 
-The EU Once-Only Technical System has a data model
-[*Proof of domicile*](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
+The EU Once-Only Technical System published a data model *Proof of domicile*
 (release 0.0.1), based on the public documents of Regulation (EU) 2016/1191 and on
-the INSPIRE address representation. A mapping of its properties is open.
+the INSPIRE address representation. The published address of release 0.0.1 no
+longer resolves (HTTP 404, checked 2026-12-21), so its properties cannot be
+checked here. A mapping is open; it is a comparison only (EDITORIAL_POLICY.md,
+section 8).
 
 ### Credential profile dependencies
 
@@ -234,7 +261,10 @@ before the structure can be used as a credential:
 - issuance date, validity period and verifier-specific freshness
 - status, revocation and reissuance after a change of registered residence
 - schema versioning and compatibility
-- conformance requirements and test cases
+- conformance requirements and test cases, including a move within the
+  municipality, an unknown arrival date (9999-12-31), issuance by a service on
+  behalf of the municipality, several nationalities, unknown nationality and
+  statelessness (findings 14 to 16)
 
 ## Supply status
 
@@ -285,7 +315,8 @@ Use cases in which the residence confirmation is an output, not a demand:
 - [Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (BGEID)](https://www.fedlex.admin.ch/eli/fga/2025/20/de), BBl 2025 20, Art. 32 and 33
 - [Botschaft zum Bundesgesetz über den elektronischen Identitätsnachweis und andere elektronische Nachweise (23.073)](https://www.fedlex.admin.ch/eli/fga/2023/2842/de), 22 November 2023, sections 3 and 7.2 and the comments on Art. 31 and 32 of the draft
 - [Residence permit (B permit), EU/EFTA nationals](https://www.sem.admin.ch/sem/en/home/themen/aufenthalt/eu_efta/ausweis_b_eu_efta.html), State Secretariat for Migration SEM, retrieved 2026-12-15
-- [OOTS data model Proof of domicile 0.0.1](https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html)
+- OOTS data model Proof of domicile 0.0.1, formerly at `https://data-models-oots-tdd-8b6791fd33fcb1f29c7d6ad9c6173ba55d28c0a5f9.pages.code.europa.eu/Evidence/ProofOfDomicile/releases/0.0.1/index.html`; HTTP 404 on 2026-12-21
 - I14Y concepts [residenceArrivalDate](https://www.i14y.admin.ch/de/catalog/concepts/394d39ea-7922-43d2-9a06-3a23c85dd174/description), [EWID](https://www.i14y.admin.ch/de/catalog/concepts/08da6fdd-4701-50a2-8fd7-29137b5cb91f/description) and [placeOfOriginName](https://www.i14y.admin.ch/de/catalog/concepts/61397a31-cfae-4e8a-bc8b-44227ea4f6cc/description), retrieved through the public I14Y API on 2026-12-15
 - [eCH-0010 Datenstandard Postadresse für natürliche Personen, Firmen, Organisationen und Behörden](https://www.ech.ch/de/ech/ech-0010), version 8.1.0
 - [eCH-0011 Datenstandard Personendaten](https://www.ech.ch/de/ech/ech-0011), version 9.0.0
+- [Amtlicher Katalog der Merkmale, Harmonisierung amtlicher Personenregister](https://dam-api.bfs.admin.ch/hub/api/dam/assets/36757411/master), Federal Statistical Office, 2026, characteristics no. 531 *Zuzugsdatum* and no. 622 *Umzugsdatum*
