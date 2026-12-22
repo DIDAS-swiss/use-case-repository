@@ -439,6 +439,24 @@ class ReadFailureTest(unittest.TestCase):
         old = [{**row, "trust_statements": "in registry (production)"}]
         self.assertEqual(swiyu_sync.keep_checks([row], old, ["production"]), [row])
 
+    def test_unknown_did_host_is_an_unresolved_did(self):
+        import socket, urllib.error
+
+        def fetch(url):
+            raise urllib.error.URLError(socket.gaierror(-2, "Name or service not known"))
+
+        logs = swiyu_sync.DidLogs(fetch)
+        self.assertFalse(logs.active("did:tdw:abc:host.invalid:api:v1:did:x"))
+
+    def test_dropped_connection_still_raises(self):
+        import urllib.error
+
+        def fetch(url):
+            raise urllib.error.URLError(ConnectionResetError("reset"))
+
+        with self.assertRaises(urllib.error.URLError):
+            swiyu_sync.DidLogs(fetch).active("did:tdw:abc:host.example:api:v1:did:x")
+
 
 if __name__ == "__main__":
     unittest.main()

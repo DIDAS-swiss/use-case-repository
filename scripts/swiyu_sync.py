@@ -74,6 +74,7 @@ import csv
 import datetime
 import json
 import pathlib
+import socket
 import sys
 import time
 import urllib.error
@@ -205,8 +206,11 @@ def log_entries(lines):
 
 class DidLogs:
     """did:webvh and did:tdw 0.3 logs from the base registry, read once per DID.
-    A DID whose log does not resolve (HTTP error, malformed log) has no entries;
-    a dropped connection raises, so that the environment keeps its earlier rows."""
+    A DID whose log does not resolve (HTTP error, malformed log, a host name that does
+    not exist) has no entries; a dropped connection raises, so that the environment
+    keeps its earlier rows. The production registry holds an identity trust statement
+    (2026-09-09, entity name "default") whose subject DID names a host that public DNS
+    does not know; before 2026-12-22 that one DID stopped the whole production read."""
 
     def __init__(self, fetch_text=get_text):
         self.fetch_text = fetch_text
@@ -221,6 +225,10 @@ class DidLogs:
                     text = self.fetch_text(url)
                     entries = log_entries(json.loads(ln) for ln in text.splitlines() if ln.strip())
                 except (urllib.error.HTTPError, ValueError):
+                    entries = []
+                except urllib.error.URLError as e:
+                    if not isinstance(e.reason, socket.gaierror):
+                        raise
                     entries = []
             self.cache[did] = entries
         return self.cache[did]
