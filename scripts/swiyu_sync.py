@@ -74,6 +74,7 @@ import csv
 import datetime
 import json
 import pathlib
+import socket
 import sys
 import time
 import urllib.error
@@ -110,8 +111,9 @@ ALGORITHMS = ("ES256", "Ed25519")   # Swiss Profile Anchor: JWS algorithm MUST b
 MAX_PAGES = 1000
 
 
-def get(url, attempts=4):
-    """JSON from the registry, retried with a growing pause when the connection drops."""
+def get(url, attempts=6, sleep=time.sleep):
+    """JSON from the registry, retried with a growing pause (2, 4, 8, 16, 32 s) when the
+    connection or name resolution fails."""
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     for n in range(attempts):
         try:
@@ -120,7 +122,7 @@ def get(url, attempts=4):
         except (OSError, ValueError):
             if n == attempts - 1:
                 raise
-            time.sleep(2 ** n)
+            sleep(2 ** (n + 1))
 
 
 def get_text(url, accept="*/*"):
@@ -204,8 +206,11 @@ def log_entries(lines):
 
 class DidLogs:
     """did:webvh and did:tdw 0.3 logs from the base registry, read once per DID.
-    A DID whose log does not resolve (HTTP error, malformed log) has no entries;
-    a dropped connection raises, so that the environment keeps its earlier rows."""
+    A DID whose log does not resolve (HTTP error, malformed log, a host name that does
+    not exist) has no entries; a dropped connection raises, so that the environment
+    keeps its earlier rows. The production registry holds an identity trust statement
+    (2026-09-09, entity name "default") whose subject DID names a host that public DNS
+    does not know; before 2026-12-22 that one DID stopped the whole production read."""
 
     def __init__(self, fetch_text=get_text):
         self.fetch_text = fetch_text
@@ -220,6 +225,10 @@ class DidLogs:
                     text = self.fetch_text(url)
                     entries = log_entries(json.loads(ln) for ln in text.splitlines() if ln.strip())
                 except (urllib.error.HTTPError, ValueError):
+                    entries = []
+                except urllib.error.URLError as e:
+                    if not isinstance(e.reason, socket.gaierror):
+                        raise
                     entries = []
             self.cache[did] = entries
         return self.cache[did]
@@ -587,16 +596,47 @@ def write(path, fields, rows):
         w.writerows(rows)
 
 
+def read_environment(env, base, types, logs, now, read=None, tries=2, pause=180, sleep=time.sleep):
+    """snapshot() of one environment; on failure the whole read is repeated after `pause` seconds.
+    On 2026-12-21 every run on GitHub failed to resolve the production host while the sandbox
+    host resolved, so a second attempt minutes later is cheaper than a week with old rows."""
+    read = read or snapshot
+    for n in range(tries):
+        try:
+            return read(env, base, types, logs=logs, now=now)
+        except Exception as e:
+            if n == tries - 1:
+                raise
+            print(f"swiyu {env}: read failed ({e}); trying again in {pause} s")
+            sleep(pause)
+
+
+def keep_checks(meta, old_meta, failed):
+    """When an environment could not be read, its statement ids are unknown, so a statement that
+    is in that registry would show as not found. Keep the earlier result for those rows."""
+    if not failed:
+        return meta
+    earlier = {(r["credential"], r["vct"], r["vct_metadata_uri"]): r["trust_statements"] for r in old_meta}
+    out = []
+    for row in meta:
+        key = (row["credential"], row["vct"], row["vct_metadata_uri"])
+        if "not found in the registries read" in row["trust_statements"] and key in earlier:
+            row = {**row, "trust_statements": earlier[key]}
+        out.append(row)
+    return out
+
+
 def main():
     fms = front_matter()
     types = credential_types(fms)
     old = {p: read_csv(p) for p in (TOTALS, BY_CREDENTIAL, ORGANISATIONS, ISSUERS, ISSUER_METADATA)}
-    totals, rows, orgs, auth, jtis = [], [], [], [], {}
+    totals, rows, orgs, auth, jtis, failed = [], [], [], [], {}, []
     logs, now = DidLogs(), time.time()
     for env, base in ENVIRONMENTS.items():
         try:
-            t, r, o, a, j = snapshot(env, base, types, logs=logs, now=now)
+            t, r, o, a, j = read_environment(env, base, types, logs, now)
         except Exception as e:  # keep the earlier snapshot of this environment
+            failed.append(env)
             print(f"::warning::swiyu {env}: could not read the Trust Registry ({e}); earlier rows kept")
             totals += [x for x in old[TOTALS] if x["environment"] == env]
             rows += [x for x in old[BY_CREDENTIAL] if x["environment"] == env and x["credential"] in types]
@@ -619,6 +659,7 @@ def main():
         except Exception as e:  # keep the earlier rows of this credential
             print(f"::warning::{cred}: could not read the issuer metadata ({e}); earlier rows kept")
             meta += [x for x in old[ISSUER_METADATA] if x["credential"] == cred]
+    meta = keep_checks(meta, old[ISSUER_METADATA], failed)
     write(TOTALS, TOTAL_FIELDS, totals)
     write(BY_CREDENTIAL, CREDENTIAL_FIELDS, sorted(rows, key=lambda x: (x["credential"], x["environment"])))
     write(ORGANISATIONS, ORGANISATION_FIELDS, orgs)

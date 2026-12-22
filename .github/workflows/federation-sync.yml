@@ -40,6 +40,15 @@ jobs:
         run: python3 -m pip install --quiet pyyaml cryptography
       - name: Fetch from I14Y
         run: python3 scripts/i14y_sync.py
+      # On 2026-12-21 the production host did not resolve on GitHub runners in four runs.
+      # This step records what the runner resolves, so the cause can be read from the log.
+      - name: Resolve the swiyu registry hosts
+        continue-on-error: true
+        run: |
+          for h in trust-reg.trust-infra.swiyu.admin.ch identifier-reg.trust-infra.swiyu.admin.ch \
+                   trust-reg.trust-infra.swiyu-int.admin.ch identifier-reg.trust-infra.swiyu-int.admin.ch; do
+            getent hosts "$h" || echo "::warning::$h does not resolve on this runner"
+          done
       - name: Query the swiyu trust and base registries
         run: python3 scripts/swiyu_sync.py
       - name: Mirror the schemas issuers publish
