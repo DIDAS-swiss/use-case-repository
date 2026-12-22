@@ -400,5 +400,45 @@ class IssuerCheck(unittest.TestCase):
         self.assertEqual(len(self.find("fedpol", {"url": "http://i.example"})[0]), 2)
         self.assertEqual(len(self.find("fedpol", "https://i.example")[0]), 2)
 
+class ReadFailureTest(unittest.TestCase):
+    """A registry that cannot be read is retried, and its absence does not degrade earlier checks."""
+
+    def test_environment_read_is_repeated_once(self):
+        calls, pauses = [], []
+
+        def read(env, base, types, logs, now):
+            calls.append(env)
+            if len(calls) == 1:
+                raise OSError("Name or service not known")
+            return "snapshot"
+
+        got = swiyu_sync.read_environment("production", "https://x", {}, None, NOW, read=read,
+                                          pause=5, sleep=pauses.append)
+        self.assertEqual(got, "snapshot")
+        self.assertEqual((calls, pauses), (["production", "production"], [5]))
+
+    def test_environment_read_gives_up_after_the_last_try(self):
+        def read(env, base, types, logs, now):
+            raise OSError("Name or service not known")
+
+        with self.assertRaises(OSError):
+            swiyu_sync.read_environment("production", "https://x", {}, None, NOW, read=read,
+                                        sleep=lambda s: None)
+
+    def test_earlier_check_kept_when_an_environment_failed(self):
+        row = {"credential": "c", "vct": "v", "vct_metadata_uri": "u",
+               "trust_statements": "not found in the registries read (sandbox): 1 of 1"}
+        old = [{**row, "trust_statements": "in registry (production)"}]
+        self.assertEqual(swiyu_sync.keep_checks([row], old, ["production"])[0]["trust_statements"],
+                         "in registry (production)")
+        self.assertEqual(swiyu_sync.keep_checks([row], old, []), [row])
+
+    def test_unverified_result_is_not_masked(self):
+        row = {"credential": "c", "vct": "v", "vct_metadata_uri": "u",
+               "trust_statements": "signature, key or validity not verified: 1 of 1"}
+        old = [{**row, "trust_statements": "in registry (production)"}]
+        self.assertEqual(swiyu_sync.keep_checks([row], old, ["production"]), [row])
+
+
 if __name__ == "__main__":
     unittest.main()

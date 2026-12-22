@@ -20,6 +20,7 @@ To document a change, add a new dated file here as part of the same pull request
 - [2026-12-17: swiyu trust infrastructure services](2026-12-17-swiyu-infrastructure.md)
 - [2026-12-15: Editorial policy](2026-12-15-editorial-policy.md)
 - [2026-12-02: Residence confirmation claims follow the I14Y attribute names](2026-12-02-residence-claims.md)
+- [2026-12-22: Registry read retried; earlier checks kept when a registry is unreachable](2026-12-22-registry-read-retry.md)
 - [2026-11-24: Documentation prose](2026-11-24-prose-review.md)
 - [2026-11-23: Page introductions](2026-11-23-page-intros.md)
 - [2026-11-23: Candidates from the Fachbereich E-ID published](2026-11-23-fachbereich-candidates.md)
