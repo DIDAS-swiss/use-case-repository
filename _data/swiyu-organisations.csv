@@ -4,7 +4,7 @@ production,BJ – swiyu Smoke Test,CHE-378.338.277,yes,7,7,0,
 production,Bundesamt für Polizei (fedpol),CHE-444.796.174,yes,1,1,1,swiss-e-id
 production,Rhätische Bahn AG Produktion,CHE-105.956.490,no,1,1,0,
 production,value: default,,no,1,0,0,
-production,Vereinigung der Strassenverkehrsämter (asa),,no,4,2,1703,digital-driving-licence; learner-permit-elfa
+production,Vereinigung der Strassenverkehrsämter (asa),,no,4,4,1703,digital-driving-licence; learner-permit-elfa
 sandbox,03 plates-formes Sàrl,CHE274893645,no,1,1,0,
 sandbox,Abacus - DEMO (DEV),,no,1,1,4,
 sandbox,ABACUS - DEMO (INT),,no,1,1,0,
@@ -13,7 +13,7 @@ sandbox,Adnovum,CHE-106.013.711,no,3,3,1,beta-id
 sandbox,AGOV eID Public Beta verifier,,no,1,1,1,beta-id
 sandbox,AGOV on Sandbox,,no,1,1,0,
 sandbox,AMD Demo,,no,1,1,0,
-sandbox,amétiq connect ag,,no,1,1,8,beta-id
+sandbox,amétiq connect ag,,no,1,1,9,beta-id
 sandbox,Artus Guenes,,no,1,1,0,
 sandbox,Ascaion,,no,1,1,0,
 sandbox,Authorized bounty probe,,no,1,1,0,

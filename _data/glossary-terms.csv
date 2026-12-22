@@ -5,6 +5,7 @@ beta-id,Beta-ID,Beta-IDs; BetaID; Beta ID; Bêta-ID,https://didas-swiss.github.i
 claim,claim,claims; Angabe; Angaben; affirmation; affirmations; affermazione; affermazioni,https://didas-swiss.github.io/didas-glossary/#term:claim
 credential,credential,credentials; Nachweis; Nachweise; attestation; attestations; attestato; attestati,https://didas-swiss.github.io/didas-glossary/#term:credential
 dcql,DCQL,Digital Credentials Query Language,https://didas-swiss.github.io/didas-glossary/#term:dcql
+decentralized-identifier,decentralized identifier,decentralized identifiers; DID; DIDs,https://didas-swiss.github.io/didas-glossary/#term:decentralized-identifier
 did-webvh,did:webvh,did webvh; did:web + Verifiable History,https://didas-swiss.github.io/didas-glossary/#term:did-webvh
 didas,DIDAS,Digital Identity and Data Sovereignty Association,https://didas-swiss.github.io/didas-glossary/#term:didas
 digital-product-passport,digital product passport,DPP; digitaler Produktpass; passeport numérique de produit; passaporto digitale del prodotto,https://didas-swiss.github.io/didas-glossary/#term:digital-product-passport
@@ -20,7 +21,10 @@ holder-binding,holder binding,key binding; Holder Binding; liaison au titulaire;
 international-patient-summary,International Patient Summary,IPS; patient summary,https://didas-swiss.github.io/didas-glossary/#term:international-patient-summary
 issuer,issuer,issuers; Aussteller; Ausstellerin; ausstellende Organisation; émetteur; émettrice; organisation émettrice; emittente; emittenti; organizzazione emittente,https://didas-swiss.github.io/didas-glossary/#term:issuer
 minute-of-agreement,Minute of Agreement,,https://didas-swiss.github.io/didas-glossary/#term:minute-of-agreement
+non-compliance-trust-list-statement,non-compliance trust list statement,non-compliance trust list statements; ncTLS,https://didas-swiss.github.io/didas-glossary/#term:non-compliance-trust-list-statement
 oca,OCA,Overlays Capture Architecture,https://didas-swiss.github.io/didas-glossary/#term:oca
+protected-issuance-authorization-trust-statement,protected issuance authorization trust statement,protected issuance authorization trust statements; piaTS,https://didas-swiss.github.io/didas-glossary/#term:protected-issuance-authorization-trust-statement
+protected-issuance-trust-list-statement,protected issuance trust list statement,protected issuance trust list statements; piTLS,https://didas-swiss.github.io/didas-glossary/#term:protected-issuance-trust-list-statement
 protocol,protocol,protocols; Protokoll; protocole; protocollo,https://didas-swiss.github.io/didas-glossary/#term:protocol
 proximity-verification,proximity verification,Proximity Verification,https://didas-swiss.github.io/didas-glossary/#term:proximity-verification
 qualified-electronic-attestation-of-attributes,qualified electronic attestation of attributes,qualified electronic attestations of attributes; QEAA; QEAAs,https://didas-swiss.github.io/didas-glossary/#term:qualified-electronic-attestation-of-attributes

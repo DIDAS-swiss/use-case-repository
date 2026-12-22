@@ -1,3 +1,3 @@
-environment,identity_trust_statements,verification_query_statements,verifiers,protected_verification_authorizations,protected_issuance_authorizations,active_identity_dids,unverified_statements
-production,17,1706,5,0,1,13,0
-sandbox,306,458,62,15,7,176,0
+environment,observed,identity_trust_statements,verification_query_statements,verifiers,protected_verification_authorizations,protected_issuance_authorizations,active_identity_dids,unverified_statements
+production,2026-12-22,17,1706,5,0,1,15,0
+sandbox,2026-12-22,306,459,62,15,7,176,0
