@@ -72,7 +72,7 @@ sandbox,HashCert,,no,1,1,8,beta-id
 sandbox,Hopae S.A.,,no,1,1,2,beta-id
 sandbox,Immo  Licht GmbH,CHE-424.012.154,no,1,1,0,
 sandbox,Innosolv AG,,no,1,1,0,
-sandbox,kacon gmbh,CHE-325.059.057,no,4,2,0,
+sandbox,kacon gmbh,CHE-325.059.057,no,4,2,1,beta-id
 sandbox,Kantonspolizei St. Gallen,CHE-114.795.820,no,1,1,0,
 sandbox,Karim Kummer,,no,2,2,0,
 sandbox,Karim Kummer BIT,,no,2,2,5,
@@ -88,7 +88,7 @@ sandbox,Mobility Genossenschaft,CHE-106.833.074,no,1,1,12,beta-id; learner-permi
 sandbox,Myrax Core GmbH,CHE-282.944.227,no,1,1,0,
 sandbox,Name,,no,1,1,20,beta-id
 sandbox,NarvalID,,no,1,1,0,
-sandbox,Neovo AG,,no,3,3,89,beta-id
+sandbox,Neovo AG,,no,3,3,97,beta-id
 sandbox,Nevis Security AG,,no,2,2,0,
 sandbox,NoumenaDigital,CHE-289.789.695,no,2,2,0,
 sandbox,"OHNEXUS PROTOCOL, S.L.",,no,1,1,0,
@@ -110,22 +110,23 @@ sandbox,SIGN8 AG,CHE-410.954.825,no,1,1,23,beta-id
 sandbox,SmartCities.ch,,no,1,1,0,
 sandbox,Springfield DEV,,no,1,1,8,beta-id
 sandbox,Stadt Chur,CHE-150.232.731,no,1,1,0,
-sandbox,Stadt Felsenau,,no,1,1,7,beta-id
+sandbox,Stadt Felsenau,,no,1,1,8,beta-id
 sandbox,Stadt Felsenau - INT,,no,1,1,7,beta-id
 sandbox,Stadt Uster,,no,1,1,4,beta-id
 sandbox,starlightsmovementz,,no,3,3,0,
-sandbox,Sweelo,,no,1,1,2,beta-id
+sandbox,Sweelo,,no,1,1,4,beta-id
 sandbox,Swisscom AG,,no,4,4,16,beta-id
 sandbox,Swisscom Age Validator,CHE-102.753.938,no,3,3,0,
 sandbox,SwissSign AG,,no,1,1,0,
 sandbox,Tennisclub Degersheim,,no,1,1,0,
 sandbox,Test Edi DEZ 26,CHE-123.456.789,no,1,1,0,
+sandbox,Test Organisation 1,CHE-111.222.333,no,1,1,0,
 sandbox,test pj,,no,1,1,1,
 sandbox,test-account-denis,,no,1,1,1,
 sandbox,Testunternehmen,,no,1,1,0,
 sandbox,think digital GmbH,CHE-101.166.690,no,2,2,26,beta-id
 sandbox,Thorsten,CHE-000.000.000,no,2,2,8,beta-id
-sandbox,Touring Club Suisse (TCS),,no,1,1,29,beta-id
+sandbox,Touring Club Suisse (TCS),,no,1,1,30,beta-id
 sandbox,TREUHAND SUISSE Schweizerischer Treuhänderver,,no,1,1,2,
 sandbox,Ubique Innovation AG,,no,2,2,10,
 sandbox,Unic Apps AG,,no,1,1,3,beta-id
